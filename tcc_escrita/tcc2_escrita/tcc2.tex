@@ -2760,8 +2760,8 @@ A conclusão mais precisa é que o HMM oferece ganho preditivo sobre a volatilid
 \section{Retomada do problema e dos objetivos}
 \label{sec:conc_retomada}
 
-Este trabalho investigou se Cadeias de Markov de alta ordem, no modelo MTD, e Modelos Ocultos de Markov preveem a direção do próximo movimento do Bitcoin, 
-em janelas de cinco minutos, melhor que modelos de referência (Seção~\ref{sec:problema}). Os objetivos secundários foram atingidos, os dados foram coletados e 
+Este trabalho investigou se Cadeias de Markov de alta ordem, no modelo Mistura de Transições de Distribuições, e Modelos Ocultos de Markov preveem a direção do próximo movimento do Bitcoin, 
+em janelas de cinco minutos, melhor que modelos de referência (Seção \ref{sec:problema}). Os objetivos secundários foram atingidos, os dados foram coletados e 
 discretizados em três símbolos, em 60 configurações, e o MTD e o HMM foram implementados, treinados e comparados aos modelos de referência sob os critérios da Seção \ref{sec:criterios}.
 
 % A preencher com o resultado do MTD: ordem de menor BIC e veredito da hipótese principal.
@@ -2771,75 +2771,40 @@ preço se move, mas não para onde, seu acerto de direção, de $50{,}13\%$, nã
 a dependência temporal existe, mas está na volatilidade, e a direção do preço permanece, na prática, imprevisível.
 
 \section{Contribuições para a Computação}
-Explique o que a pesquisa trouxe de novo.
+\label{sec:conc_contribuicoes}
+
+Este trabalho aplicou Cadeias de Markov de alta ordem e Modelos Ocultos de Markov à previsão do Bitcoin em janelas de cinco minutos, escala menor que as 
+diárias e horárias abordadas nos trabalhos relacionados. Os resultados mostram que, nessa escala, a dependência temporal está na volatilidade, 
+e não na direção do preço, o HMM identifica regimes de volatilidade interpretáveis, e a memória de alta ordem do MTD melhora a log-verossimilhança, 
+mas nenhum dos dois acrescenta informação de direção ao que a cadeia de primeira ordem já captura. Esse resultado só foi possível porque a avaliação 
+separou a previsão de movimento da previsão de direção e comparou o acerto de direção com o da melhor constante e com o da cadeia de primeira ordem, o 
+que mostra que métricas como a log-verossimilhança e o BIC podem indicar ganho mesmo quando não há capacidade direcional.
+
+Além disso, o código desenvolvido, que inclui a coleta contínua dos dados, a discretização causal dos retornos, o MTD e o HMM validado contra a biblioteca 
+\texttt{hmmlearn}, conta com testes automatizados e uma \textit{snapshot} verificável dos dados, o que permite reproduzir 
+todos os experimentos.
 
 \section{Limitações e trabalhos futuros}
-Liste limites e sugira próximos passos coerentes.
+\label{sec:conc_limitacoes}
+
+A avaliação e realizada sobe um único ativo, de modo que não se pode afirmar que as 
+conclusões se mantêm em outros mercados e criptoativos.
+
+O HMM foi avaliado apenas com três estados, e em 7 das 60 configurações só um dos reinícios encontrou a melhor solução, 
+o que não exclui a existência de uma solução melhor. Por fim, não foram considerados custos de transação, e as pequenas 
+vantagens de direção observadas não devem ser lidas como oportunidade de negociação.
+
+Como trabalhos futuros, o resultado mais promissor é a capacidade do HMM de antecipar a volatilidade. Uma extensão natural 
+é avaliar o acerto de direção separadamente em cada regime identificado, para verificar se a direção é mais previsível em 
+algum deles, e combinar o HMM, como previsor de volatilidade, com modelos voltados à direção. Também seria possível testar 
+HMMs com mais estados ou com emissões sobre os retornos contínuos, que preservam a magnitude descartada pela discretização. 
+Por fim, a avaliação pode ser ampliada para vários períodos de teste consecutivos, para outros ativos e 
+para uma análise econômica que inclua os custos de transação.
 
 % ---------------------------------------------------------------
 % OBSERVAÇÕES DO AUTOR
 % ---------------------------------------------------------------
-\chapter*{Observações importantes}
-\addcontentsline{toc}{chapter}{Observações importantes}
 
-Para graduação, Wazlawick aceita trabalhos aplicados desde que:
-\begin{itemize}
-    \item O problema seja preciso;
-    \item A solução esteja fundamentada;
-    \item Haja análise crítica;
-    \item Não seja apenas entrega funcional.
-\end{itemize}
-
-% ---------------------------------------------------------------
-% APRESENTAÇÃO ORAL (BANCA)
-% ---------------------------------------------------------------
-\chapter*{Apresentação oral (banca)}
-\addcontentsline{toc}{chapter}{Apresentação oral (banca)}
-
-Além do documento escrito, o TCC2 é avaliado por uma \textbf{apresentação oral} final perante a banca. Um template pronto em \texttt{Beamer} está disponível no arquivo \texttt{apresentacao\_tcc2.tex}, na mesma pasta deste documento.
-
-\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-\textbf{Regras da apresentação do TCC2}
-
-\vspace{0.2cm}
-\begin{itemize}
-    \item \textbf{Duração: 30 minutos.} Cronometre os ensaios; ultrapassar o tempo é penalizado. A arguição da banca ($\approx$ 5 min) ocorre após a apresentação, separada desse total.
-    \item \textbf{Cubra o trabalho completo}, seguindo a estrutura do documento escrito: introdução e problema, objetivos e método, desenvolvimento, \textbf{resultados e análise} e conclusão/contribuições.
-    \item \textbf{Dê peso aos resultados:} grande parte do tempo deve ser dedicada a apresentar e \textbf{analisar criticamente} os resultados, não apenas descrevê-los.
-    \item \textbf{Ritmo:} cerca de 1 a 1,5 minuto por slide, totalizando aproximadamente 20 a 26 slides de conteúdo.
-    \item \textbf{Logo do SENAC:} grande no primeiro slide (capa) e pequena no canto superior direito dos demais slides --- já configurado no template.
-    \item \textbf{Demonstração:} se houver demo ao vivo, tenha um plano B com capturas de tela ou vídeo curto.
-    \item \textbf{Slides de apoio (backup):} inclua slides extras após o ``Obrigado'' com detalhes técnicos, trechos de código e tabelas completas para a arguição.
-\end{itemize}
-
-\vspace{0.2cm}
-\textbf{Distribuição de tempo sugerida (30 min):} introdução/problema $\approx$ 4 min; objetivos/método $\approx$ 5 min; desenvolvimento $\approx$ 8 min; resultados/análise $\approx$ 8 min; conclusão $\approx$ 3 min; demonstração $\approx$ 2 min.
-}}
-
-% ---------------------------------------------------------------
-% ELEMENTOS PÓS-TEXTUAIS
-% ---------------------------------------------------------------
-\postextual
-
-% ===============================================================
-% REFERÊNCIAS BIBLIOGRÁFICAS
-% ===============================================================
-% As referências bibliográficas são geradas automaticamente a partir
-% do arquivo bibliografia_tcc2.bib, seguindo o padrão ABNT (NBR 6023).
-%
-% COMO CITAR no texto:
-%   \cite{chave}         -> (SOBRENOME, ano) — citação indireta
-%   \citeonline{chave}   -> Sobrenome (ano) — citação direta no texto
-%
-% TIPOS DE REFERÊNCIA no arquivo .bib:
-%   @book        -> Livros
-%   @article     -> Artigos de periódicos
-%   @inproceedings -> Artigos em anais de eventos
-%   @mastersthesis -> Dissertações de mestrado
-%   @phdthesis   -> Teses de doutorado
-%   @misc        -> Sites, vídeos e outros materiais
-%   @manual      -> Documentação técnica
-% ---------------------------------------------------------------
 \bibliography{bibliografia_tcc2}
 
 % ---------------------------------------------------------------
