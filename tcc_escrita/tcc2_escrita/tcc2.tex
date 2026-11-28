@@ -2355,28 +2355,6 @@ Os resultados convergem para uma explicação que vem dos próprios dados, e nã
   \legend{Fonte: Elaborado pelos autores (2026). Ganho de LL em nats por símbolo, do MTD da ordem de menor BIC.}
 \end{table}
 
-
-\subsubsection{Conclusão sobre a hipótese}
-
-A hipótese principal afirma que a sequência de movimentos do Bitcoin apresenta dependência temporal suficiente 
-para que uma Cadeia de Markov (o MTD) preveja a direção do próximo movimento com desempenho superior ao dos modelos ingênuos. 
-Os resultados não sustentam essa hipótese, e por três razões independentes. Primeiro, a margem de direção sobre a melhor constante 
-é de no máximo 1,54 ponto percentual (mediana de 0,82), e a do MTD sobre a persistência decorre de a persistência errar 
-sistematicamente: não há sinal direcional relevante nesta discretização. Segundo, o pouco que existe é capturado 
-já pela cadeia de 1ª ordem, de modo que a memória longa, que justifica o MTD, não acrescenta nada em direção: o 
-MTD supera a 1ª ordem em 6 de 60 configurações. Terceiro, o que o MTD de fato modela é o agrupamento de 
-volatilidade, e isso não responde à pergunta de direção; o BIC, que escolhe a ordem máxima em todas as 
-configurações, e o desempenho superior do HMM de 3 estados em verossimilhança indicam que essa dependência é 
-melhor descrita por regimes latentes do que por lags aditivos. Rejeita-se, portanto, a hipótese de que o 
-MTD seja superior aos modelos de referência para prever a direção; para a pergunta (i), o MTD só se 
-distingue do modelo ``sempre 0'' (ou da classe majoritária) a partir de $s/3$ nos modos \textit{Blocks}, 
-e então por detectar volatilidade, não direção.
-
-Como limitações, os testes de significância assumem independência entre candles, a avaliação cobre cerca de 
-cinco meses de teste e um único ativo, e não houve análise econômica (custos de transação e \textit{spreads}), 
-de modo que a margem de cerca de 1 ponto percentual não deve ser lida como oportunidade de negociação. A validade dessa conclusão 
-também se restringe à discretização em três símbolos, que descarta a magnitude dos retornos.
-
 \subsection{Modelo Oculto de Markov (HMM)}
 \label{sec:res_hmm}
 
@@ -2710,12 +2688,25 @@ Esta seção confronta os resultados com os critérios de aceitação definidos 
 \subsubsection{Hipótese principal}
 \label{sec:res_hipotese_principal}
 
-% A preencher com os resultados do MTD (relatório do MTD).
-% Estrutura sugerida, na mesma ordem do critério da Seção 3.5.3:
-%  1. Ordem de menor BIC na configuração principal e o que ela indica sobre a memória da série.
-%  2. F1 direcional do MTD nessa ordem, comparado ao do modelo aleatório e ao da persistência.
-%  3. Acerto de direção do MTD, com IC 95%, comparado ao da persistência (48,79%), ao de 50% e ao da melhor constante (50,86%).
-%  4. Veredito: a hipótese é aceita, rejeitada ou parcialmente aceita, e por quê.
+A hipótese principal afirma que a sequência de movimentos do Bitcoin apresenta dependência temporal suficiente 
+para que uma Cadeia de Markov (o MTD) preveja a direção do próximo movimento com desempenho superior ao dos modelos ingênuos. 
+Os resultados não sustentam essa hipótese, e por três razões independentes. Primeiro, a margem de direção sobre a melhor constante 
+é de no máximo 1,54 ponto percentual (mediana de 0,82), e a do MTD sobre a persistência decorre de a persistência errar 
+sistematicamente: não há sinal direcional relevante nesta discretização. Segundo, o pouco que existe é capturado 
+já pela cadeia de 1ª ordem, de modo que a memória longa, que justifica o MTD, não acrescenta nada em direção: o 
+MTD supera a 1ª ordem em 6 de 60 configurações. Terceiro, o que o MTD de fato modela é o agrupamento de 
+volatilidade, e isso não responde à pergunta de direção; o BIC, que escolhe a ordem máxima em todas as 
+configurações, e o desempenho superior do HMM de 3 estados em verossimilhança indicam que essa dependência é 
+melhor descrita por regimes latentes do que por lags aditivos. Rejeita-se, portanto, a hipótese de que o 
+MTD seja superior aos modelos de referência para prever a direção; para a pergunta (i), o MTD só se 
+distingue do modelo ``sempre 0'' (ou da classe majoritária) a partir de $s/3$ nos modos \textit{Blocks}, 
+e então por detectar volatilidade, não direção.
+
+Como limitações, os testes de significância assumem independência entre candles, a avaliação cobre cerca de 
+cinco meses de teste e um único ativo, e não houve análise econômica (custos de transação e \textit{spreads}), 
+de modo que a margem de cerca de 1 ponto percentual não deve ser lida como oportunidade de negociação. A validade dessa conclusão 
+também se restringe à discretização em três símbolos, que descarta a magnitude dos retornos.
+
 
 \subsubsection{Hipótese secundária}
 \label{sec:res_hipotese_secundaria}
@@ -2764,7 +2755,11 @@ Este trabalho investigou se Cadeias de Markov de alta ordem, no modelo Mistura d
 em janelas de cinco minutos, melhor que modelos de referência (Seção \ref{sec:problema}). Os objetivos secundários foram atingidos, os dados foram coletados e 
 discretizados em três símbolos, em 60 configurações, e o MTD e o HMM foram implementados, treinados e comparados aos modelos de referência sob os critérios da Seção \ref{sec:criterios}.
 
-% A preencher com o resultado do MTD: ordem de menor BIC e veredito da hipótese principal.
+O MTD teve o menor BIC na ordem 10, a maior testada, em todas as 60 configurações, o que indica uma memória longa e difusa, cada defasagem adicional melhora a 
+log-verossimilhança, sem que surja uma ordem a partir da qual a memória deixe de contribuir. Essa memória, porém, não se converteu em 
+capacidade direcional. Na configuração principal, o MTD acertou a direção em $51{,}17\%$ dos movimentos, com intervalo de confiança que não fica acima da 
+melhor constante ($50{,}86\%$), e abaixo da cadeia de primeira ordem ($51{,}21\%$), que o MTD supera em apenas 6 das 60 configurações. 
+A hipótese principal, portanto, não foi confirmada.
 
 O HMM identificou três regimes de volatilidade e obteve a maior log-verossimilhança e o menor BIC entre os modelos avaliados. Esse ganho, porém, permitiu prever \textit{quando} o 
 preço se move, mas não para onde, seu acerto de direção, de $50{,}13\%$, não se distinguiu do acaso, e a hipótese secundária não foi confirmada. Assim, na escala de cinco minutos, 

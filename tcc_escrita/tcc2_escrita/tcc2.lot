@@ -14,9 +14,9 @@
 \contentsline {table}{\numberline {12}{\ignorespaces A volatilidade do teste difere da do treino (limiar $s/3$)}}{67}{table.3.12}%
 \contentsline {table}{\numberline {13}{\ignorespaces Log-verossimilhança e BIC dos modelos de referência e do HMM na configuração principal.}}{68}{table.3.13}%
 \contentsline {table}{\numberline {14}{\ignorespaces Estados do HMM de 3 estados na configuração principal.}}{69}{table.3.14}%
-\contentsline {table}{\numberline {15}{\ignorespaces Matriz de transição $A$ do HMM na configuração principal (linha: estado atual, coluna: próximo estado).}}{70}{table.3.15}%
-\contentsline {table}{\numberline {16}{\ignorespaces Resultado dos 10 reinícios do HMM na configuração principal.}}{71}{table.3.16}%
-\contentsline {table}{\numberline {17}{\ignorespaces Previsão de movimento no conjunto de teste da configuração principal.}}{72}{table.3.17}%
-\contentsline {table}{\numberline {18}{\ignorespaces Acerto de direção no conjunto de teste da configuração principal.}}{73}{table.3.18}%
+\contentsline {table}{\numberline {15}{\ignorespaces Matriz de transição $A$ do HMM na configuração principal (linha: estado atual, coluna: próximo estado).}}{69}{table.3.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces Resultado dos 10 reinícios do HMM na configuração principal.}}{70}{table.3.16}%
+\contentsline {table}{\numberline {17}{\ignorespaces Previsão de movimento no conjunto de teste da configuração principal.}}{71}{table.3.17}%
+\contentsline {table}{\numberline {18}{\ignorespaces Acerto de direção no conjunto de teste da configuração principal.}}{72}{table.3.18}%
 \contentsline {table}{\numberline {19}{\ignorespaces Matriz de confusão do HMM no conjunto de teste da configuração principal (linha: símbolo real, coluna: símbolo previsto).}}{73}{table.3.19}%
 \contentsline {table}{\numberline {20}{\ignorespaces Critérios da hipótese secundária na configuração principal.}}{74}{table.3.20}%
