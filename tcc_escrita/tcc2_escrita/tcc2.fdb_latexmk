@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex tcc2"] 1795909762.86541 "tcc2.aux" "tcc2.bbl" "tcc2" 1795909765.00958 0
+["bibtex tcc2"] 1795912569.36463 "tcc2.aux" "tcc2.bbl" "tcc2" 1795912571.87804 0
   "./bibliografia_tcc2.bib" 1795551062.13975 30942 c18379cc880860a7abbf6242b726d09d ""
   "/usr/share/texlive/texmf-dist/bibtex/bib/abntex2/abntex2-options.bib" 1357081713 5396 4eb260dac60f150ae608d45252853090 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/abntex2/abntex2-alf.bst" 1543183680 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "tcc2.aux" 1795909764.59494 99174 79ae98db49719664babcbb51354272a8 "pdflatex"
+  "tcc2.aux" 1795912571.36999 92675 475affce0bb8aa5fcd4b8ff2cf2c8846 "pdflatex"
   (generated)
   "tcc2.bbl"
   "tcc2.blg"
   (rewritten before read)
-["makeindex tcc2.idx"] 1795551232.65464 "tcc2.idx" "tcc2.ind" "tcc2" 1795909765.00942 0
-  "tcc2.idx" 1795909763.48992 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+["makeindex tcc2.idx"] 1795551232.65464 "tcc2.idx" "tcc2.ind" "tcc2" 1795912571.87793 0
+  "tcc2.idx" 1795912570.17801 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   (generated)
   "tcc2.ilg"
   "tcc2.ind"
   (rewritten before read)
-["pdflatex"] 1795909762.98239 "tcc2.tex" "tcc2.pdf" "tcc2" 1795909765.00984 0
+["pdflatex"] 1795912569.5044 "tcc2.tex" "tcc2.pdf" "tcc2" 1795912571.87824 0
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1202520719 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -36,6 +36,8 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbxi10.tfm" 1254269338 17180 a5723008921cdcb0c5f4ebe997919b73 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr10.tfm" 1254269338 12056 7e13df7fe4cbce21b072ba7c4f4deb6e ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr12.tfm" 1254269338 12092 7b1546e2d096cfd5dcbd4049b0b1ec2e ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr6.tfm" 1254269338 12048 c1068d0f4772be9b0ec447692e1d6d82 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr8.tfm" 1254269338 12064 a35db870f0b76c338d749c56dc030ef5 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr9.tfm" 1254269338 12084 b7f5e4c003de6f57f07c7e9fee73a37c ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmri10.tfm" 1254269338 17148 9556e1b5f936b77a796f68d2d559ba99 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmri12.tfm" 1254269338 17144 271aaf9ebb339934b04110dc5211fba4 ""
@@ -73,6 +75,7 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmbx9.tfm" 1254269338 11872 6fc83bd89656207db7e11b4f7ac7546e ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr10.tfm" 1254269338 11868 4f81e9b6033c032bdaf9884f4d7ef412 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr12.tfm" 1254269338 11888 6841b91e46b65cf41a49b160e6e74130 ""
+  "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr17.tfm" 1254269338 11948 fa976674f030491ad35532a8a1e37325 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr5.tfm" 1254269338 11804 aefb10c002e6492c25236524a447f969 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr6.tfm" 1254269338 11836 e3b6ce3e601aec94f64a536e7f4224d5 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/rm-lmr7.tfm" 1254269338 11852 5a9022f105fd1ee2797df861e79ae9a0 ""
@@ -223,7 +226,6 @@
   "/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty" 1738874546 52272 63d293bc0d496619edb57585740861a2 ""
   "/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty" 1579991033 13886 d1306dcf79a944f6988e688c1785f9ce ""
   "/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty" 1759437024 46885 8953c67ffba03252c6090aa19568b8ba ""
-  "/usr/share/texlive/texmf-dist/tex/latex/float/float.sty" 1137110151 6749 16d2656a1984957e674b149555f1ea1d ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg" 1459978653 1213 620bba36b25224fa9b7e1ccb4ecb76fd ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg" 1465944070 1224 978390e9c2234eab29404bc21b268d1e ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def" 1759176675 19626 23e2822b9b2b5005f4c549ca98b9334d ""
@@ -308,14 +310,14 @@
   "images/Matriz_de_confusao.png" 1792432561.48232 13893 2321996870989a6836ba91b7f9e14e80 ""
   "images/Timestamp.png" 1792432561.48232 16982 056aca09cadb7cce2c5ac91e2406d089 ""
   "images/grafico_kblocos.png" 1792432561.48232 54023 fa8707e1bc429cfc9390fa4b4af4c26b ""
-  "tcc2.aux" 1795909764.59494 99174 79ae98db49719664babcbb51354272a8 "pdflatex"
-  "tcc2.bbl" 1795909762.97791 11763 0c30ed18c6a728a7631804996adb9f84 "bibtex tcc2"
-  "tcc2.brf" 1795909764.60794 8446 430d82fb8e726c8772f5c82c45a130da "pdflatex"
+  "tcc2.aux" 1795912571.36999 92675 475affce0bb8aa5fcd4b8ff2cf2c8846 "pdflatex"
+  "tcc2.bbl" 1795912569.49779 11482 449522f511e4e3bb4e4cc99baa94e619 "bibtex tcc2"
+  "tcc2.brf" 1795912571.38104 8234 3275537578e2a5bfe28fc4e96d74a30d "pdflatex"
   "tcc2.ind" 1795551233.16457 0 d41d8cd98f00b204e9800998ecf8427e "makeindex tcc2.idx"
-  "tcc2.lof" 1795909764.60894 1749 108fd00af54fcf174dfee5abf585f217 "pdflatex"
-  "tcc2.lot" 1795909764.60894 2952 ce1c5714339225ecb867eba945fdc3df "pdflatex"
-  "tcc2.tex" 1795909760.00965 201540 4c72d12546d443ae53d8a10cef26467e ""
-  "tcc2.toc" 1795909764.60894 12603 560e60ced5e363375cc002e0151e3842 "pdflatex"
+  "tcc2.lof" 1795912571.38263 1792 8f728cfb02e14bd6c4574f3a5bc53c5d "pdflatex"
+  "tcc2.lot" 1795912571.38263 2949 41afc31326bd7c4be12723166f34aa07 "pdflatex"
+  "tcc2.tex" 1795912566.54896 207801 241a58f727e003d22b279b25bd066776 ""
+  "tcc2.toc" 1795912571.38263 11247 bbe76c7c5b7254729cdf79c03539b52d "pdflatex"
   (generated)
   "tcc2.aux"
   "tcc2.brf"

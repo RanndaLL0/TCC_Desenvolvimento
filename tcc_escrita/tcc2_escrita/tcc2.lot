@@ -6,17 +6,17 @@
 \contentsline {table}{\numberline {4}{\ignorespaces Proporção entre treino e teste, em número de símbolos, por modo de discretização e intervalo de atualização $n$ (idêntica para todo $k$ de 1 a 10).}}{53}{table.3.4}%
 \contentsline {table}{\numberline {5}{\ignorespaces \textit {Kernels} compilados do HMM e sua função.}}{59}{table.3.5}%
 \contentsline {table}{\numberline {6}{\ignorespaces Resultados da validação da implementação do HMM.}}{61}{table.3.6}%
-\contentsline {table}{\numberline {7}{\ignorespaces Configurações experimentais.}}{62}{table.3.7}%
-\contentsline {table}{\numberline {8}{\ignorespaces Verificações de que o resultado não vem de falha de ajuste.}}{65}{table.4.8}%
-\contentsline {table}{\numberline {9}{\ignorespaces Resumo do MTD nas 60 configurações de discretização.}}{66}{table.4.9}%
-\contentsline {table}{\numberline {10}{\ignorespaces Onde o MTD acerta: volatilidade e não direção.}}{67}{table.4.10}%
-\contentsline {table}{\numberline {11}{\ignorespaces Mais memória aumenta a verossimilhança, mas não a direção (\textit {Blocks}, $n=1$ mês, limiar $s/3$).}}{68}{table.4.11}%
-\contentsline {table}{\numberline {12}{\ignorespaces A volatilidade do teste difere da do treino (limiar $s/3$).}}{69}{table.4.12}%
-\contentsline {table}{\numberline {13}{\ignorespaces Log-verossimilhança e BIC dos modelos de referência e do HMM na configuração principal.}}{69}{table.4.13}%
-\contentsline {table}{\numberline {14}{\ignorespaces Estados do HMM de 3 estados na configuração principal.}}{70}{table.4.14}%
-\contentsline {table}{\numberline {15}{\ignorespaces Matriz de transição $A$ do HMM na configuração principal (linha: estado atual, coluna: próximo estado).}}{71}{table.4.15}%
-\contentsline {table}{\numberline {16}{\ignorespaces Resultado dos 10 reinícios do HMM na configuração principal.}}{72}{table.4.16}%
-\contentsline {table}{\numberline {17}{\ignorespaces Previsão de movimento no conjunto de teste da configuração principal.}}{73}{table.4.17}%
-\contentsline {table}{\numberline {18}{\ignorespaces Acerto de direção no conjunto de teste da configuração principal.}}{74}{table.4.18}%
-\contentsline {table}{\numberline {19}{\ignorespaces Matriz de confusão do HMM no conjunto de teste da configuração principal (linha: símbolo real, coluna: símbolo previsto).}}{74}{table.4.19}%
-\contentsline {table}{\numberline {20}{\ignorespaces Critérios da hipótese secundária na configuração principal.}}{76}{table.4.20}%
+\contentsline {table}{\numberline {7}{\ignorespaces Configurações experimentais.}}{63}{table.3.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Verificações de que o resultado não vem de falha de ajuste.}}{66}{table.4.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Resumo do MTD nas 60 configurações de discretização.}}{67}{table.4.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces Onde o MTD acerta: volatilidade e não direção.}}{68}{table.4.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces Mais memória aumenta a verossimilhança, mas não a direção (\textit {Blocks}, $n=1$ mês, limiar $s/3$).}}{69}{table.4.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces A volatilidade do teste difere da do treino (limiar $s/3$).}}{70}{table.4.12}%
+\contentsline {table}{\numberline {13}{\ignorespaces Log-verossimilhança e BIC dos modelos de referência e do HMM na configuração principal.}}{70}{table.4.13}%
+\contentsline {table}{\numberline {14}{\ignorespaces Estados do HMM de 3 estados na configuração principal.}}{71}{table.4.14}%
+\contentsline {table}{\numberline {15}{\ignorespaces Matriz de transição $A$ do HMM na configuração principal (linha: estado atual, coluna: próximo estado).}}{72}{table.4.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces Resultado dos 10 reinícios do HMM na configuração principal.}}{73}{table.4.16}%
+\contentsline {table}{\numberline {17}{\ignorespaces Previsão de movimento no conjunto de teste da configuração principal.}}{74}{table.4.17}%
+\contentsline {table}{\numberline {18}{\ignorespaces Acerto de direção no conjunto de teste da configuração principal.}}{75}{table.4.18}%
+\contentsline {table}{\numberline {19}{\ignorespaces Matriz de confusão do HMM no conjunto de teste da configuração principal (linha: símbolo real, coluna: símbolo previsto).}}{75}{table.4.19}%
+\contentsline {table}{\numberline {20}{\ignorespaces Critérios da hipótese secundária na configuração principal.}}{77}{table.4.20}%

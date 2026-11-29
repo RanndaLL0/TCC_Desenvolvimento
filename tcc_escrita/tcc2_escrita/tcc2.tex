@@ -1788,6 +1788,12 @@ menor é a proporção de símbolos 0. No modo \textit{Blocks}, por exemplo, com
   \fonte{Elaborado pelos autores (2026).}
 \end{table}
 
+Entre elas, adota-se como configuração principal o modo \textit{Blocks} com blocos de 1 mês e limiar $s/3$. 
+O limiar $s/3$ é o mesmo que delimita a faixa central do alfabeto de cinco símbolos de \citeonline{ARAUJO} 
+(Equação~\ref{eq:alfabeto_cinco_araujo}), e o bloco de 1 mês é o menor avaliado, o que faz o limiar 
+acompanhar mais rapidamente as mudanças de volatilidade (Seção~\ref{subsec:discretizacao}). 
+As demais configurações são usadas para verificar se as conclusões se mantêm quando a discretização muda.
+
 % 3.3.3
 \subsection{Modos de discretização: \textit{Global} e \textit{Blocks}}
 \label{subsec:discretizacao}
@@ -2141,6 +2147,16 @@ A partir dessas previsões, são calculadas as métricas descritas na Seção~\r
     \item o acerto de direção: entre os \textit{candles} do teste que se moveram, a fração em que o modelo deu mais probabilidade ao sinal 
     correto do que ao oposto, com intervalo de confiança de Wilson de $95\%$. Ele é comparado ao da melhor constante, isto é, ao maior acerto obtido prevendo sempre $+1$ ou sempre $-1$.
 \end{itemize}
+
+Para resumir os resultados nas 60 configurações, são usadas ainda duas medidas complementares. A primeira é 
+a fração da entropia do modelo de frequências explicada pelo modelo, isto é, o ganho de 
+log-verossimilhança por símbolo sobre o modelo de frequências dividido pelo valor absoluto da 
+log-verossimilhança por símbolo desse modelo, que indica quanto da incerteza da série o 
+modelo consegue reduzir. A segunda é um teste unilateral, por aproximação normal, 
+de que o acerto de direção do modelo supera o da melhor constante. 
+Como esse teste é repetido nas 60 configurações, aplica-se também a correção de Bonferroni, 
+que divide o nível de significância de $5\%$ pelo número de comparações. O intervalo de 
+confiança e o teste supõem que os \textit{candles} sejam independentes entre si.
 
 \subsection{Cenários}
 \label{sec:cenarios}
