@@ -2722,8 +2722,8 @@ sua precisão seria de $36{,}17\%$.
 \section{Custo computacional}
 \label{sec:res_custo}
 
-A hipótese secundária pergunta se o ganho preditivo do HMM justifica sua maior complexidade computacional. O custo de um modelo tem duas partes, o ajuste, feito uma vez 
-sobre o conjunto de treinamento, e a previsão, feita a cada novo \textit{candle}. A \autoref{tab:res_custo} resume o ajuste de cada modelo na configuração principal.
+O custo de um modelo tem duas partes, o ajuste, feito uma vez sobre o conjunto de treinamento, e a previsão, 
+feita a cada novo \textit{candle}. A \autoref{tab:res_custo} resume o ajuste de cada modelo na configuração principal.
 
 \begin{table}[htbp]
     \centering
@@ -2735,23 +2735,18 @@ sobre o conjunto de treinamento, e a previsão, feita a cada novo \textit{candle
         \textbf{Modelo} & \textbf{Parâmetros} & \textbf{Procedimento de ajuste} & \textbf{Tempo} \\
         \midrule
         Cadeia de 1ª ordem & 6 & Contagem das transições, em uma única passagem pelos dados & --- \\
-        % MTD (ordem de menor BIC) & 15 & EM, 10 reinícios em cada uma das 10 ordens & ... s \\
+        MTD (ordem de menor BIC) & 15 & EM, 10 reinícios em cada uma das 10 ordens & ... s \\
         HMM de 3 estados & 14 & Baum-Welch, 10 reinícios, até 1.000 iterações cada & 283 s \\
         \bottomrule
     \end{tabular}
     \fonte{Elaborado pelos autores (2026).}
 \end{table}
 
-A cadeia de primeira ordem é ajustada contando as transições entre símbolos consecutivos, o que exige uma única passagem pelos dados. 
-O HMM, por outro lado, é ajustado de forma iterativa: cada iteração do Baum-Welch percorre a série inteira com os algoritmos \textit{Forward} e \textit{Backward}, 
-com custo proporcional ao tamanho da série e ao quadrado do número de estados \cite{Rabiner1989}, e o ajuste precisa ser repetido a partir de vários pontos iniciais 
-(Seção~\ref{sec:res_hmm_estabilidade}).
-
 Na configuração principal, os 10 reinícios somaram 7.728 iterações e levaram 283 segundos, cerca de 37 milissegundos por iteração sobre os 905 mil símbolos do treinamento. 
 Desse total, $90\%$ das iterações foram gastas nos sete reinícios que não chegaram à melhor solução e pararam no limite de 1.000 iterações. O principal custo do HMM, portanto, 
-não é o de uma única execução do algoritmo, mas o da necessidade de repeti-lo várias vezes para reduzir o risco de um ótimo local.
+não é o de uma única execução do algoritmo, mas o da necessidade de repetir ele várias vezes para reduzir o risco de um ótimo local.
 
-Em termos absolutos, porém, esse custo é pequeno: um ajuste completo leva poucos minutos em um computador pessoal e é feito uma única vez. A previsão é ainda mais barata. 
+Em termos absolutos, porém, esse custo é pequeno, um ajuste completo leva poucos minutos em um computador pessoal e é feito uma única vez. A previsão é ainda mais barata. 
 Para cada novo \textit{candle}, o filtro \textit{forward} executa apenas um passo, que envolve as matrizes $A$ e $B$ de dimensão $3 \times 3$ e não depende do tamanho da série. 
 Assim, uma vez ajustado, o HMM pode produzir previsões em tempo real, a cada cinco minutos, sem custo relevante.
 
