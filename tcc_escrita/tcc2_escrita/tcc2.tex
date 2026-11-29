@@ -2208,7 +2208,7 @@ A coleta dos dados continua em andamento, e a API da Binance pode revisar ou per
 uma consulta feita em outra data produziria uma série diferente. Para que os experimentos possam ser reproduzidos, o
 conjunto de dados foi fixado em uma \textit{snapshot} da tabela \texttt{btc\_usdt}, congelada com data final 2026-10-01 (exclusiva). Ela contém
 os 957.853 \textit{candles} de 2017-08-17 04:00 até 2026-09-30 23:55 (UTC). Todos os resultados deste trabalho partem dela.
-O manifesto da \textit{snapshot} está no repositório do projeto, e o arquivo de dados será publicado como anexo de uma versão (\textit{release})
+O manifesto da \textit{snapshot} está no repositório do projeto \cite{repositorio}, e o arquivo de dados será publicado como anexo de uma versão (\textit{release})
 do repositório, disponibilizado gratuitamente após a conclusão do trabalho. O repositório contém também os \textit{scripts}
 para gerá-la e recuperá-la, descritos a seguir.
 
@@ -2860,7 +2860,7 @@ mas nenhum dos dois acrescenta informação de direção ao que a cadeia de prim
 separou a previsão de movimento da previsão de direção e comparou o acerto de direção com o da melhor constante e com o da cadeia de primeira ordem, o 
 que mostra que métricas como a log-verossimilhança e o BIC podem indicar ganho mesmo quando não há capacidade direcional.
 
-Além disso, o código desenvolvido, que inclui a coleta contínua dos dados, a discretização causal dos retornos, o MTD e o HMM validado contra a biblioteca 
+Além disso, o código desenvolvido \cite{repositorio}, que inclui a coleta contínua dos dados, a discretização causal dos retornos, o MTD e o HMM validado contra a biblioteca 
 \texttt{hmmlearn}, conta com testes automatizados e uma \textit{snapshot} verificável dos dados, o que permite reproduzir 
 todos os experimentos.
 
