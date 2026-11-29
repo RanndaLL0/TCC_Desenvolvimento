@@ -65,30 +65,14 @@
 % ---------------------------------------------------------------
 % TAMANHO DA FONTE DAS LEGENDAS (ABNT) -- 10 pt
 % ---------------------------------------------------------------
-% O título (\caption) e a linha de fonte (\legend) de figuras e
+% O título (\caption) e a linha de fonte (\fonte/\nota) de figuras e
 % tabelas devem ficar em 10 pt (o corpo do texto é 12 pt). Por
 % padrão o memoir/abntex2 deixa essas legendas em 12 pt; os comandos
-% abaixo reduzem o título e a fonte para 10 pt.
+% abaixo reduzem o título para 10 pt (o \fonte do abntex2 já usa
+% \ABNTEXfontereduzida).
 \renewcommand{\ABNTEXfontereduzida}{\fontsize{10}{12}\selectfont}
 \captionnamefont{\ABNTEXfontereduzida}   % rótulo "Figura N"/"Tabela N"
 \captiontitlefont{\ABNTEXfontereduzida}  % texto do título da legenda
-\makeatletter
-% Redefine \legend (usado em "Fonte: ...") para sair em 10 pt
-% (a definição original do memoir fixa \normalsize = 12 pt).
-\renewcommand{\legend}[1]{%
-  \M@gettitle{#1}%
-  \memlegendinfo{#1}%
-  \par
-  \begingroup
-    \@parboxrestore
-    \if@minipage
-      \@setminipage
-    \fi
-    \ABNTEXfontereduzida
-    \captiondelim{\mbox{}}%
-    \@makecaption{}{\ignorespaces #1}\par
-  \endgroup}
-\makeatother
 
 % ---------------------------------------------------------------
 % INFORMAÇÕES DO DOCUMENTO
@@ -535,7 +519,7 @@ dados, seguido pela apresentação e justificativa das métricas de avaliação 
 
 Moedas virtuais são descritas de acordo com \citeonline{CHUEN} como sendo uma das
 formas alternativas ao sistema clássico de moedas fiduciárias já estabelecido. De acordo
-com a definição apresentada por \citeonline{fatf2014virtual}, uma moeda virtual é
+com a definição apresentada pelo Financial Action Task Force \cite{fatf2014virtual}, uma moeda virtual é
 uma representação digital de valor que pode ser negociada digitalmente e exercer funções
 semelhantes às da moeda, como meio de troca, unidade de conta e reserva de valor, embora,
 na definição original, não possua curso legal. Um dos meios de pagamentos virtuais mais
@@ -570,7 +554,7 @@ destinatário, adicionando ambos ao final da transação.
     \centering
     \caption{Transações no modelo Bitcoin.}
     \includegraphics[width=0.8\textwidth]{images/Bitcoin.png}
-    \fonte{\cite{nakamoto2008bitcoin}, adaptado pelos autores.}
+    \fonte{\citeonline{nakamoto2008bitcoin}, adaptado pelos autores.}
     \label{fig:bitcoin_transacao}
 \end{figure}
 
@@ -600,7 +584,7 @@ para compor a função \textit{hash} do próximo bloco.
     \centering
     \caption{Funcionamento do serviço de \textit{timestamp}.}
     \includegraphics[width=0.8\textwidth]{images/Timestamp.png}
-    \fonte{\cite{nakamoto2008bitcoin}, adaptado pelos autores.}
+    \fonte{\citeonline{nakamoto2008bitcoin}, adaptado pelos autores.}
     \label{fig:bitcoin_transacao2}
 \end{figure}
 
@@ -619,7 +603,7 @@ A \autoref{fig:blockchain} ilustra o funcionamento do encadeamento dos blocos.
     \centering
     \caption{Encadeamento de blocos na \textit{blockchain}.}
     \includegraphics[width=0.85\textwidth]{images/Blockchain}
-    \fonte{\cite{nakamoto2008bitcoin}, adaptado pelos autores.}
+    \fonte{\citeonline{nakamoto2008bitcoin}, adaptado pelos autores.}
     \label{fig:blockchain}
 \end{figure}
 
@@ -852,7 +836,7 @@ do ativo.
     \centering
     \caption{Modelo ilustrativo para a generalização dos estados.}
     \includegraphics[width=0.8\textwidth]{HMM_Urna.png}
-    \fonte{\cite{Rabiner1989}.}
+    \fonte{\citeonline{Rabiner1989}.}
     \label{fig:hmm_exemplo}
 \end{figure}
 
@@ -882,7 +866,7 @@ Formalmente, conforme definido por \citeonline{Kuinchtner2018}, o HMM é caracte
 
     \item Uma matriz de transição de 
     estados $A = \{a_{ij}\}$, onde $a_{ij} = P(q_{t+1} = S_j \mid q_t = S_i) \ \forall \ i,j = 1, 2, \dots, N$, 
-    exemplificada na Equação \ref{a_matriz}:
+    exemplificada na Equação~\ref{a_matriz}:
 
     \begin{equation}
         A = \begin{pmatrix}
@@ -893,7 +877,7 @@ Formalmente, conforme definido por \citeonline{Kuinchtner2018}, o HMM é caracte
     \end{equation}
 
     \item Uma matriz de probabilidade de emissão $B$, que representa a distribuição probabilística da emissão de um estado, 
-    exemplificada na Equação \ref{b_matriz}, sendo esta a matriz que interliga os estados ocultos aos estados observáveis:
+    exemplificada na Equação~\ref{b_matriz}, sendo esta a matriz que interliga os estados ocultos aos estados observáveis:
 
     \begin{equation}
         B = \begin{pmatrix}
@@ -904,7 +888,7 @@ Formalmente, conforme definido por \citeonline{Kuinchtner2018}, o HMM é caracte
     \end{equation}
 
     \item Um vetor $\pi$, que representa a distribuição de probabilidade inicial para cada um dos estados do sistema, 
-    exemplificado na Equação \ref{pi_matriz}:
+    exemplificado na Equação~\ref{pi_matriz}:
 
     \begin{equation}
         \pi = \begin{pmatrix}
@@ -972,7 +956,7 @@ poderiam gerar aquela sequência de estados observados \cite{jm3}.
     \centering
     \caption{Representação do processo do algoritmo \textit{Forward} para uma sequência de três observações.}
     \includegraphics[width=0.8\textwidth]{Forward.png}
-    \fonte{\cite{jm3}.}
+    \fonte{\citeonline{jm3}.}
     \label{fig:diagrama_forward}
 \end{figure}
 
@@ -1029,7 +1013,7 @@ A probabilidade de Viterbi para um estado $j$ no instante atual $t$ é obtida ex
     \label{recursao_viterbi}
 \end{equation}
 
-Os três fatores responsáveis por estender o caminho e calcular a probabilidade na Equação \ref{recursao_viterbi} são:
+Os três fatores responsáveis por estender o caminho e calcular a probabilidade na Equação~\ref{recursao_viterbi} são:
 
 \begin{itemize}
     \item $v_{t-1}(i)$: A probabilidade do caminho mais provável até o estado $i$ no instante de tempo anterior ($t-1$).
@@ -1103,7 +1087,7 @@ dadas as observações até o instante $t$. A partir deles, a previsão da obser
 O resultado é a probabilidade para cada um dos símbolos (queda, estabilidade e alta). A previsão do modelo é o símbolo de maior probabilidade, 
 e a probabilidade atribuída ao símbolo que de fato ocorreu é a usada no cálculo da log-verossimilhança.
 
-Após a previsão, a observação real do instante $t+1$ é incorporada pelo próprio algoritmo \textit{Forward}, conforme a Equação \ref{probabilidade_de_alfa}, e o 
+Após a previsão, a observação real do instante $t+1$ é incorporada pelo próprio algoritmo \textit{Forward}, conforme a Equação~\ref{probabilidade_de_alfa}, e o 
 processo se repete para o \textit{candle} seguinte. Como cada previsão usa apenas o passado, o filtro \textit{forward} não utiliza informação do futuro, ao 
 contrário do algoritmo de Viterbi, que decodifica a sequência inteira de uma só vez.
 
@@ -1159,7 +1143,7 @@ Em particular, o conjunto de teste, que contém os dados mais recentes, passa a 
 do conjunto de treinamento.
 
 Uma alternativa é o limiar adaptativo (modo \textit{Blocks} no Capítulo~\ref{cap:desenvolvimento}), no qual a série é dividida em blocos consecutivos de mesma duração, como meses. 
-Os retornos de cada bloco são classificados pela Equação \ref{discretizacao_eq} usando a média e o desvio padrão calculados 
+Os retornos de cada bloco são classificados pela Equação~\ref{discretizacao_eq} usando a média e o desvio padrão calculados 
 sobre os retornos do bloco imediatamente anterior. Dessa forma, os valores de $\overline{r}$ e $s$ são atualizados a cada bloco.
 
 Esse procedimento tem duas propriedades relevantes. Primeiro, o limiar acompanha a variação da volatilidade, 
@@ -1174,7 +1158,7 @@ bloco da série serve apenas de referência, sem gerar símbolos.
 
 Este trabalho adota o limiar adaptativo como método principal e o limiar fixo, estimado apenas sobre o conjunto de treinamento, 
 como referência na análise de sensibilidade. Os parâmetros adotados, como a duração dos blocos, a divisão entre 
-treinamento e teste e o tratamento de lacunas na série, são descritos no Capítulo \ref{cap:desenvolvimento}.
+treinamento e teste e o tratamento de lacunas na série, são descritos no Capítulo~\ref{cap:desenvolvimento}.
 
 
 \subsubsection{Granularidade e viabilidade estatística}
@@ -1215,7 +1199,7 @@ nos trechos seguintes: \textit{True Positive} (TP) e \textit{True Negative} (TN)
     \centering
     \caption{Matriz de confusão (tabela de rótulos).}
     \includegraphics[width=0.8\textwidth]{Matriz_de_confusao.png}
-    \fonte{\cite{POWERS2020}.}
+    \fonte{\citeonline{POWERS2020}.}
     \label{fig:Matriz_de_confusao}
 \end{figure}
 
@@ -1328,7 +1312,7 @@ símbolos, construído com base na média ($\overline{r(t)}$) e no desvio padrã
 
 Mesmo com o alfabeto de cinco caracteres, observou-se que o crescimento exponencial inerente às cadeias de alta ordem compromete a viabilidade estatística do modelo 
 para dimensões $k \geq 4$. Nesse ponto, o tamanho da amostra de treinamento torna-se inferior ao conjunto de possibilidades, o que faria o modelo falhar diante de 
-sequências de observações inéditas. 
+sequências de observações inéditas, como ilustra a \autoref{fig:grafico_kblocos}. 
 
 Para mitigar esse problema, \citeonline{ARAUJO} adotam a abordagem proposta por \citeonline{MENDES}, conhecida como \textit{Less-than-k-Markov}. Esse método recorre a 
 probabilidades de matrizes de ordens menores $\{ k-1, k-2, k-3, ..., 2 \}$ de forma iterativa quando uma sequência específica de tamanho $k$ não é encontrada na amostra 
@@ -1338,19 +1322,19 @@ histórica.
     \centering
     \caption{Comparação do número de ocorrências de sequências de tamanho $k$ para $5^k$.}
     \includegraphics[width=0.8\textwidth]{images/grafico_kblocos.png}
-    \fonte{\cite{ARAUJO}, adaptado pelos autores.}
+    \fonte{\citeonline{ARAUJO}, adaptado pelos autores.}
     \label{fig:grafico_kblocos}
 \end{figure}
 
 Os autores concluem, através da análise de acurácia do modelo para o alfabeto de cinco símbolos, que o algoritmo performa consistentemente melhor em comparação ao 
-modelo de predição aleatório para todas as criptomoedas utilizadas na análise, conforme ilustrado na Figura~\ref{fig:Araujo_cinco_simbolos}. Esse comportamento sugere 
+modelo de predição aleatório para todas as criptomoedas utilizadas na análise, conforme ilustrado na \autoref{fig:Araujo_cinco_simbolos}. Esse comportamento sugere 
 que o componente de memória de curto prazo se manifesta de maneira robusta e similar no mercado de ativos digitais.
 
 \begin{figure}[htbp]
     \centering
     \caption{Erro médio obtido na predição para $k$ dimensões e $5$ símbolos.}
     \includegraphics[width=0.8\textwidth]{images/Araujo_cinco_simbolos.png}
-    \fonte{\cite{ARAUJO}.}
+    \fonte{\citeonline{ARAUJO}.}
     \label{fig:Araujo_cinco_simbolos}
 \end{figure}
 
@@ -1366,13 +1350,13 @@ estatística do treinamento, os autores testaram uma segunda configuração util
     \label{eq:alfabeto_tres_araujo}
 \end{equation}
 
-Ao agrupar flutuações pouco expressivas em torno da média, essa estratégia desconsiderou ruídos irrelevantes de alta frequência. Como resultado, observou-se uma diminuição significativa nos erros obtidos na predição, estendendo a vantagem do modelo empírico para blocos de ordens maiores e preservando a identificação de componentes de memória de curto e longo alcance.
+Ao agrupar flutuações pouco expressivas em torno da média, essa estratégia desconsiderou ruídos irrelevantes de alta frequência. Como resultado, observou-se uma diminuição significativa nos erros obtidos na predição (\autoref{fig:Araujo_tres_simbolos}), estendendo a vantagem do modelo empírico para blocos de ordens maiores e preservando a identificação de componentes de memória de curto e longo alcance.
 
 \begin{figure}[htbp]
     \centering
     \caption{Erro médio obtido na predição para $k$ dimensões e $3$ símbolos.}
     \includegraphics[width=0.8\linewidth]{images/Araujo_tres_simbolos.png}
-    \fonte{\cite{ARAUJO}.}
+    \fonte{\citeonline{ARAUJO}.}
     \label{fig:Araujo_tres_simbolos}
 \end{figure}
 
@@ -1415,7 +1399,7 @@ O presente trabalho corrobora a utilidade da janela de cinco minutos para captur
 
 \subsection{Síntese comparativa}
 
-A análise individual de cada um dos trabalhos relacionados permite compreender com maior clareza o posicionamento desta pesquisa no cenário acadêmico atual, bem como suas diferenças em relação às abordagens comumente adotadas na literatura. A Tabela \ref{tab:tabela_um} sintetiza os principais pontos de divergência entre os trabalhos analisados e as metodologias empregadas por seus respectivos autores.
+A análise individual de cada um dos trabalhos relacionados permite compreender com maior clareza o posicionamento desta pesquisa no cenário acadêmico atual, bem como suas diferenças em relação às abordagens comumente adotadas na literatura. A \autoref{tab:tabela_um} sintetiza os principais pontos de divergência entre os trabalhos analisados e as metodologias empregadas por seus respectivos autores.
 
 \begin{table}[htb]
     \centering
@@ -1463,7 +1447,7 @@ Sendo o foco estruturar a solução proposta, o capítulo descreve como foram co
 a coleta de dados, a modelagem preditiva baseada em Cadeias de Markov de alta ordem
 e Modelos Ocultos de Markov (HMM) e a avaliação de desempenho. Todas as decisões
 tecnológicas e arquiteturais adotadas na etapa de implementação foram fundamentadas
-na revisão bibliográfica discutida no Capítulo \ref{cap:revisao}.
+na revisão bibliográfica discutida no Capítulo~\ref{cap:revisao}.
 
 % ---------------------------------------------------------------
 % ---------------------------------------------------------------
@@ -1499,6 +1483,8 @@ A avaliação segue as métricas definidas na Seção~\ref{avaliacao}: matriz de
 estes dois últimos avaliam as probabilidades previstas sem depender da regra de decisão adotada.
 
 \section{Pipeline da solução}
+
+A \autoref{fig:pipeline} resume as etapas da solução, descritas a seguir.
 
 \begin{itemize}
 
@@ -1595,7 +1581,7 @@ estes dois últimos avaliam as probabilidades previstas sem depender da regra de
 \section{Arquitetura e coleta de dados}
 \label{sec:arquitetura}
 
-A solução é organizada em duas partes, ilustradas na Figura~\ref{fig:arquitetura}. A primeira é um serviço de coleta que mantém uma base de 
+A solução é organizada em duas partes, ilustradas na \autoref{fig:arquitetura}. A primeira é um serviço de coleta que mantém uma base de 
 dados histórica sempre atualizada. A segunda é o ambiente de experimentos, que trabalha sobre uma cópia congelada dessa base para que os 
 resultados possam ser reproduzidos.
 
@@ -1713,7 +1699,7 @@ Como explicado na coleta de dados, a fonte utilizada, a API da Binance, pode apr
 reprodutibilidade dos experimentos, foi fixado um período de dados, chamado de \textit{snapshot} e detalhado na 
 Seção~\ref{subsec:ambiente}. A \textit{snapshot} usada neste estudo contém os dados 
 disponíveis via API da Binance de 2017-08-17 04:00 até 2026-09-30 23:55 (UTC), e as métricas observadas nesse período estão na 
-Tabela~\ref{tab:lacunas}.
+\autoref{tab:lacunas}.
 
 \begin{table}[htb]
   \centering
@@ -1758,7 +1744,7 @@ O limiar principal é $s/3$. Em um dos trabalhos de referência \cite{ARAUJO}, n
 limiar para a discretização em três símbolos. Para suprir essa lacuna, este trabalho emprega diferentes limiares, o que 
 permite comparar o desempenho dos modelos em cada discretização.
 
-A Tabela~\ref{tab:distribuicao} 
+A \autoref{tab:distribuicao} 
 apresenta a distribuição dos símbolos nos dois modos de discretização (Seção~\ref{subsec:discretizacao}). 
 Observa-se nela que o parâmetro $k$ controla a largura da faixa do símbolo 0. Quanto maior o $k$, mais estreita é a faixa e 
 menor é a proporção de símbolos 0. No modo \textit{Blocks}, por exemplo, com $k = 3$, há uma proporção considerável de símbolos 
@@ -1815,7 +1801,7 @@ não dependem exclusivamente do conjunto de treinamento, uma vez que um bloco j�
 o bloco seguinte, também presente no conjunto de teste. Isso não utiliza informação futura, apenas dados já disponíveis naquele 
 momento, e difere do modo \textit{Global}, em que o teste é discretizado exclusivamente com estatísticas do treinamento.
 
-A Tabela~\ref{tab:distribuicao} mostra 
+A \autoref{tab:distribuicao} mostra 
 por que os dois modos foram mantidos. No modo \textit{Global} com limiar $s/3$, a proporção de símbolos 0 passa de 51,02\% no 
 treinamento para 67,96\% no teste, porque a volatilidade do período de teste é menor que a média do treinamento. No modo 
 \textit{Blocks}, com o mesmo limiar, passa de 42,33\% para 43,83\%. Isso é coerente com a literatura de normalização adaptativa, 
@@ -1831,7 +1817,7 @@ treinar os modelos e 5\% são usados para testá-los. A divisão é cronológica
 Na Seção~\ref{subsec:discretizacao}, destacou-se como a discretização por blocos é feita. Uma de suas características é usar as
 estatísticas do bloco anterior para categorizar os retornos do bloco atual. Desta forma, o primeiro bloco não possui símbolos e
 serve apenas para categorizar o bloco seguinte. Por este motivo, ao aumentar o número de meses de cada bloco, perde-se parte do
-conjunto de treino, enquanto o conjunto de teste permanece com o mesmo tamanho. A Tabela~\ref{tab:divisao} mostra essa proporção
+conjunto de treino, enquanto o conjunto de teste permanece com o mesmo tamanho. A \autoref{tab:divisao} mostra essa proporção
 para diferentes tamanhos de bloco.
 
 \begin{table}[htb]
@@ -2075,7 +2061,7 @@ transições entre os segmentos separados por lacunas são contadas como se os i
 lacunas afetam uma fração muito pequena das transições, esse efeito é desprezível, mas é registrado como limitação. 
 Além disso, o Numba não verifica se os índices acessados estão dentro dos limites dos vetores e, por isso, a 
 classe valida as sequências recebidas antes de repassá-las aos \textit{kernels}. A validação da implementação contra o 
-cálculo por força bruta e contra uma biblioteca de referência é descrita na Seção \ref{sec:garantia_qualidade}.
+cálculo por força bruta e contra uma biblioteca de referência é descrita na Seção~\ref{sec:garantia_qualidade}.
 
 %3.4.4
 \subsection{Garantia de qualidade}
@@ -2266,7 +2252,7 @@ Em cada uma, o MTD foi ajustado nas ordens 1 a 10, com 10 reinícios do algoritm
 finais da série (de 2026-04-17 a 2026-09-30), junto aos modelos de referência. 
 Duas perguntas orientam a análise: (i) o MTD prevê melhor que os modelos de referência o que acontece no próximo \textit{candle} 
 (ficar parado ou se mover)? (ii) quando o \textit{candle} se move, ele indica o sentido do movimento com desempenho superior? Antes de interpretar o desempenho, 
-a Tabela~\ref{tab:mtd_robustez} descarta que o resultado venha de falha de ajuste: todos os 6.000 reinícios convergem para a mesma solução, 
+a \autoref{tab:mtd_robustez} descarta que o resultado venha de falha de ajuste: todos os 6.000 reinícios convergem para a mesma solução, 
 e as transições que atravessam lacunas alteram a log-verossimilhança por símbolo em no máximo 0,000116 nats.
 
 \begin{table}[htb]
@@ -2291,7 +2277,7 @@ e as transições que atravessam lacunas alteram a log-verossimilhança por sím
 
 \subsection{Pergunta (i): prever se o mercado se move}
 
-O MTD supera a distribuição iid em verossimilhança em todas as configurações, mas por pouco. O ganho por símbolo fica entre 0,0172 e 0,1063 nats (mediana 0,0403), o que equivale a explicar, em mediana, apenas 3,66\% da entropia do modelo iid (Tabela~\ref{tab:mtd_resumo}). O BIC também não ajuda a escolher uma estrutura: a ordem de menor BIC é a máxima testada (10) nas 60 configurações, isto é, a verossimilhança cresce a cada lag adicionado, sem um mínimo interno, e os pesos de lag decaem lentamente (0,134 no lag 1 e 0,083 no lag 10, na configuração \textit{Blocks} de 1 mês com $s/3$). Esse é o perfil de uma memória longa e difusa, e não de uma dependência de ordem finita bem definida.
+O MTD supera a distribuição iid em verossimilhança em todas as configurações, mas por pouco. O ganho por símbolo fica entre 0,0172 e 0,1063 nats (mediana 0,0403), o que equivale a explicar, em mediana, apenas 3,66\% da entropia do modelo iid (\autoref{tab:mtd_resumo}). O BIC também não ajuda a escolher uma estrutura: a ordem de menor BIC é a máxima testada (10) nas 60 configurações, isto é, a verossimilhança cresce a cada lag adicionado, sem um mínimo interno, e os pesos de lag decaem lentamente (0,134 no lag 1 e 0,083 no lag 10, na configuração \textit{Blocks} de 1 mês com $s/3$). Esse é o perfil de uma memória longa e difusa, e não de uma dependência de ordem finita bem definida.
 
 \begin{table}[htb]
   \centering
@@ -2324,7 +2310,7 @@ O MTD supera a distribuição iid em verossimilhança em todas as configuraçõe
 \end{table}
 
 
-Em acurácia, o resultado depende da discretização. Com limiares grandes ($s/1$ e $s/2$), a maioria dos símbolos é 0 e o MTD praticamente empata com o modelo que sempre prevê 0: em \textit{Blocks} de 1 mês com $s/1$ ele acerta 80,34\% contra 80,36\%, e no modo \textit{Global} com $s/1$, 95,43\% contra 95,44\%. Nos limiares seguintes, o MTD passa a superar a classe majoritária do teste: nos modos \textit{Blocks}, de $s/3$ em diante, a diferença vai de 0,9 a 8,7 pontos percentuais (por exemplo, 47,1\% contra 43,8\% em \textit{Blocks} de 1 mês com $s/3$, e 41,6\% contra 35,0\% em \textit{Blocks} de 3 meses com $s/5$); no modo \textit{Global}, só a partir de $s/5$. Esse ganho, porém, é de volatilidade: a Tabela~\ref{tab:mtd_volatilidade_direcao} mostra que, quando o MTD prevê movimento, ele acerta 72,9\% das vezes em \textit{Blocks} de 1 mês com $s/3$ (a base de \textit{candles} que se movem é 56,2\%) e 60,7\% em \textit{Global} com $s/3$ (base de 32,0\%), mas esse acerto não se converte em direção: a coluna \textit{Dir. MTD} fica sempre próxima de 51\% e é praticamente igual à da cadeia de 1ª ordem.
+Em acurácia, o resultado depende da discretização. Com limiares grandes ($s/1$ e $s/2$), a maioria dos símbolos é 0 e o MTD praticamente empata com o modelo que sempre prevê 0: em \textit{Blocks} de 1 mês com $s/1$ ele acerta 80,34\% contra 80,36\%, e no modo \textit{Global} com $s/1$, 95,43\% contra 95,44\%. Nos limiares seguintes, o MTD passa a superar a classe majoritária do teste: nos modos \textit{Blocks}, de $s/3$ em diante, a diferença vai de 0,9 a 8,7 pontos percentuais (por exemplo, 47,1\% contra 43,8\% em \textit{Blocks} de 1 mês com $s/3$, e 41,6\% contra 35,0\% em \textit{Blocks} de 3 meses com $s/5$); no modo \textit{Global}, só a partir de $s/5$. Esse ganho, porém, é de volatilidade: a \autoref{tab:mtd_volatilidade_direcao} mostra que, quando o MTD prevê movimento, ele acerta 72,9\% das vezes em \textit{Blocks} de 1 mês com $s/3$ (a base de \textit{candles} que se movem é 56,2\%) e 60,7\% em \textit{Global} com $s/3$ (base de 32,0\%), mas esse acerto não se converte em direção: a coluna \textit{Dir. MTD} fica sempre próxima de 51\% e é praticamente igual à da cadeia de 1ª ordem.
 
 \begin{table}[htb]
   \centering
@@ -2351,14 +2337,14 @@ Em acurácia, o resultado depende da discretização. Com limiares grandes ($s/1
 
 \subsection{Pergunta (ii): prever a direção}
 
-Para medir a direção, o modelo é obrigado a escolher entre $-1$ e $+1$ nos \textit{candles} que de fato se moveram (regra que ignora o 0). Na configuração \textit{Blocks} de 1 mês com $s/3$, 26.903 \textit{candles} de teste se moveram, 13.682 de queda e 13.221 de alta, e o MTD da ordem 10 acerta 51,17\% (IC de 95\%: 50,58\% a 51,77\%), enquanto a cadeia de 1ª ordem acerta 51,21\% e a persistência, 48,79\%. O mesmo padrão aparece nas 60 configurações (Tabela~\ref{tab:mtd_resumo}):
+Para medir a direção, o modelo é obrigado a escolher entre $-1$ e $+1$ nos \textit{candles} que de fato se moveram (regra que ignora o 0). Na configuração \textit{Blocks} de 1 mês com $s/3$, 26.903 \textit{candles} de teste se moveram, 13.682 de queda e 13.221 de alta, e o MTD da ordem 10 acerta 51,17\% (IC de 95\%: 50,58\% a 51,77\%), enquanto a cadeia de 1ª ordem acerta 51,21\% e a persistência, 48,79\%. O mesmo padrão aparece nas 60 configurações (\autoref{tab:mtd_resumo}):
 \begin{itemize}
   \item a direção do MTD varia de 47,85\% a 51,71\% (mediana 51,20\%), e a margem sobre a melhor constante (sempre $-1$ ou sempre $+1$) tem mediana de apenas 0,82 ponto percentual e máximo de 1,54;
   \item a persistência fica sempre abaixo de 50\% (de 48,23\% a 49,80\%), ou seja, repetir o sinal anterior erra mais que acerta. Depois de um $-1$, o próximo movimento é $+1$ em 51,2\% dos casos, e depois de um $+1$ o próximo é $-1$ em 53,3\% (\textit{Blocks} de 1 mês, $s/3$, teste);
   \item a cadeia de 1ª ordem já captura essa reversão e iguala o MTD: a direção do MTD supera a da cadeia de 1ª ordem em apenas 6 das 60 configurações, com diferença mediana de $-0{,}21$ ponto percentual e máxima de $+0{,}16$, abaixo do erro padrão de cerca de 0,3 ponto percentual.
 \end{itemize}
 
-É necessário ser cuidadoso quanto ao que isso significa. Contra a melhor constante, a margem do MTD é estatisticamente detectável em boa parte das configurações: o IC de 95\% fica acima dela em 41 das 60, e em 26 delas a diferença permanece significativa mesmo com a correção de Bonferroni para 60 comparações (Tabela~\ref{tab:mtd_resumo}). Esses testes supõem observações independentes, o que a série não satisfaz (a volatilidade se agrupa), e por isso tendem a ser otimistas. Mas, mesmo aceitando-os, o ponto central é outro: a margem (no máximo 1,54 ponto percentual) já existe na cadeia de 1ª ordem. A memória longa, que é o que o MTD acrescenta, não traz informação direcional. A Tabela~\ref{tab:mtd_ordem} deixa isso explícito: de uma ordem para dez, a log-verossimilhança no teste sobe de $-1{,}0600$ para $-1{,}0236$ (ganho sobre o iid de 0,0154 para 0,0517 nats) e o BIC cai de 1.934.138 para 1.870.879, enquanto a direção permanece em 51,2\% (51,21\% na ordem 1, 51,17\% na ordem 10).
+É necessário ser cuidadoso quanto ao que isso significa. Contra a melhor constante, a margem do MTD é estatisticamente detectável em boa parte das configurações: o IC de 95\% fica acima dela em 41 das 60, e em 26 delas a diferença permanece significativa mesmo com a correção de Bonferroni para 60 comparações (\autoref{tab:mtd_resumo}). Esses testes supõem observações independentes, o que a série não satisfaz (a volatilidade se agrupa), e por isso tendem a ser otimistas. Mas, mesmo aceitando-os, o ponto central é outro: a margem (no máximo 1,54 ponto percentual) já existe na cadeia de 1ª ordem. A memória longa, que é o que o MTD acrescenta, não traz informação direcional. A \autoref{tab:mtd_ordem} deixa isso explícito: de uma ordem para dez, a log-verossimilhança no teste sobe de $-1{,}0600$ para $-1{,}0236$ (ganho sobre o iid de 0,0154 para 0,0517 nats) e o BIC cai de 1.934.138 para 1.870.879, enquanto a direção permanece em 51,2\% (51,21\% na ordem 1, 51,17\% na ordem 10).
 
 \begin{table}[htb]
   \centering
@@ -2390,7 +2376,7 @@ Os resultados convergem para uma explicação que vem dos próprios dados, e nã
 \textbf{A dependência está na volatilidade, não na direção.} Os retornos financeiros são em geral não 
 autocorrelacionados linearmente, mas apresentam agrupamento de volatilidade \cite{morettin2018analise}. 
 Na discretização em três símbolos, isso significa que a sequência de $\pm1$ e 0 é previsível quanto a 
-haver ou não movimento, mas quase imprevisível quanto ao sentido. É exatamente o que a Tabela \ref{tab:mtd_volatilidade_direcao} 
+haver ou não movimento, mas quase imprevisível quanto ao sentido. É exatamente o que a \autoref{tab:mtd_volatilidade_direcao} 
 mostra: o MTD detecta movimento com precisão de 60,7\% a 81,4\% (bem acima da base nas configurações em que 
 o movimento é minoria) e acerta o sentido em cerca de 51\%. O ganho de verossimilhança também cai à medida 
 que o limiar diminui (em \textit{Blocks} de 1 mês, de 0,0673 nats em $s/1$ para 0,0172 em $s/10$): quando os 
@@ -2399,13 +2385,13 @@ e agitação) fica diluída. O HMM de 3 estados reforça a leitura. Na configura
 (\textit{Blocks} de 1 mês, $s/3$), ele obtém verossimilhança maior que a do MTD da ordem 10 ($-1{,}0154$ 
 contra $-1{,}0236$ por símbolo) e BIC menor (1.858.005 contra 1.870.879) com um parâmetro a menos (14 contra 15), 
 mas acerta a direção em 50,13\% e nunca prevê $+1$: seus estados capturam regimes de volatilidade, 
-não de direção (Tabela~\ref{tab:mtd_ordem}). Um modelo cuja ordem ``ótima'' é sempre a máxima, 
+não de direção (\autoref{tab:mtd_ordem}). Um modelo cuja ordem ``ótima'' é sempre a máxima, 
 e que perde em verossimilhança para um modelo de poucos estados latentes, está aproximando um regime de 
 volatilidade com muitos lags.
 
 \textbf{O pouco de direção que existe é reversão de curtíssimo prazo.} A direção do MTD e a da cadeia de 1ª ordem coincidem, e a persistência (que prevê o oposto) fica abaixo de 50\%. Isso é compatível com ruído de microestrutura em alta frequência \cite{jjfinec}, no qual movimentos pequenos de um \textit{candle} tendem a ser parcialmente desfeitos no seguinte. Como esse efeito se esgota no lag 1, ordens maiores não o ampliam.
 
-\textbf{A série não é estacionária, e isso contamina até o ganho aparente.} A Tabela~\ref{tab:mtd_estacionariedade} mostra que, no modo \textit{Global} com $s/3$, a proporção de zeros salta de 51,02\% no treino para 67,96\% no teste, porque o período de teste é menos volátil que a média histórica; ao longo dos anos, essa proporção varia de 31,47\% (2017) a 67,73\% (2023). Justamente nesse modo o ganho de verossimilhança é o maior (0,1059 nats, contra 0,0454 a 0,0669 nos modos \textit{Blocks}), o que indica que parte do ``ganho'' é o MTD condicionando no contexto recente para se ajustar ao nível de volatilidade, e não a descoberta de uma dependência estável entre símbolos. O modo \textit{Blocks} reduz o deslocamento (de $+0{,}40$ a $+5{,}83$ pontos percentuais), mas não o elimina, e a direção continua em torno de 51\% em todos os tamanhos de bloco.
+\textbf{A série não é estacionária, e isso contamina até o ganho aparente.} A \autoref{tab:mtd_estacionariedade} mostra que, no modo \textit{Global} com $s/3$, a proporção de zeros salta de 51,02\% no treino para 67,96\% no teste, porque o período de teste é menos volátil que a média histórica; ao longo dos anos, essa proporção varia de 31,47\% (2017) a 67,73\% (2023). Justamente nesse modo o ganho de verossimilhança é o maior (0,1059 nats, contra 0,0454 a 0,0669 nos modos \textit{Blocks}), o que indica que parte do ``ganho'' é o MTD condicionando no contexto recente para se ajustar ao nível de volatilidade, e não a descoberta de uma dependência estável entre símbolos. O modo \textit{Blocks} reduz o deslocamento (de $+0{,}40$ a $+5{,}83$ pontos percentuais), mas não o elimina, e a direção continua em torno de 51\% em todos os tamanhos de bloco.
 
 \begin{table}[htb]
   \centering
@@ -2567,7 +2553,7 @@ A mesma estrutura aparece na configuração de discretização \textit{Global} c
 durações de 6 a 10 horas e transições diretas nulas entre os regimes extremos. Os regimes não são, portanto, um efeito da discretização adotada. 
 Esse resultado responde à primeira parte da hipótese secundária: o HMM de fato infere estados não observáveis com significado de mercado, em 
 linha com trabalhos que usam HMMs para identificar regimes no mercado de Bitcoin \cite{malekinezhad2026}. Resta verificar se esses regimes se 
-traduzem em capacidade de prever a direção do próximo movimento, o que é analisado na Seção \ref{sec:res_quando_onde}.
+traduzem em capacidade de prever a direção do próximo movimento, o que é analisado na Seção~\ref{sec:res_quando_onde}.
 
 \subsection{Estabilidade do ajuste}
 \label{sec:res_hmm_estabilidade}
@@ -2650,7 +2636,7 @@ escolhendo instantes ao acaso. Ele também acerta mais quando prevê o $0$: ness
 contra os $43{,}83\%$ da média do teste. O \textit{recall} de $42{,}56\%$ mostra, por outro lado, que o modelo antecipa menos da metade dos movimentos: 
 ele só aposta em movimento quando há sinais claros de que o mercado está agitado.
 
-Esse comportamento decorre diretamente dos regimes descritos na Seção \ref{sec:res_hmm_regimes}. O filtro \textit{forward} \cite{Rabiner1989} 
+Esse comportamento decorre diretamente dos regimes descritos na Seção~\ref{sec:res_hmm_regimes}. O filtro \textit{forward} \cite{Rabiner1989} 
 acompanha, a cada \textit{candle}, a probabilidade de o mercado estar em cada regime. Quando o regime agitado se torna o mais provável, 
 a probabilidade do símbolo $0$ cai, já que nesse regime ela é de apenas $22\%$, e o modelo passa a prever movimento. Como os regimes duram horas, 
 o fato de o mercado estar agitado agora é um bom indicador de que continuará agitado no próximo \textit{candle}.
@@ -2708,7 +2694,7 @@ A matriz de confusão do HMM, na \autoref{tab:res_confusao}, mostra o mesmo resu
 \end{table}
 
 O HMM nunca prevê o símbolo $+1$: sempre que aposta em movimento, aposta em queda. Isso ocorre porque, no regime agitado, a probabilidade de queda 
-supera a de alta por apenas $0{,}4$ ponto percentual (Tabela \ref{tab:res_hmm_estados}), uma diferença pequena o bastante para ser atribuída à 
+supera a de alta por apenas $0{,}4$ ponto percentual (\autoref{tab:res_hmm_estados}), uma diferença pequena o bastante para ser atribuída à 
 própria estimação, mas suficiente para que a queda seja sempre o símbolo de movimento mais provável. Além disso, as linhas $-1$ e $+1$ da 
 matriz são praticamente iguais: o modelo prevê $-1$ em $42{,}75\%$ das quedas reais e em $42{,}36\%$ das altas reais. 
 Ele não distingue uma alta de uma queda, apenas identifica os momentos em que algum movimento é provável.
@@ -2751,7 +2737,7 @@ Para cada novo \textit{candle}, o filtro \textit{forward} executa apenas um pass
 Assim, uma vez ajustado, o HMM pode produzir previsões em tempo real, a cada cinco minutos, sem custo relevante.
 
 O custo computacional, portanto, não é um impedimento ao uso do HMM. Se o ganho que ele oferece justifica esse custo depende do tipo de ganho considerado, o que é 
-discutido na Seção \ref{sec:res_discussao}.
+discutido na Seção~\ref{sec:res_discussao}.
 
 \section{Discussão sobre as hipóteses}
 \label{sec:res_discussao}
@@ -2814,8 +2800,8 @@ Os resultados confirmam o primeiro ponto da hipótese. O HMM inferiu três regim
 diferem na chance de o preço se mover, e não no sentido do movimento. Com eles, o HMM obteve a maior log-verossimilhança no teste e o menor BIC, este em todas as 
 60 configurações avaliadas. Há, portanto, ganho preditivo no sentido probabilístico: o HMM atribui mais probabilidade ao que de fato ocorre do que as Cadeias de Markov.
 
-Esse ganho, porém, está em antecipar \textit{quando} o preço se move, e não \textit{para onde}. O HMM acerta $73{,}94\%$ das vezes em que prevê movimento (Seção \ref{sec:res_movimento}), 
-mas seu acerto de direção, de $50{,}13\%$, não se distingue do acaso e fica abaixo do da cadeia de primeira ordem (Seção \ref{sec:res_direcao}). Seu F1 direcional 
+Esse ganho, porém, está em antecipar \textit{quando} o preço se move, e não \textit{para onde}. O HMM acerta $73{,}94\%$ das vezes em que prevê movimento (Seção~\ref{sec:res_movimento}), 
+mas seu acerto de direção, de $50{,}13\%$, não se distingue do acaso e fica abaixo do da cadeia de primeira ordem (Seção~\ref{sec:res_direcao}). Seu F1 direcional 
 (0,201, contra zero da cadeia) é maior apenas porque esta nunca prevê movimento; como mostrado na Seção~\ref{sec:res_direcao}, esse valor reflete o acerto do momento do movimento, e não do seu sentido. 
 O critério de não haver perda no acerto de direção não é atendido, e a hipótese secundária não é confirmada pelo critério adotado. 
 A conclusão mais precisa é que o HMM oferece ganho preditivo sobre a volatilidade, mas não sobre a direção.

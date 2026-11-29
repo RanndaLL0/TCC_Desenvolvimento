@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex tcc2"] 1795914293.49011 "tcc2.aux" "tcc2.bbl" "tcc2" 1795914359.08475 0
-  "./bibliografia_tcc2.bib" 1795912988.13616 31290 cd7dc5c594eb5900dbbfaa37635bd33e ""
+["bibtex tcc2"] 1795914792.27366 "tcc2.aux" "tcc2.bbl" "tcc2" 1795914794.29088 0
+  "./bibliografia_tcc2.bib" 1795914719.76504 31315 e914ec21f9cf2c56b9a62cf33b4869bf ""
   "/usr/share/texlive/texmf-dist/bibtex/bib/abntex2/abntex2-options.bib" 1357081713 5396 4eb260dac60f150ae608d45252853090 ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/abntex2/abntex2-alf.bst" 1543183680 60064 0819ac8568f9a482510a46e3a8a6f605 ""
-  "tcc2.aux" 1795914358.60988 93672 086b948bae1c345ddf6e57c5e01481d4 "pdflatex"
+  "tcc2.aux" 1795914793.88833 93680 de57b421d8cabd4f0596cbb4dd48b276 "pdflatex"
   (generated)
   "tcc2.bbl"
   "tcc2.blg"
   (rewritten before read)
-["makeindex tcc2.idx"] 1795551232.65464 "tcc2.idx" "tcc2.ind" "tcc2" 1795914359.08454 0
-  "tcc2.idx" 1795914357.27559 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+["makeindex tcc2.idx"] 1795551232.65464 "tcc2.idx" "tcc2.ind" "tcc2" 1795914794.29078 0
+  "tcc2.idx" 1795914792.82394 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   (generated)
   "tcc2.ilg"
   "tcc2.ind"
   (rewritten before read)
-["pdflatex"] 1795914356.6153 "tcc2.tex" "tcc2.pdf" "tcc2" 1795914359.08498 0
+["pdflatex"] 1795914792.39183 "tcc2.tex" "tcc2.pdf" "tcc2" 1795914794.29109 0
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1202520719 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -310,14 +310,14 @@
   "images/Matriz_de_confusao.png" 1792432561.48232 13893 2321996870989a6836ba91b7f9e14e80 ""
   "images/Timestamp.png" 1792432561.48232 16982 056aca09cadb7cce2c5ac91e2406d089 ""
   "images/grafico_kblocos.png" 1792432561.48232 54023 fa8707e1bc429cfc9390fa4b4af4c26b ""
-  "tcc2.aux" 1795914358.60988 93672 086b948bae1c345ddf6e57c5e01481d4 "pdflatex"
-  "tcc2.bbl" 1795914293.62179 11812 d1696afb1f03988b39b702a23cd9742d "bibtex tcc2"
-  "tcc2.brf" 1795914358.62762 8289 f5272b1f221a430471937296843b88ff "pdflatex"
+  "tcc2.aux" 1795914793.88833 93680 de57b421d8cabd4f0596cbb4dd48b276 "pdflatex"
+  "tcc2.bbl" 1795914792.3869 11761 04ede5d10c78c2181d5ebacd2e8e83d6 "bibtex tcc2"
+  "tcc2.brf" 1795914793.89996 8289 f5272b1f221a430471937296843b88ff "pdflatex"
   "tcc2.ind" 1795551233.16457 0 d41d8cd98f00b204e9800998ecf8427e "makeindex tcc2.idx"
-  "tcc2.lof" 1795914358.62887 1792 8f728cfb02e14bd6c4574f3a5bc53c5d "pdflatex"
-  "tcc2.lot" 1795914358.62887 3078 a3e940872f33082b21ebffcc0a49f6df "pdflatex"
-  "tcc2.tex" 1795914356.37696 207127 ad46c0322a3dd7a8b61e2a58381f6bd2 ""
-  "tcc2.toc" 1795914358.62887 11327 e29226725d7b100d871dbe04711b8ace "pdflatex"
+  "tcc2.lof" 1795914793.9007 1792 8f728cfb02e14bd6c4574f3a5bc53c5d "pdflatex"
+  "tcc2.lot" 1795914793.9007 3078 a3e940872f33082b21ebffcc0a49f6df "pdflatex"
+  "tcc2.tex" 1795914789.52352 206946 a9a63358c4d6147b9dfc11ae5ec7945e ""
+  "tcc2.toc" 1795914793.9007 11327 e29226725d7b100d871dbe04711b8ace "pdflatex"
   (generated)
   "tcc2.aux"
   "tcc2.brf"
