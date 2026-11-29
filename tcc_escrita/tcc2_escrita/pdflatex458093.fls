@@ -1,0 +1,4 @@
+PWD /home/feliperamos/Estudo/TCC_Desenvolvimento/tcc_escrita/tcc2_escrita
+INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
+INPUT /usr/share/texlive/texmf-dist/web2c/texmf.cnf
+INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt

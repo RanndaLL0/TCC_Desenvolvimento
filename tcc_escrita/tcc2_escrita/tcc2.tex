@@ -27,7 +27,6 @@
 \usepackage{color}                  % Controle de cores
 \usepackage{graphicx}               % Inclusão de gráficos
 \usepackage{microtype}              % Melhorias de justificação
-\usepackage{float}                  % Para posicionamento de figuras
 \usepackage{booktabs}               % Tabelas profissionais
 \usepackage{multirow}               % Células mescladas em tabelas
 \usepackage{longtable}              % Tabelas longas
@@ -161,8 +160,9 @@ discretização causal dos retornos em três símbolos. Também foi feita a impl
 validado contra uma biblioteca de referência. Os experimentos avaliaram, em 60 configurações de discretização, a log-verossimilhança fora da amostra, 
 o BIC, a acurácia, o F1 das classes direcionais e o acerto de direção. Os resultados 
 mostraram que o HMM se destaca na log-verossimilhança e na identificação de regimes de volatilidade interpretáveis, obtendo o menor BIC em todas as 60 configurações. 
-A ordem escolhida pelo BIC foi a maior testada em todas as configurações, indicando uma memória longa e difusa, sem ganho de direção, 
-enquanto nenhum dos modelos apresentou acerto superior ao de uma previsão que repete sempre o mesmo sinal. Como extensões naturais deste trabalho, 
+No MTD, a ordem escolhida pelo BIC foi a maior testada em todas as configurações, indicando uma memória longa e difusa, sem ganho de direção.
+Na direção, a vantagem do MTD sobre uma previsão que repete sempre o mesmo sinal foi de no máximo 1,54 ponto percentual, margem já obtida pela cadeia
+de primeira ordem, e o HMM não superou essa previsão na configuração principal. Como extensões naturais deste trabalho,
 destacam-se a combinação do HMM como previsor de volatilidade com modelos voltados à direção, a avaliação da direção condicionada 
 aos regimes identificados, a aplicação a outros ativos e a consideração de custos de transação.
 
@@ -181,19 +181,19 @@ aos regimes identificados, a aplicação a outros ativos e a consideração de c
 % resumo em língua estrangeira vem logo após o resumo em português.
 \begin{resumo}[Abstract]
  \begin{otherlanguage*}{english}
-   Cryptocurrencies, particularly Bitcoin, present high volatility and a large trading volume, which makes it difficult to anticipate their price behavior over short time intervals. 
-   The literature applying Markov Chains to these assets focuses on daily or hourly windows, where the exponential growth in the number of parameters limits the models' order. 
-   Thus, one solution is to use more compact stochastic models, such as high-order Markov Chains in the Mixture Transition Distribution (MTD) model and Hidden Markov Models (HMM).
-
-   The main objective of this work is to evaluate the ability of these models to predict the direction of Bitcoin's next movement in five-minute windows, comparing them to 
-   benchmark models and identifying what kind of temporal dependence each can capture. Nine years of quotes for the BTC/USDT pair were collected and stored, and a causal 
-   discretization of the returns into three symbols was defined. The MTD and an HMM optimized in Numba were also implemented and validated against a reference library.
-
-   The experiments evaluated, across 60 discretization settings, the out-of-sample log-likelihood, the BIC, the accuracy, the F1 score of the directional classes, and the 
-   directional hit rate. The results showed that the HMM stands out in log-likelihood and in the identification of interpretable volatility regimes, obtaining the lowest 
-   BIC across all 60 settings. The MTD captured a memory extending up to ten lags, while none of the models presented a hit rate superior to a prediction that consistently 
-   repeats the same sign. As natural extensions of this work, we highlight the combination of the HMM as a volatility predictor with direction-oriented models, 
-   the evaluation of direction conditioned on the identified regimes, the application to other assets, and the consideration of transaction costs.
+   Cryptocurrencies, particularly Bitcoin, present high volatility and a large trading volume, which makes it difficult to anticipate their price behavior over short time intervals.
+   The literature that applies Markov chains to these assets focuses on daily or hourly windows, in which the exponential growth in the number of parameters limits the order of the models.
+   Thus, one solution is to use more compact stochastic models, such as high-order Markov chains in the Mixture Transition Distribution (MTD) model and Hidden Markov Models (HMM).
+   The main objective of this work is to evaluate the ability of these models to predict the direction of Bitcoin's next movement in five-minute windows, comparing them to
+   benchmark models and identifying what kind of temporal dependence each one can capture. Nine years of BTC/USDT quotes were collected and stored, and a causal
+   discretization of the returns into three symbols was defined. The MTD and an HMM optimized with Numba were also implemented, the latter validated against a reference library.
+   The experiments evaluated, across 60 discretization settings, the out-of-sample log-likelihood, the BIC, the accuracy, the F1 score of the directional classes, and the
+   directional hit rate. The results showed that the HMM stands out in log-likelihood and in the identification of interpretable volatility regimes, obtaining the lowest
+   BIC in all 60 settings. For the MTD, the order selected by the BIC was the highest one tested in every setting, indicating a long and diffuse memory with no directional gain.
+   Regarding direction, the MTD's advantage over a prediction that always repeats the same sign was at most 1.54 percentage points, a margin already achieved by the
+   first-order chain, and the HMM did not outperform that prediction in the main setting. As natural extensions of this work, we highlight the combination of the HMM
+   as a volatility predictor with direction-oriented models, the evaluation of direction conditioned on the identified regimes, the application to other assets,
+   and the consideration of transaction costs.
 
    \vspace{\onelineskip}
 
@@ -233,15 +233,19 @@ aos regimes identificados, a aplicação a outros ativos e a consideração de c
 \vspace{\onelineskip}
 
 \begin{center}
-\begin{tabular}{@{}p{3.2cm}p{0.6\textwidth}@{}}
+\begin{tabular}{@{}p{4cm}p{0.6\textwidth}@{}}
 \toprule
 \textbf{Abreviatura/Sigla} & \textbf{Significado} \\
 \midrule
+API     & \emph{Application Programming Interface} (Interface de Programação de Aplicações) \\
 BIC     & \emph{Bayesian Information Criterion} (Critério de Informação Bayesiano) \\
 BTC     & \emph{Bitcoin} \\
+CPU     & \emph{Central Processing Unit} (Unidade Central de Processamento) \\
 EM      & \emph{Expectation-Maximization} (Maximização da Expectativa) \\
 HMM     & \emph{Hidden Markov Model} (Modelo Oculto de Markov) \\
 IC      & Intervalo de Confiança \\
+iid     & Independente e identicamente distribuído \\
+JSON    & \emph{JavaScript Object Notation} \\
 LDA     & \emph{Linear Discriminant Analysis} (Análise Discriminante Linear) \\
 LL      & \emph{Log-Likelihood} (Log-verossimilhança) \\
 LSTM    & \emph{Long Short-Term Memory} \\
@@ -250,8 +254,13 @@ MAPE    & \emph{Mean Absolute Percentage Error} (Erro Percentual Absoluto Médio
 ML      & \emph{Machine Learning} (Aprendizado de Máquina) \\
 MTD     & \emph{Mixture Transition Distribution} (Mistura de Distribuições de Transição) \\
 QDA     & \emph{Quadratic Discriminant Analysis} (Análise Discriminante Quadrática) \\
+REST    & \emph{Representational State Transfer} (Transferência de Estado Representacional) \\
 RMSE    & \emph{Root Mean Square Error} (Raiz do Erro Quadrático Médio) \\
+SHA     & \emph{Secure Hash Algorithm} (Algoritmo de \emph{Hash} Seguro) \\
+SSH     & \emph{Secure Shell} \\
 SVM     & \emph{Support Vector Machine} (Máquina de Vetores de Suporte) \\
+USDT    & \emph{Tether} (criptomoeda pareada ao dólar americano) \\
+UTC     & \emph{Coordinated Universal Time} (Tempo Universal Coordenado) \\
 XGBoost & \emph{Extreme Gradient Boosting} \\
 \bottomrule
 \end{tabular}
@@ -320,21 +329,21 @@ jogos digitais e contratos digitais \cite{CHUEN}. Contudo, a identificação dos
 A dinâmica desses ativos é influenciada por um ecossistema multifacetado que envolve desde atualizações tecnológicas e marcos regulatórios até políticas 
 monetárias e a própria psicologia comportamental dos investidores \cite{CHEN}. 
 
-Sob a ótica macroeconômica, \citeonline{BENJAMIN} investigaram as relações de causalidade do Bitcoin e identificou que variações no preço do ativo precedem 
+Sob a ótica macroeconômica, \citeonline{BENJAMIN} investigaram as relações de causalidade do Bitcoin e identificaram que variações no preço do ativo precedem 
 mudanças nas expectativas de inflação futura (\textit{forward inflation rates}). É importante notar que a recíproca não foi verificada, sugerindo que o mercado 
 de criptoativos atua como um indicador antecipado, mas não é necessariamente afetado pelas estimativas inflacionárias vigentes. O estudo conclui, ainda, que 
 existem evidências robustas de que crescimentos inesperados no preço do Bitcoin estão associados a aumentos significativos e persistentes nas taxas de inflação 
 esperadas.
 
 Estudos seminais na literatura financeira, como o de \citeonline{URQUHART}, apresentaram evidências de que os retornos das séries temporais do Bitcoin 
-possuíam um comportamento próximo ao aleatório, sugerindo uma ineficiência de mercado em seus estágios iniciais. Contudo, 
-pesquisas mais recentes indicam uma mudança nessa dinâmica. \citeonline{NASCIMENTO} demonstra que as séries temporais de criptoativos possuem, de fato, 
+não seguiam um passeio aleatório, o que indica um mercado ineficiente em seus estágios iniciais, embora com sinais de que caminhava 
+para a eficiência. Pesquisas mais recentes reforçam a existência de dependência temporal: \citeonline{NASCIMENTO} demonstra que as séries temporais de criptoativos possuem, de fato, 
 memória de longo alcance. Além de comprovar a existência dessa dependência temporal, o referido estudo identifica as ordens de Cadeias de Markov que apresentam 
-o melhor desempenho preditivo, utilizando métricas como a Raiz do Erro Quadrático Médio, do inglês \textit{Root Mean Square Error} (RMSE), o Erro Médio Absoluto, do inglês \textit{Mean Absolute Error} (MAE) e o Erro Percentual Absoluto Médio, do inglês \textit{Mean Absolute Percentage Error} (MAPE), as quais garantem a validade dos resultados independentemente da escala dos conjuntos de dados. Estudos como o de \citeonline{Petukhina2021}
+o melhor desempenho preditivo, utilizando métricas como a Raiz do Erro Quadrático Médio, do inglês \textit{Root Mean Square Error} (RMSE), o Erro Médio Absoluto, do inglês \textit{Mean Absolute Error} (MAE) e o Erro Percentual Absoluto Médio, do inglês \textit{Mean Absolute Percentage Error} (MAPE). Entre elas, o MAPE, por ser expresso em termos percentuais, permite comparar os resultados independentemente da escala dos conjuntos de dados, ao contrário do RMSE e do MAE. Estudos como o de \citeonline{Petukhina2021}
 apresentam que, por mais que modelos preditivos não dominem por completo o mercado de transações, estes possuem certa expressividade nas transações realizadas.
 
 No que tange à periodicidade dos dados, \citeonline{NASCIMENTO} fundamenta sua análise em preços de fechamento diários, calculados por meio do retorno 
-logarítmico $\log(Z_t) - \log(Z_{t-1})$. De forma semelhante, \citeonline{ARAUJO} utiliza a mesma metodologia de retornos, porém aplicada a intervalos de 
+logarítmico $\ln(Z_t) - \ln(Z_{t-1})$. De forma semelhante, \citeonline{ARAUJO} utiliza a mesma metodologia de retornos, porém aplicada a intervalos de 
 fechamento de uma hora. Em ambos os trabalhos, a discretização das variações é realizada por meio de um alfabeto que classifica diferentes comportamentos. 
 \citeonline{ARAUJO} utiliza um alfabeto de três caracteres, estabelecendo as seguintes classes: oscilações positivas, pequenas oscilações não significativas e 
 oscilações negativas. Por sua vez, \citeonline{NASCIMENTO} emprega alfabetos classificatórios de tamanhos distintos. Ambos os autores concluem que a utilização de 
@@ -342,11 +351,9 @@ alfabetos com muitos caracteres gera inviabilidade estatística e impõe limites
 
 A presente pesquisa justifica-se pela proposta de transpor essa análise para uma granularidade de alta frequência: intervalos de cinco minutos. Esta escala 
 é estratégica por dois motivos centrais: primeiro, permite investigar se a previsibilidade estatística e a memória do ativo se sustentam na microestrutura do 
-mercado, segundo, fornece o volume de dados necessário para a implementação de modelos estocásticos mais complexos, como Cadeias de Markov de ordens superiores
+mercado; segundo, fornece o volume de dados necessário para a implementação de modelos estocásticos mais complexos, como Cadeias de Markov de ordens superiores
 e Modelos Ocultos de Markov, do inglês \textit{Hidden Markov Model} (HMM). A utilização de HMMs, em particular, traz o benefício de traduzir variações comportamentais
 para a compreensão de cenários de mercado não observáveis diretamente \cite{malekinezhad2026}.
-
-Cadeias de Markov de alta ordem, no modelo MTD, e Modelos Ocultos de Markov, treinados sobre os retornos do Bitcoin em janelas de cinco minutos discretizados em três símbolos, preveem a direção do próximo movimento do ativo com desempenho superior ao de modelos de referência?
 
 % ---------------------------------------------------------------
 \section{Formulação do problema}
@@ -381,9 +388,9 @@ Para extrair valor dessa microestrutura de mercado e de suas oscilações, a mod
 
 A hipótese principal deste trabalho é que a sequência de movimentos do Bitcoin,
 em intervalos de cinco minutos, apresenta dependência temporal suficiente para que uma
-Cadeia de Markov estime probabilidades de transição capazes de prever a direção
-do próximo movimento com desempenho superior a modelos ingênuos empíricos, 
-especificamente os modelos aleatório e de persistência.
+Cadeia de Markov de alta ordem (MTD) estime probabilidades de transição capazes de prever a direção
+do próximo movimento com desempenho superior ao dos modelos de referência, 
+especificamente os modelos aleatório, de frequências e de persistência e a cadeia de primeira ordem.
 
 Como hipótese secundária, investiga-se se a utilização de um HMM, motivada por sua capacidade 
 teórica de inferir estados não observáveis (como potenciais regimes de mercado e volatilidade) e atuar
@@ -417,8 +424,8 @@ da série contribui para a previsão, e comparar seu desempenho preditivo com o 
     \item Estabelecer e aplicar um critério de discretização para representar de maneira classificatória os movimentos direcionais do ativo;
     \item Implementar e treinar modelos de Mistura de Distribuições de Transição, visando identificar a partir de qual 
     ordem a dependência temporal se torna estatisticamente relevante;
-    \item Desenvolver e treinar um Modelo HMM para inferir a influência de estados ocultos no comportamento do preço.
-    \item Avaliar e comparar o desempenho preditivo dos modelos desenvolvidos em relação aos modelos empíricos de referência (aleatório,frequências, cadeia de primeira ordem e persistência).
+    \item Desenvolver e treinar um Modelo HMM para inferir a influência de estados ocultos no comportamento do preço;
+    \item Avaliar e comparar o desempenho preditivo dos modelos desenvolvidos em relação aos modelos empíricos de referência (aleatório, frequências, persistência e cadeia de primeira ordem).
 \end{enumerate}
 
 % ===============================================================
@@ -475,7 +482,7 @@ Ao final desse processo, foram lidos efetivamente 30 trabalhos que compõem o es
 
 Pode-se observar o fluxo descrito acima na \autoref{fig:fluxograma_metodologia}:
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
     \caption{Fluxograma do processo de seleção e composição bibliográfica.}
     \label{fig:fluxograma_metodologia}
@@ -518,9 +525,8 @@ Pode-se observar o fluxo descrito acima na \autoref{fig:fluxograma_metodologia}:
 \label{sec:referencial}
 
 Esta seção aborda a definição de moedas virtuais, com foco específico nas criptomoedas.
-Em seguida, são apresentados os fundamentos analíticos do estudo, explicando o comporta-
-mento das séries temporais financeiras, as Cadeias de Markov e suas aplicações, bem como
-os Modelos Ocultos de Markov, do inglês \textit{Hidden Markov Model} (HMM). Por fim, detalha-se o processo de discretização de
+Em seguida, são apresentados os fundamentos analíticos do estudo, explicando o comportamento das séries temporais financeiras, as Cadeias de Markov e suas aplicações, bem como
+os Modelos Ocultos de Markov (HMM). Por fim, detalha-se o processo de discretização de
 dados, seguido pela apresentação e justificativa das métricas de avaliação utilizadas.
 
 \subsection{Mercado financeiro e ativos digitais}
@@ -540,7 +546,7 @@ conhecidos é o Bitcoin, que é, na verdade, uma criptomoeda como apontado por \
 Criptomoedas são definidas como ``moedas digitais conversíveis'' e em outras legislações
 como ``equivalente digital a dinheiro'' \cite{papadopoulos2024blockchain}. De todo modo, essas
 definições são aplicadas às criptomoedas que são convertidas para moedas oficiais utilizando
-mercados digitais e sites de câmbio. De todo modo, moedas digitais não podem ser
+mercados digitais e sites de câmbio. Ainda assim, moedas digitais não podem ser
 consideradas dinheiro sob o olhar clássico \cite{papadopoulos2024blockchain}.
 
 \subsubsection{Bitcoin}
@@ -556,7 +562,7 @@ efetuem pagamentos sem a necessidade de uma terceira entidade de confiança, for
 assim o ponto a ponto. Em seu trabalho \citeonline{nakamoto2008bitcoin} propõe que nós da rede atuem
 como validadores das transações realizadas dentro do sistema.
 As transações são definidas como um encadeamento de assinaturas digitais, como
-podemos observar na \autoref{fig:bitcoin_transacao}. Para realizar uma transferência o proprietário remetente
+se observa na \autoref{fig:bitcoin_transacao}. Para realizar uma transferência, o proprietário remetente
 transfere o valor assinando o \textit{hash} da transação anterior e a chave pública do proprietário
 destinatário, adicionando ambos ao final da transação.
 
@@ -570,48 +576,48 @@ destinatário, adicionando ambos ao final da transação.
 
 Em seu trabalho \citeonline{nakamoto2008bitcoin} descreve que as transações realizadas no sistema são publicamente anunciadas e a validade das
 transações se baseia em um mecanismo de consenso baseado em poder computacional
-(Proof-of-Work). Se a maioria do poder computacional da rede validar um bloco de
+(\textit{Proof-of-Work}). Se a maioria do poder computacional da rede validar um bloco de
 transações, então este bloco é adicionado ao histórico da rede através de um sistema
-de validação temporal (timestamp) diferente de outros sistemas que dependem de uma
-entidade central administradora, cada bloco possui informações sobre os blocos anteriores
-fazendo assim um encadeamento dos blocos (blockchain). Contudo o sistema precisa de
+de validação temporal (\textit{timestamp}). Diferentemente de outros sistemas, que dependem de uma
+entidade central administradora, cada bloco possui informações sobre os blocos anteriores,
+formando assim um encadeamento dos blocos (\textit{blockchain}). Contudo, o sistema precisa de
 um meio de validar se um proprietário não realizou uma transação dupla, gastando uma
-mesma moeda duas vezes, e para isso o sistema conta com um serviço chamado timestamp.
+mesma moeda duas vezes, e para isso o sistema conta com um serviço chamado \textit{timestamp}.
 
-\subsubsection{Timestamp}
+\subsubsection{\textit{Timestamp}}
 
 Para \citeonline{nakamoto2008bitcoin}, o \textit{timestamp} não é apenas ``data e hora'', mas sim um sistema
 de validação temporal descentralizado. Esse sistema é responsável por aplicar
-a função \textit{hash} em blocos de transações, \textit{hash} é uma função matemática criptográfica que transforma qualquer conjunto de dados em uma sequência única de caracteres de tamanho
+a função \textit{hash} em blocos de transações. O \textit{hash} é uma função matemática criptográfica que transforma qualquer conjunto de dados em uma sequência única de caracteres de tamanho
 fixo, sendo único para cada bloco. O serviço depois é responsável por divulgar o \textit{hash} do
 bloco pela rede. Cada novo bloco emitido pelo sistema inclui o \textit{hash} do bloco anterior em
 sua composição, formando assim uma cadeia (\textit{chain}) onde cada bloco subsequente reafirma
-a validade dos blocos anteriores. Podemos observar esse funcionamento na \autoref{fig:bitcoin_transacao2}, onde o
-serviço de \textit{timestamp} aplica a função a um bloco, depois o hash é propagado e usado
+a validade dos blocos anteriores. Esse funcionamento é ilustrado na \autoref{fig:bitcoin_transacao2}, em que o
+serviço de \textit{timestamp} aplica a função a um bloco e, depois, o \textit{hash} é propagado e usado
 para compor a função \textit{hash} do próximo bloco.
 
 \begin{figure}[htbp]
     \centering
-    \caption{Funcionamento do serviço de timestamp.}
+    \caption{Funcionamento do serviço de \textit{timestamp}.}
     \includegraphics[width=0.8\textwidth]{images/Timestamp.png}
     \fonte{\cite{nakamoto2008bitcoin}, adaptado pelos autores.}
     \label{fig:bitcoin_transacao2}
 \end{figure}
 
-\subsubsection{Proof-of-Work}
-Para implementar um serviço timestamp como descrito anteriormente, é utilizado outro sistema, o \textit{Proof-of-Work} (Prova de trabalho). As provas de trabalho envolvem aplicar uma
-função hash a um bloco e verificar se esse hash começa com uma quantidade específica de zeros. Para chegar em um hash que respeite essa condição é adicionado
-ao bloco um número que é utilizado apenas uma vez (Nonce) e depois a função hash é aplicada ao bloco, uma vez que o hash não respeite a regra basta escolher outro 
-nonce e aplicar a função hash novamente até que o hash respeite a regra imposta \cite{nakamoto2008bitcoin}. 
+\subsubsection{\textit{Proof-of-Work}}
+Para implementar um serviço de \textit{timestamp} como o descrito anteriormente, é utilizado outro sistema, o \textit{Proof-of-Work} (prova de trabalho). As provas de trabalho envolvem aplicar uma
+função \textit{hash} a um bloco e verificar se esse \textit{hash} começa com uma quantidade específica de zeros. Para chegar a um \textit{hash} que respeite essa condição, é adicionado
+ao bloco um número que é utilizado apenas uma vez (\textit{nonce}) e, depois, a função \textit{hash} é aplicada ao bloco. Caso o \textit{hash} não respeite a regra, basta escolher outro 
+\textit{nonce} e aplicar a função \textit{hash} novamente, até que o \textit{hash} respeite a regra imposta \cite{nakamoto2008bitcoin}. 
 
-Essa prova de trabalho é essencialmente um modelo de um voto por CPU. O incentivo para que os nós participem da prova de trabalho é que os participantes são recompensados,
-o primeiro nó a conseguir achar o hash para o bloco receberá moedas criadas recentemente \cite{CHUEN}.
+Essa prova de trabalho é essencialmente um modelo de um voto por CPU. O incentivo para que os nós participem da prova de trabalho é que os participantes são recompensados:
+o primeiro nó a conseguir achar o \textit{hash} para o bloco receberá moedas criadas recentemente \cite{CHUEN}.
 
-Podemos observar na \autoref{fig:blockchain} o funcionamento do encadeamento dos blocos.
+A \autoref{fig:blockchain} ilustra o funcionamento do encadeamento dos blocos.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \caption{Encadeamento de blocos na blockchain.}
+    \caption{Encadeamento de blocos na \textit{blockchain}.}
     \includegraphics[width=0.85\textwidth]{images/Blockchain}
     \fonte{\cite{nakamoto2008bitcoin}, adaptado pelos autores.}
     \label{fig:blockchain}
@@ -624,28 +630,28 @@ Os passos de funcionamento da rede são:
     \item Novas transações são transmitidas a todos os nós.
     \item Cada nó coleta as novas transações e gera um bloco.
     \item Cada nó tenta encontrar a prova de dificuldade para seu bloco.
-    \item Quando um nó encontra a prova de dificuldade ele transmite a prova para toda a rede.
+    \item Quando um nó encontra a prova de dificuldade, ele transmite a prova para toda a rede.
     \item Os nós da rede aceitam o bloco transmitido apenas se todas as transações são válidas e não foram gastas anteriormente.
-    \item Os nós expressam o consenso de aprovação para o bloco usando o hash do bloco aceito para criar o próximo bloco da cadeia.
+    \item Os nós expressam o consenso de aprovação para o bloco usando o \textit{hash} do bloco aceito para criar o próximo bloco da cadeia.
 \end{enumerate}
 
 \subsection{Macroeconomia e Bitcoin}
 Conforme demonstrado por \citeonline{BENOMRANE2025}, análises baseadas em retornos diários mostram-se inadequadas para a avaliação de eventos macroeconômicos em 
 criptoativos. Uma vez que os choques gerados por indicadores de inflação são incorporados nos preços de forma quase instantânea, o recurso a uma frequência diária 
-resultaria no mascaramento dessas reações intradiárias. Portanto, para analisar melhor a volatilidade do Bitcoin, serão usadas janelas de fechamento de 5 minutos,
-como demonstrado por \citeonline{GONZALEZ2025}, o intervalo de 5 minutos possui os resultados mais acurados, intervalos de granularidade mais fina possuem muito ruído o que pode gerar
+resultaria no mascaramento dessas reações intradiárias. Portanto, para analisar melhor a volatilidade do Bitcoin, serão usadas janelas de fechamento de cinco minutos.
+Como demonstrado por \citeonline{GONZALEZ2025}, o intervalo de cinco minutos possui os resultados mais acurados, enquanto intervalos de granularidade mais fina possuem muito ruído, o que pode gerar
 distorção na volatilidade e nos resultados do estudo.
 
 \subsection{Séries temporais financeiras}
 
 Uma série temporal é qualquer conjunto de observações ordenadas no tempo \cite{morettin2018analise}. Frequentemente, uma série temporal discreta é obtida pela amostragem de uma série contínua em intervalos de tempo iguais. É importante notar que aquilo que se denomina série temporal corresponde, na realidade, a apenas uma das muitas trajetórias possíveis que poderiam ter sido observadas a partir de um determinado processo, fenômeno ou evento \cite{morettin2018analise}. A série de retornos do Bitcoin configura uma série univariável e unidimensional, isto é, dado o parâmetro tempo $t$, obtém-se o retorno do ativo no instante correspondente, e sua série descrita sob intervalos de tempo constante configura uma série temporal discreta.
 
-Segundo \citeonline{morettin2018analise}, a análise de séries temporais pode ser utilizada para alcançar diferentes objetivos, entre os quais se destacam
+Segundo \citeonline{morettin2018analise}, a análise de séries temporais pode ser utilizada para alcançar diferentes objetivos, entre os quais se destacam:
 
 \begin{itemize}
-    \item investigar o mecanismo gerador da série, isto é, compreender o que origina o dado observado
-    \item realizar previsões de valores futuros, sejam elas de curto ou de longo prazo
-    \item descrever e analisar o comportamento da série, identificando a existência de tendências, ciclos e variações sazonais
+    \item investigar o mecanismo gerador da série, isto é, compreender o que origina o dado observado;
+    \item realizar previsões de valores futuros, sejam elas de curto ou de longo prazo;
+    \item descrever e analisar o comportamento da série, identificando a existência de tendências, ciclos e variações sazonais;
     \item buscar periodicidades relevantes nos dados.
 \end{itemize}
 
@@ -657,7 +663,7 @@ o comportamento da série de retornos do Bitcoin e as propriedades que a disting
 As séries financeiras, embora compartilhem da estrutura geral descrita acima, possuem propriedades particulares que as distinguem de outras séries temporais. Em geral, não se trabalha com a série de preços, mas com a série de retornos, por razões tanto estatísticas quanto econômicas. Uma das transformações mais empregadas é o retorno logarítmico, também denominado retorno composto contínuo, definido como
 
 \begin{equation}
-    r_t = \log\!\left(\frac{P_t}{P_{t-1}}\right) = p_t - p_{t-1} = \Delta \log(P_t),
+    r_t = \ln\!\left(\frac{P_t}{P_{t-1}}\right) = p_t - p_{t-1} = \Delta \ln(P_t),
     \label{retorno_logaritmico}
 \end{equation}
 
@@ -673,16 +679,16 @@ De modo geral, o retorno logarítmico acumulado em vários períodos é a soma d
 
 Uma das suposições mais recorrentes na análise de séries temporais é a de estacionariedade, segundo a qual a série se desenvolve aleatoriamente no tempo em torno de uma média constante, refletindo um comportamento de equilíbrio e constância. Na prática, as séries temporais não costumam apresentar algum tipo de estacionariedade no seu comportamento. As séries financeiras, em particular, costumam exibir tendências, fases de alta, de baixa e de lateralização, o que afasta a propriedade de estacionariedade quando se trabalha diretamente com a série de preços \cite{morettin2018analise}.
 
-É justamente esse comportamento que motiva a transformação dos preços em retornos, ao utilizar a diferença de logaritmos se busca uma série mais próxima da estacionariedade, condição que é necessária para grande parte das técnicas de modelagem de sistemas de previsão. Em relação à autocorrelação, os retornos financeiros apresentam um padrão peculiar, sendo, em geral, não autocorrelacionados de maneira linear \cite{morettin2018analise}, o que na prática significa que os retornos passados não servem para realizar as previsões na série de maneira linear.
+É justamente esse comportamento que motiva a transformação dos preços em retornos: ao utilizar a diferença de logaritmos, busca-se uma série mais próxima da estacionariedade, condição que é necessária para grande parte das técnicas de modelagem de sistemas de previsão. Em relação à autocorrelação, os retornos financeiros apresentam um padrão peculiar, sendo, em geral, não autocorrelacionados de maneira linear \cite{morettin2018analise}, o que na prática significa que os retornos passados não servem para realizar as previsões na série de maneira linear.
 
-\subsubsection{Fatos estilizados dos Retornos financeiros}
+\subsubsection{Fatos estilizados dos retornos financeiros}
 \label{fatos_estilizados}
 
 Os retornos financeiros apresentam características peculiares que não se observam em outras séries temporais. Tipicamente, eles não exibem tendências nem sazonalidade. Os principais fatos estilizados podem ser resumidos nos seguintes pontos \cite{morettin2018analise}:
 \begin{enumerate}
     \item os retornos são, em geral, não autocorrelacionados de maneira linear;
     \item as séries de retornos apresentam agrupamentos de volatilidade ao longo do tempo, de modo que períodos de alta variabilidade tendem a ser seguidos por períodos igualmente voláteis, e vice-versa;
-    \item a distribuição dos retornos apresenta caudas mais pesadas do que a distribuição normal e, embora aproximadamente simétrica, é em geral leptocúrtica;
+    \item a distribuição dos retornos apresenta caudas mais pesadas do que a distribuição normal e, embora aproximadamente simétrica, é em geral leptocúrtica.
 \end{enumerate}
 
 \subsection{Processos estocásticos e Cadeias de Markov}
@@ -692,12 +698,12 @@ Esta seção destina-se a apresentar parte da fundamentação teórica que dará
 estocásticos e afunila para a apresentação das Cadeias de Markov, modelo este que será adotado nas etapas seguintes do trabalho, compreendendo suas propriedades e 
 aplicações práticas.
 
-\subsubsection{Eventos elementares e Aleatórios}
+\subsubsection{Eventos elementares e aleatórios}
 O conceito de evento elementar é a noção primitiva na formulação axiomática da teoria das probabilidades. Para cada problema investigado, deve-se definir 
 previamente o que constitui o resultado mais básico e indivisível do experimento, formando assim o universo de possibilidades, que é denominado conjunto de 
 eventos elementares e denotado por $E$ \cite{FISZ}.
 
-Para ilustrar, \citeonline{FISZ} fornece o exemplo do lançamento de um dado de seis faces. Pode-se denotar a ocorrência de uma face específica i 
+Para ilustrar, \citeonline{FISZ} fornece o exemplo do lançamento de um dado de seis faces. Pode-se denotar a ocorrência de uma face específica $i$ 
 (onde $1 \leq i \leq 6$) com a notação $e_i$. Nesse cenário, cada resultado individual do dado é um evento elementar, tal que $e_i \in E$.
 
 A partir da estrutura de $E$, estabelece-se um conjunto $Z$ formado por subconjuntos de eventos elementares de $E$. Esse conjunto $Z$ é denominado campo de Borel, 
@@ -706,25 +712,25 @@ e os elementos que o compõem são chamados de eventos aleatórios desde que a e
 \begin{enumerate}
     \item O campo $Z$ possui como um de seus elementos o próprio conjunto $E$ em sua totalidade (caracterizando o evento certo).
     \item O campo $Z$ possui como um de seus elementos o conjunto vazio $\emptyset$ (caracterizando o evento impossível).
-    \item Se um número finito ou enumerável de eventos $A_1, A_2, \dots A_n \in Z$, então a sua união (ou alternativa) também pertence a $Z$.
+    \item Se um número finito ou enumerável de eventos $A_1, A_2, \dots, A_n \in Z$, então a sua união (ou alternativa) também pertence a $Z$.
     \item Se os eventos $A_1$ e $A_2$ pertencem a $Z$, então a sua diferença ($A_1 - A_2$) também pertence a $Z$.
-    \item Se um número finito ou enumerável de eventos $A_1, A_2, \dots A_n \in Z$, então o seu produto (ou interseção) também pertence a $Z$.
+    \item Se um número finito ou enumerável de eventos $A_1, A_2, \dots, A_n \in Z$, então o seu produto (ou interseção) também pertence a $Z$.
 \end{enumerate}
 
-Como observado por \citeonline{FISZ} a conjugação das propriedades 1 e 4 gera uma consequência: evento complementar. Como o conjunto universo $E$ pertence a $Z$ (Propriedade 1) 
+Como observado por \citeonline{FISZ}, a conjugação das propriedades 1 e 4 gera uma consequência: o evento complementar. Como o conjunto universo $E$ pertence a $Z$ (Propriedade 1) 
 e o campo é fechado para a diferença entre dois de seus elementos (Propriedade 4), então nota-se que a diferença $E - A$ também pertence a $Z$. Dessa forma, garante-se que, 
 se um determinado evento pertence ao campo de Borel, o seu exato oposto (o seu complemento) também será, obrigatoriamente, um evento aleatório.
 
-\subsection{Variáveis Aleatórias}
+\subsubsection{Variáveis aleatórias}
 
-Seja $E$ o conjunto de eventos elementares e $e \in E$ um evento elementar. Definimos $X(e)$ como uma função real de valor único sobre o conjunto $E$, isto é, $X: E \to 
-\mathbb{R}$. Para um dado subconjunto $S \subseteq \mathbb{R}$, denotamos por $A$ a imagem inversa de $S$.
+Seja $E$ o conjunto de eventos elementares e $e \in E$ um evento elementar. Define-se $X(e)$ como uma função real de valor único sobre o conjunto $E$, isto é, $X: E \to 
+\mathbb{R}$. Para um dado subconjunto $S \subseteq \mathbb{R}$, denota-se por $A$ a imagem inversa de $S$.
 Uma função $X$ definida no conjunto $E$ é chamada de variável aleatória se a imagem inversa de qualquer intervalo $I$ no eixo real for um evento aleatório.
-Definimos que a probabilidade de a variável aleatória $X$ assumir um valor dentro do intervalo $I$ é igual à probabilidade de sua imagem inversa $A$, ou seja:
+A probabilidade de a variável aleatória $X$ assumir um valor dentro do intervalo $I$ é definida como igual à probabilidade de sua imagem inversa $A$, ou seja \cite{FISZ}:
 
 \begin{equation}
     P(X \in I) = P(A)
-\end{equation} \cite{FISZ}
+\end{equation}
 
 Um exemplo mais prático de variáveis aleatórias é demonstrado por \citeonline{ROSS}, no qual se soma o resultado do lançamento de dois dados:
 
@@ -742,7 +748,7 @@ Um exemplo mais prático de variáveis aleatórias é demonstrado por \citeonlin
     P(X = 12) &= P(\{(6,6)\}) = \frac{1}{36}
 \end{align*}
 
-Neste caso $X$ pode assumir um número contável de valores $(2 \leq X \leq 12)$, então $X$ é uma variável aleatória discreta.
+Neste caso, $X$ pode assumir um número contável de valores $(2 \leq X \leq 12)$, então $X$ é uma variável aleatória discreta.
 
 \subsubsection{Processos estocásticos}
 Conforme definido por \citeonline{FISZ} e \citeonline{ROSS}, um processo estocástico é uma coleção de variáveis aleatórias parametrizadas por $t$, comumente denotada 
@@ -786,13 +792,12 @@ estado (incluindo a possibilidade de permanecer no mesmo estado atual), os eleme
     P_{ij} \geq 0, \quad i,j \geq 0; \qquad \sum_{j=0}^{\infty} P_{ij} = 1, \quad i = 0, 1, \dots
 \end{equation*}
 
-\subsection{Cadeias de Markov de alta Ordem}
-Em seu estudo \cite{URQUHART} conclui que os retornos do Bitcoin possuem indícios de comportamento aleatório, porém na literatura mais recente \cite{NASCIMENTO} não só revela 
-evidências de que a série do Bitcoin possui memória como determinam a magnitude dessa memória usando modelos estatísticos. Um modelo de cadeias de Markov de Alta ordem é 
-apresentado por \citeonline{RAFTERY1985} como uma alternativa aos modelos convencionais que possuem o número de parâmetros independentes descritos por:
-
-$m^l(m - 1)$, onde $m$ é o número de estados e $l$ a ordem da cadeia de markov, o modelo introduzido por \citeonline{RAFTERY1985} foi posteriormente chamado de Mistura de 
-Distribuições de Transição, do inglês \textit{Mixture Transition Distribution} (MTD), e utiliza de $m(m -1) + (l - 1)$ parâmetros independentes e é descrito por:
+\subsection{Cadeias de Markov de alta ordem}
+Em seu estudo, \citeonline{URQUHART} conclui que os retornos do Bitcoin, em seus primeiros anos, não seguiam um passeio aleatório; na literatura mais recente, \citeonline{NASCIMENTO} não só revelam 
+evidências de que a série do Bitcoin possui memória como determinam a magnitude dessa memória usando modelos estatísticos. Um modelo de cadeias de Markov de alta ordem é 
+apresentado por \citeonline{RAFTERY1985} como uma alternativa aos modelos convencionais, cujo número de parâmetros independentes é $m^l(m - 1)$, em que $m$ é o número 
+de estados e $l$ é a ordem da cadeia de Markov. O modelo introduzido por \citeonline{RAFTERY1985} foi posteriormente chamado de Mistura de 
+Distribuições de Transição, do inglês \textit{Mixture Transition Distribution} (MTD), utiliza $m(m -1) + (l - 1)$ parâmetros independentes e é descrito por:
 
 \begin{equation}
     P[X_{t}=j_{0} \mid X_{t-1}=j_{1}, \dots, X_{t-l}=j_{l}] = \sum_{i=1}^{l}\lambda_{i}q_{j_{0}j_{i}}
@@ -813,15 +818,8 @@ reescrita como:
 Note que, quando $l = 1$, a equação reduz-se a uma cadeia de Markov de primeira ordem clássica com matriz de transição $Q$. No entanto, adota-se aqui a convenção de 
 \citeonline{RAFTERY1985}, na qual a soma dos elementos de cada coluna de $Q$ é igual a 1, diferindo do enfoque tradicional estruturado por linhas.
 
-Para chegar nos melhores pesos para cada $t$ \citeonline{RAFTERY1985} utiliza do Critério de Informação Bayesiano, do inglês \textit{Bayesian Information Criterion} 
-(BIC), com o objetivo de minimizar esse critério. O BIC é definido como:
-
-\begin{equation}
-    BIC = -2LL + p \times log(n)    
-\end{equation}
-
-onde $LL$ é o logaritmo da função de verossimilhança do modelo, $p$ é o número de parâmetros independentes e $n$ é o número de componentes da função logaritmo de 
-verossimilhança \cite{RAFTERY1985}
+Para escolher a ordem $l$ da cadeia, \citeonline{RAFTERY1985} utiliza o Critério de Informação Bayesiano, do inglês \textit{Bayesian Information Criterion} 
+(BIC), adotando a ordem que minimiza esse critério. A definição do BIC é apresentada na Seção~\ref{subsec:ll_bic}.
 
 \subsection{Modelos Ocultos de Markov (HMM)}
 
@@ -836,11 +834,11 @@ processo estocástico que produz emissões observáveis atreladas a cada um dos 
 
 Os HMMs são comumente utilizados para a análise e observação de séries temporais em diferentes contextos. São aplicados na área de biologia molecular para a 
 identificação de genes \cite{MA2026101729}, reconhecimento de fala para a modelagem de fonemas \cite{jm3}, dentre outras áreas \cite{Dymarski}. Neste trabalho, 
-utilizaremos um modelo HMM aplicado ao setor financeiro, mais especificamente voltado aos ativos digitais (Bitcoin).
+utiliza-se um modelo HMM aplicado ao setor financeiro, mais especificamente voltado aos ativos digitais (Bitcoin).
 
 Para compreender a aplicação prática do HMM, é necessário detalhar a relação entre os dados visíveis (emissões observáveis)
 e os estados ocultos que o sistema infere de maneira indireta.
-\subsubsection{Estados Ocultos e Observáveis}
+\subsubsection{Estados ocultos e observáveis}
 
 Em um HMM, o modelo é categorizado em dois conjuntos fundamentais,
 os estados ocultos e as observações (ou estados observáveis). Os estados observáveis correspondem aos dados empíricos extraídos de maneira 
@@ -854,19 +852,19 @@ do ativo.
     \centering
     \caption{Modelo ilustrativo para a generalização dos estados.}
     \includegraphics[width=0.8\textwidth]{HMM_Urna.png}
-    \fonte{\cite{Rabiner1989}}
+    \fonte{\cite{Rabiner1989}.}
     \label{fig:hmm_exemplo}
 \end{figure}
 
-Podemos entender melhor a dinâmica entre os diferentes estados através do exemplo ilustrado na \autoref{fig:hmm_exemplo}.
-Suponhamos que temos uma sequência observada de bolas coloridas que são sorteadas em diferentes momentos. 
-Nossos estados observáveis são as cores das bolas que conseguimos ver sair, no exemplo ilustrado, 
+A dinâmica entre os diferentes estados pode ser mais bem compreendida por meio do exemplo ilustrado na \autoref{fig:hmm_exemplo}.
+Suponha-se uma sequência observada de bolas coloridas que são sorteadas em diferentes momentos. 
+Os estados observáveis são as cores das bolas que se veem sair, no exemplo ilustrado, 
 verde (\textit{GREEN}), azul (\textit{BLUE}), vermelho (\textit{RED}) e amarelo (\textit{YELLOW}), formando a sequência 
 de observações $O$.
 
-Nós sabemos que a cor da bola sorteada é influenciada de maneira indireta pela urna da qual ela foi retirada (Urna 1, Urna 2, \dots, Urna $N$). Como a urna escolhida a 
-cada passo não é registrada diretamente na nossa sequência de observações (nós enxergamos apenas as cores das bolas sorteadas), essas urnas representam os estados 
-ocultos do nosso sistema, sendo as responsáveis por emitir as probabilidades de observarmos cada cor (representadas pelas funções de emissão $P(COR) = b_n(m)$).
+Sabe-se que a cor da bola sorteada é influenciada de maneira indireta pela urna da qual ela foi retirada (Urna 1, Urna 2, \dots, Urna $N$). Como a urna escolhida a 
+cada passo não é registrada diretamente na sequência de observações (enxergam-se apenas as cores das bolas sorteadas), essas urnas representam os estados 
+ocultos do sistema, sendo as responsáveis por determinar as probabilidades de se observar cada cor (representadas pelas funções de emissão $P(COR) = b_n(m)$).
 
 Compreendida a dinâmica intuitiva dos estados, a próxima etapa consiste em formalizar os componentes principais que
 definem um HMM.
@@ -919,18 +917,18 @@ Formalmente, conforme definido por \citeonline{Kuinchtner2018}, o HMM é caracte
     \item $\lambda$, que representa o próprio modelo de forma compactada, comumente denotado por $\lambda = (A, B, \pi)$.
 \end{itemize}
 
-A simples definição desses componentes não é suficiente para a análise preditiva, é preciso que o modelo seja capaz de interagir 
-com os dados reais. Isso nos leva aos três desafios operacionais que permitem ao HMM realizar inferências e aprendizado.
+A simples definição desses componentes não é suficiente para a análise preditiva; é preciso que o modelo seja capaz de interagir 
+com os dados reais. Isso conduz aos três desafios operacionais que permitem ao HMM realizar inferências e aprendizado.
 
-\subsubsection{Avaliação, Decodificação e Aprendizado}
+\subsubsection{Avaliação, decodificação e aprendizado}
 
 Segundo \citeonline{Rabiner1989}, para que os HMMs sejam úteis em aplicações reais, é necessário
 solucionar três problemas fundamentais, que se apresentam da seguinte forma:
 
 \begin{itemize}
-    \item \textbf{Problema 1 (Avaliação):} Dada uma sequência de observações $O={O_1 O_2 \dots O_t}$ e um 
-    modelo $\lambda = (A, B, \pi)$, como calculamos eficientemente $P(O|\lambda)$, isto é, a probabilidade
-    de ocorrência da sequência de observações dado o modelo? \cite{Rabiner1989}
+    \item \textbf{Problema 1 (Avaliação):} Dada uma sequência de observações $O=\{O_1 O_2 \dots O_t\}$ e um 
+    modelo $\lambda = (A, B, \pi)$, como calcular eficientemente $P(O|\lambda)$, isto é, a probabilidade
+    de ocorrência da sequência de observações dado o modelo \cite{Rabiner1989}?
 
     O primeiro problema apresenta-se como um problema de avaliação, no qual, dada uma sequência de observações, como
     calcular a probabilidade de ela ter sido produzida pelo modelo? Esse problema também pode ser analisado pela 
@@ -938,25 +936,26 @@ solucionar três problemas fundamentais, que se apresentam da seguinte forma:
     identificar qual obtém a maior probabilidade de ter gerado as observações fornecidas.
 
 
-    \item \textbf{Problema 2 (Decodificação):} Dada a sequência de observações $O={O_1 O_2 \dots O_t}$, e o modelo $\lambda = (A, B, \pi)$, 
-    como escolhemos uma sequência de estados correspondente $Q={q_1 q_2 \dots q_t}$ que seja ótima? Ou seja, que maximize a probabilidade
-    da ocorrência da sequência observada. \cite{Rabiner1989}
+    \item \textbf{Problema 2 (Decodificação):} Dada a sequência de observações $O=\{O_1 O_2 \dots O_t\}$ e o modelo $\lambda = (A, B, \pi)$, 
+    como escolher uma sequência de estados correspondente $Q=\{q_1 q_2 \dots q_t\}$ que seja ótima, ou seja, que maximize a probabilidade
+    da ocorrência da sequência observada \cite{Rabiner1989}?
 
-    O segundo problema representa aquilo que buscamos de fato ao utilizar um modelo treinado HMM. Fundamentalmente, 
-    o objetivo em um HMM é descobrir qual é a sequência de estados ocultos que melhor explica (maximiza a probabilidade de) termos 
-    obtido a sequência observada $O$.
+    O segundo problema corresponde à interpretação de um HMM já treinado: o objetivo é descobrir qual é a sequência 
+    de estados ocultos que melhor explica (maximiza a probabilidade de) se ter obtido a sequência observada $O$. 
+    Neste trabalho, entretanto, a previsão do próximo símbolo não usa a decodificação, que depende da sequência inteira, 
+    mas o filtro \textit{forward}, que usa apenas as observações passadas (Seção~\ref{sec:filtro_forward}).
 
-    \item \textbf{Problema 3 (Aprendizado):} Como ajustamos os parâmetros do modelo $\lambda = (A, B, \pi)$ para maximizar $P(O|\lambda)$? \cite{Rabiner1989}
+    \item \textbf{Problema 3 (Aprendizado):} Como ajustar os parâmetros do modelo $\lambda = (A, B, \pi)$ para maximizar $P(O|\lambda)$ \cite{Rabiner1989}?
     
-    O Problema 3 refere-se ao treinamento do HMM, no qual buscamos otimizar os parâmetros do modelo $\lambda = (A, B, \pi)$ 
-    para descrever da melhor forma possível como uma sequência de observações é gerada. Esse problema é fundamental pois nos permite 
+    O Problema 3 refere-se ao treinamento do HMM, no qual se busca otimizar os parâmetros do modelo $\lambda = (A, B, \pi)$ 
+    para descrever da melhor forma possível como uma sequência de observações é gerada. Esse problema é fundamental, pois permite 
     adaptar o modelo aos dados reais e, assim, otimizar suas predições.
 
 \end{itemize}
 
-As soluções para os problemas descritos são resolvidas através de algoritmos fundamentados em programação dinâmica,
+Os problemas descritos são resolvidos por meio de algoritmos fundamentados em programação dinâmica,
 como os algoritmos \textit{Forward}, \textit{Viterbi} e \textit{Baum-Welch}. O uso destes algoritmos torna o HMM 
-uma solução computacionalmente viável, a subseção a seguir é dedicada às especificidades de cada um desses algoritmos e à sua 
+uma solução computacionalmente viável. A subseção a seguir é dedicada às especificidades de cada um desses algoritmos e à sua 
 utilidade na estrutura do modelo.
 
 \subsubsection{Algoritmos clássicos}
@@ -965,7 +964,7 @@ utilidade na estrutura do modelo.
 
 O algoritmo \textit{Forward} é utilizado para a resolução do primeiro problema descrito na seção anterior (Avaliação). 
 Ele utiliza programação dinâmica, empregando uma tabela para armazenar valores intermediários conforme constrói 
-a probabilidade da sequência de observações. O algoritmo calcula a probabilidade de obtermos aquela observação 
+a probabilidade da sequência de observações. O algoritmo calcula a probabilidade de se obter aquela sequência de observações 
 somando, de maneira eficiente, as probabilidades de todos os caminhos de estados ocultos possíveis que 
 poderiam gerar aquela sequência de estados observados \cite{jm3}.
 
@@ -973,12 +972,12 @@ poderiam gerar aquela sequência de estados observados \cite{jm3}.
     \centering
     \caption{Representação do processo do algoritmo \textit{Forward} para uma sequência de três observações.}
     \includegraphics[width=0.8\textwidth]{Forward.png}
-    \fonte{\cite{jm3}}
+    \fonte{\cite{jm3}.}
     \label{fig:diagrama_forward}
 \end{figure}
 
 Cada célula da \autoref{fig:diagrama_forward}, denotada por $\alpha_t(j)$, representa a probabilidade 
-de estar num estado $j$ no instante $t$ dadas as observações anteriores. O valor de cada célula $\alpha_t(j)$ é 
+conjunta de se observarem as $t$ primeiras observações e de o modelo estar no estado $j$ no instante $t$. O valor de cada célula $\alpha_t(j)$ é 
 calculado através da soma das probabilidades dos caminhos que levam até ela \cite{jm3}:
 
 \begin{equation}
@@ -986,16 +985,17 @@ calculado através da soma das probabilidades dos caminhos que levam até ela \c
     \label{probabilidade_celula}
 \end{equation}
 
-Onde $q_t$ representa o estado no instante $t$, sendo este um estado oculto do sistema, e $\lambda$ representa os 
+em que $q_t$ representa o estado no instante $t$, sendo este um estado oculto do sistema, e $\lambda$ representa os 
 parâmetros do modelo. O valor para a célula $\alpha_t(j)$ é dado pela soma das probabilidades de todos os caminhos 
-que nos levam até à mesma; portanto, para um estado $j$, o valor de $\alpha_t(j)$ é calculado da seguinte forma \cite{jm3}:
+que levam até ela; portanto, para um estado $j$, o valor de $\alpha_t(j)$ é calculado da seguinte forma \cite{jm3}:
 
 \begin{equation}
     \alpha_t(j) = \sum_{i=1}^{N} \alpha_{t-1}(i) a_{ij} b_j(o_t)
     \label{probabilidade_de_alfa}
 \end{equation}
 
-Onde os fatores da multiplicação são:
+A recursão parte da inicialização $\alpha_1(j) = \pi_j b_j(o_1)$ e, ao final da sequência, a probabilidade das observações é obtida
+pela soma $P(O \mid \lambda) = \sum_{j=1}^{N} \alpha_T(j)$ \cite{jm3}. Os fatores da multiplicação na recursão são:
 
 \begin{itemize}
     \item $\alpha_{t-1}(i)$: Representa o valor de probabilidade \textit{forward} acumulado para o estado $i$ no instante de tempo anterior ($t-1$).
@@ -1006,15 +1006,15 @@ Onde os fatores da multiplicação são:
 \paragraph{Algoritmo de Viterbi}
 
 O algoritmo de Viterbi é responsável por solucionar o problema de Decodificação de HMMs.
-O algoritmo nos dá a sequência de estados ocultos que maximizam as probabilidades de termos uma sequência de observações $O$.
+O algoritmo fornece a sequência de estados ocultos que maximiza a probabilidade de se obter a sequência de observações $O$.
 
 Tentar encontrar a melhor sequência calculando a probabilidade de todas as combinações possíveis de estados ocultos
 (por exemplo, executando o algoritmo \textit{Forward} para cada combinação) exigiria um esforço computacional inviável, 
 com um número exponencial de caminhos. Para contornar essa limitação, o algoritmo de Viterbi, de maneira similar 
-ao \textit{Forward}, também é um algoritmo de programação dinâmica \cite{jm3}, porém, a
+ao \textit{Forward}, também é um algoritmo de programação dinâmica \cite{jm3}. A
 principal diferença reside no fato de que o algoritmo de Viterbi seleciona apenas o caminho de probabilidade 
 máxima em cada etapa. Cada célula, denotada por $v_t(j)$, representa a probabilidade de o modelo estar no estado $j$ 
-no instante $t$, tendo percorrido a sequência de estados mais provável até aquele momento \cite{jm3}, $v_t(j)$ é representado da
+no instante $t$, tendo percorrido a sequência de estados mais provável até aquele momento \cite{jm3}. O valor $v_t(j)$ é representado da
 seguinte maneira:
 
 \begin{equation}
@@ -1022,7 +1022,7 @@ seguinte maneira:
     \label{probabilidade_viterbi}
 \end{equation}
 
-A probabilidade de Viterbi para um estado $j$ no instante atual $t$ é obtida extraindo a maior extensão possível dos caminhos anteriores: \cite{jm3}
+A probabilidade de Viterbi para um estado $j$ no instante atual $t$ é obtida extraindo a maior extensão possível dos caminhos anteriores \cite{jm3}:
 
 \begin{equation}
     v_t(j) = \max_{i=1}^{N} v_{t-1}(i) a_{ij} b_j(o_t)
@@ -1040,11 +1040,11 @@ Os três fatores responsáveis por estender o caminho e calcular a probabilidade
 \paragraph{Algoritmo de Baum-Welch}
 
 O algoritmo de Baum-Welch é utilizado para a resolução do problema de aprendizado inerente aos HMMs.
-Este problema consiste em estimar os parâmetros do modelo $\lambda$, ou seja, as matrizes de transição dos estados ocultos ($A$) e das probabilidades
-de emissão ($B$), dada uma sequência de observações $O$ e uma sequência de potenciais estados ocultos $Q$.
+Este problema consiste em estimar os parâmetros do modelo $\lambda$, ou seja, a matriz de transição dos estados ocultos ($A$), a matriz de probabilidades
+de emissão ($B$) e a distribuição inicial ($\pi$), a partir apenas de uma sequência de observações $O$, sem que a sequência de estados ocultos seja conhecida.
 
-O método é um caso especial do algoritmo de Maximização da Expectativa (do inglês \textit{Expectation-Maximization} ou EM). Se trata de um algoritmo 
-iterativo que calcula uma estimativa inicial para as probabilidades, em seguida, utiliza essas estimativas para derivar probabilidades cada vez 
+O método é um caso especial do algoritmo de Maximização da Expectativa, do inglês \textit{Expectation-Maximization} (EM). Trata-se de um algoritmo 
+iterativo que calcula uma estimativa inicial para as probabilidades e, em seguida, utiliza essas estimativas para derivar probabilidades cada vez 
 melhores até que ocorra a convergência. 
 
 Para um HMM real, não é possível calcular as contagens das transições e emissões diretamente de uma sequência de observações, pois os caminhos de estados percorridos 
@@ -1145,20 +1145,20 @@ em um símbolo segundo a relação
 
 em que os símbolos $-1$, $0$ e $1$ representam, respectivamente, uma queda significativa, uma oscilação pouco expressiva em 
 torno da média e uma alta significativa. O parâmetro $k$ controla a largura da faixa central: quanto maior o valor de $k$, 
-mais estreita é a faixa e menor é a fração de símbolos $0$. Por isso, além de $k = 3$, foram executados os limiares de $s/1$ a $s/10$.
+mais estreita é a faixa e menor é a fração de símbolos $0$. Por isso, além do limiar principal $s/3$ ($k = 3$), foram avaliados todos os limiares de $s/1$ a $s/10$.
 
 A decisão central da discretização é a escolha do conjunto de referência sobre o qual $\overline{r}$ e $s$ são estimados. 
 
-A forma mais simples, aqui denominada limiar fixo, estima esses valores uma única vez, sobre toda a amostra ou apenas 
+A forma mais simples, aqui denominada limiar fixo (modo \textit{Global} no Capítulo~\ref{cap:desenvolvimento}), estima esses valores uma única vez, sobre toda a amostra ou apenas 
 sobre o conjunto de treinamento, e os aplica a todos os retornos. Essa forma pressupõe que a variância dos retornos seja 
-constante ao longo do tempo, como discutido na Seção \ref{fatos_estilizados} \cite{morettin2018analise}, porém, 
-a volatilidade do Bitcoin diminui ao longo dos anos. Com um limiar fixo, um mesmo valor de retorno é classificado como movimento 
+constante ao longo do tempo, o que contraria o agrupamento de volatilidade discutido na Seção~\ref{fatos_estilizados} \cite{morettin2018analise}; 
+além disso, a volatilidade do Bitcoin diminui ao longo dos anos. Com um limiar fixo, um mesmo valor de retorno é classificado como movimento 
 significativo em um período e como oscilação em outro, de modo que a proporção de cada símbolo varia com o período analisado. 
 
 Em particular, o conjunto de teste, que contém os dados mais recentes, passa a ter uma distribuição de símbolos diferente da 
 do conjunto de treinamento.
 
-Uma alternativa é o limiar adaptativo, no qual a série é dividida em blocos consecutivos de mesma duração, como meses. 
+Uma alternativa é o limiar adaptativo (modo \textit{Blocks} no Capítulo~\ref{cap:desenvolvimento}), no qual a série é dividida em blocos consecutivos de mesma duração, como meses. 
 Os retornos de cada bloco são classificados pela Equação \ref{discretizacao_eq} usando a média e o desvio padrão calculados 
 sobre os retornos do bloco imediatamente anterior. Dessa forma, os valores de $\overline{r}$ e $s$ são atualizados a cada bloco.
 
@@ -1179,20 +1179,21 @@ treinamento e teste e o tratamento de lacunas na série, são descritos no Capí
 
 \subsubsection{Granularidade e viabilidade estatística}
 
-Conforme conclui \citeonline{NASCIMENTO}, o custo computacional de treinamento de modelos de Cadeia de Markov de ordens superiores é de $O(n^{m+1})$, onde $n$ representa 
-a granularidade do alfabeto discreto e $m$ a ordem da cadeia de Markov. Para entendermos a magnitude da complexidade da solução, considere um alfabeto de 
+Conforme conclui \citeonline{NASCIMENTO}, o número de probabilidades de transição de uma Cadeia de Markov de ordem $l$ sobre um alfabeto de $m$ símbolos é $m^{l+1}$, 
+o que torna custoso o treinamento de modelos de ordens superiores. Para dimensionar esse crescimento, considere-se um alfabeto de 
 três símbolos. Uma cadeia de ordem $1$ possui $3^2=9$ probabilidades de transição, já uma cadeia de ordem $4$ terá $3^5=243$, e uma cadeia de ordem 6, $3^7=2.187$. 
-Caso o alfabeto seja expandido para cinco símbolos, a mesma ordem 6 exige $5^7=78.125$. O crescimento exponencial, como conclui \citeonline{NASCIMENTO}, traz limites computacionais 
+Caso o alfabeto seja expandido para cinco símbolos, a mesma ordem 6 exige $5^7=78.125$ probabilidades, das quais $5^6 \cdot 4 = 62.500$ são independentes. O crescimento exponencial, como conclui \citeonline{NASCIMENTO}, traz limites computacionais 
 que tornam o uso de cadeias de ordens superiores restrito à complexidade do alfabeto simbólico construído e à dimensão do modelo em si. 
-O modelo proposto por \citeonline{RAFTERY1985}, reduz a complexidade para $O(n^2+m)$, para um modelo de cinco símbolos e 
-cadeia de ordem $6$ teríamos $5^2+6=31$, uma redução significativa de probabilidades de transição.
+O modelo proposto por \citeonline{RAFTERY1985} armazena apenas uma matriz $m \times m$ e $l$ pesos, isto é, $m^2 + l$ valores, dos quais 
+$m(m-1) + (l-1)$ são independentes. Para cinco símbolos e ordem $6$, são $5^2+6=31$ valores, dos quais $5 \cdot 4 + 5 = 25$ são independentes, 
+contra os 62.500 parâmetros independentes da cadeia completa.
 
 A adoção do modelo de \citeonline{RAFTERY1985} contorna o crescimento exponencial e torna as cadeias de Markov de ordem superior aplicáveis a cenários dinâmicos. No entanto, em um ambiente real é necessário que o modelo possua real poder preditivo sobre os estados futuros. Dessa forma, para atestar a qualidade das previsões geradas pela cadeia, faz-se necessária a utilização de métricas de validação específicas. A metodologia para realizar essa aferição será discutida no tópico seguinte, que aborda a Avaliação de Modelos Preditivos em Séries Temporais.
  
 \subsection{Avaliação de modelos preditivos em séries temporais}
 \label{avaliacao}
 
-Os métodos de avaliação para modelos preditivos de classificação se diferem de métodos para avaliação de modelos preditivos de regressão, uma vez que o resultado da 
+Os métodos de avaliação para modelos preditivos de classificação diferem dos métodos para avaliação de modelos preditivos de regressão, uma vez que o resultado da 
 predição não é mais um valor quantitativo e sim qualitativo. Uma das formas de poder medir a acurácia de um modelo de classificação é dada pela sua taxa de erro 
 (\textit{error rate}), uma métrica que avalia a proporção de classificações incorretas do sistema. A taxa de erro do modelo é descrita como:
 
@@ -1200,67 +1201,101 @@ predição não é mais um valor quantitativo e sim qualitativo. Uma das formas 
     \frac{1}{n}\sum_{i=1}^{n} I(y_i \neq \hat{y}_i)
 \end{equation}
 
-Onde $\hat{y}_i$ é a classificação prevista para a $i$-ésima observação usando o modelo preditivo. Já $I(y_i \neq \hat{y}_i)$ é uma variável indicadora, que assume o 
-valor 1 se $y_i \neq \hat{y}_i$, indicando que a observação foi classificada incorretamente, e 0 se $y_i = \hat{y}_i$, indicando classificação correta. \cite{JAMES2021}
+em que $\hat{y}_i$ é a classificação prevista para a $i$-ésima observação usando o modelo preditivo. Já $I(y_i \neq \hat{y}_i)$ é uma variável indicadora, que assume o 
+valor 1 se $y_i \neq \hat{y}_i$, indicando que a observação foi classificada incorretamente, e 0 se $y_i = \hat{y}_i$, indicando classificação correta \cite{JAMES2021}.
 
-No contexto de um modelo de classificação binária onde por convenção os rótulos são positivos (+) e negativos (-) é comum empregar uma tabela de quatro células que 
-sumariza as classificações do modelo em quatro rótulos, essa tabela é preenchida com a contagem de vezes que uma predição é associada a um rótulo, sendo os rótulos 
-Verdadeiros e Falsos positivos referem-se o número de predições positivas corretas e incorretas, e de forma similar os rótulos Verdadeiros e Falsos negativos. As 
-células podem ser expressadas como constantes do Alfabeto. \cite{POWERS2020}. Observe a \autoref{fig:Matriz_de_confusao} para visualizar a convenção de nomes adotada 
-nos trechos seguintes, usaremos notação \textit{True Positive} (\textit{TP}) e \textit{True Negative} (\textit{TN}) para verdadeiros positivos e negativos, e também 
-\textit{False Positive} (\textit{FP}) e \textit{False Negative} (\textit{FN}) para expressar os rótulos e para expressar as células as constantes A, B, C e D. 
+No contexto de um modelo de classificação binária, em que, por convenção, os rótulos são positivos ($+$) e negativos ($-$), é comum empregar uma tabela de 
+quatro células, a matriz de confusão, que resume as classificações do modelo. Cada célula contém o número de previsões em uma combinação de classe real e 
+classe prevista: os verdadeiros e os falsos positivos correspondem às previsões positivas corretas e incorretas e, de forma análoga, os verdadeiros e os falsos 
+negativos correspondem às previsões negativas corretas e incorretas \cite{POWERS2020}. A \autoref{fig:Matriz_de_confusao} apresenta a convenção de nomes adotada 
+nos trechos seguintes: \textit{True Positive} (TP) e \textit{True Negative} (TN) para os verdadeiros positivos e negativos, \textit{False Positive} (FP) e 
+\textit{False Negative} (FN) para os falsos positivos e negativos, e as letras A (TP), B (FP), C (FN) e D (TN) para as células. 
 
 \begin{figure}[htbp]
     \centering
-    \caption{Tabela de rótulos}
+    \caption{Matriz de confusão (tabela de rótulos).}
     \includegraphics[width=0.8\textwidth]{Matriz_de_confusao.png}
-    \fonte{\cite{POWERS2020}}
+    \fonte{\cite{POWERS2020}.}
     \label{fig:Matriz_de_confusao}
 \end{figure}
 
 \subsubsection{\textit{Recall}}
-Essa métrica relaciona a quantidade de verdadeiros positivos e falsos positivos do modelo e será referenciada como \textit{True Positive Rate} (\textit{tpr}), e é 
+Essa métrica relaciona a quantidade de verdadeiros positivos e falsos negativos do modelo, será referenciada como \textit{True Positive Rate} (tpr) e é 
 descrita como: 
 
 \begin{equation}
-    Recall = Sensitivity = tpr = tp/tr
-           = TP / RP = A / (A + C)
+    \text{Recall} = \text{Sensitivity} = \text{tpr} = \text{tp}/\text{rp}
+           = A / (A + C)
 \end{equation}
 
 \subsubsection{Precisão}
-Precisão denota a proporção de casos preditos positivos que foram preditos corretamente. Pode ser chamado também de Acurácia de verdadeiros positivos 
-(\textit{True Positive Accuracy - TPA}). Precisão é definida por:
+Precisão denota a proporção de casos preditos positivos que foram preditos corretamente. Pode ser chamada também de acurácia de verdadeiros positivos, 
+do inglês \textit{True Positive Accuracy} (tpa). A precisão é definida por:
 
 \begin{equation}
-    Precision = Confidence = tpa = tp / pp
-              = TP / PP = A / (A + B)
+    \text{Precision} = \text{Confidence} = \text{tpa} = \text{tp} / \text{pp}
+              = A / (A + B)
 \end{equation}
 
 \subsubsection{\textit{F1-Score}}
 A medida F1 efetivamente relaciona a proporção de Verdadeiros Positivos (\textit{True Positives}) à média aritmética das previsões positivas (\textit{Predicted 
-Positives}) e dos casos reais positivos (\textit{Real Positives}), é descrita como: 
+Positives}) e dos casos reais positivos (\textit{Real Positives}), e é descrita como: 
 
 \begin{equation}
-    F1 = tp / (tp + (fn + fp) / 2)
+    F1 = \text{tp} / (\text{tp} + (\text{fn} + \text{fp}) / 2)
        = A / (A + (B + C) / 2)
 \end{equation}
 
 \subsubsection{Generalização}
-Apesar de inicialmente as métricas serem definidas para um modelo de classificação binária em seu trabalho \citeonline{POWERS2020} conclui que essas relações podem ser
-generalizadas ao atender dois requisitos: 
+Apesar de as métricas serem inicialmente definidas para um modelo de classificação binária, \citeonline{POWERS2020} conclui que essas relações podem ser
+generalizadas quando atendidos dois requisitos: 
 
 \begin{itemize}
-    \item Classes reais e classes previstas são categorizadas por $K$ rótulos
-    \item Cada classe deve ser não vazia
+    \item classes reais e classes previstas são categorizadas pelos mesmos $K$ rótulos;
+    \item cada classe deve ser não vazia.
 \end{itemize}
 
-É necessário ressaltar que, devido à natureza de alta frequência dos dados, a série de retornos discretizados 
-apresentará um forte desbalanceamento de classes. Como apontado por \citeonline{jjfinec}, a grande maioria das observações está concentrada em movimentos
-estatisticamente irrelevantes ou ruído (0). Por consequência, a Acurácia global e a Taxa de Erro, embora úteis para uma visão geral, 
-podem apresentar valores artificialmente elevados caso o modelo adote um comportamento de persistência focado na classe majoritária. 
-Para mitigar essa armadilha estatística e garantir a utilidade prática do modelo, a avaliação de desempenho priorizará a análise isolada das métricas de 
-\textit{Precisão}, \textit{Recall} e \textit{F1-Score} especificamente para os rótulos de movimentação direcional (1 e -1). 
-O modelo será considerado superior aos baselines apenas se demonstrar vantagem preditiva sobre esses estados significativos.
+É necessário ressaltar que, dependendo do limiar de discretização, a série de retornos discretizados pode apresentar um forte desbalanceamento de classes. 
+Em alta frequência, grande parte das variações de preço corresponde a ruído de microestrutura \cite{jjfinec}; com limiares largos, essas variações 
+se concentram no símbolo 0, que passa a ser a classe majoritária, enquanto com limiares estreitos a proporção de símbolos 0 diminui. Por consequência, 
+a acurácia global e a taxa de erro, embora úteis para uma visão geral, podem apresentar valores artificialmente elevados caso o modelo passe a prever 
+sempre a classe majoritária. Para mitigar essa armadilha estatística e garantir a utilidade prática do modelo, a avaliação de desempenho priorizará a 
+análise das métricas de precisão, \textit{recall} e F1 especificamente para os rótulos de movimentação direcional (1 e $-1$). 
+O modelo será considerado superior aos modelos de referência apenas se demonstrar vantagem preditiva sobre esses estados significativos.
+
+\subsubsection{Log-verossimilhança e BIC}
+\label{subsec:ll_bic}
+
+As métricas de classificação avaliam apenas o símbolo escolhido pelo modelo. Os modelos deste trabalho, porém, atribuem uma probabilidade a cada 
+símbolo possível, e a qualidade dessas probabilidades pode ser medida pela verossimilhança, isto é, pela probabilidade que o modelo atribui à 
+sequência de observações que de fato ocorreu.
+
+Como a verossimilhança é um produto de muitas probabilidades menores que um, ela se torna extremamente pequena em séries longas. Por isso, 
+trabalha-se com o seu logaritmo, a log-verossimilhança (LL), que transforma o produto em uma soma \cite{Rabiner1989}:
+
+\begin{equation}
+    LL = \sum_{t=1}^{n} \ln P(x_t \mid x_1, \dots, x_{t-1})
+    \label{eq:log_verossimilhanca}
+\end{equation}
+
+em que $P(x_t \mid x_1, \dots, x_{t-1})$ é a probabilidade que o modelo atribuiu, com base apenas no passado, ao símbolo $x_t$ que de fato ocorreu. 
+Como as probabilidades são menores que um, a LL é sempre negativa, e quanto mais próxima de zero, melhor o modelo antecipa o que acontece. Para comparar 
+conjuntos de tamanhos diferentes, como o treinamento e o teste, usa-se a LL por símbolo, isto é, a LL dividida pelo número de observações $n$. 
+Com o logaritmo natural, ela é expressa em \textit{nats}. Um modelo que atribui probabilidade $1/3$ a cada símbolo obtém $\ln(1/3) \approx -1{,}0986$ 
+nats por símbolo, valor que serve de referência para os demais \cite{jm3}.
+
+A LL tende a crescer à medida que o modelo ganha parâmetros, mesmo quando esses parâmetros apenas se ajustam ao acaso dos dados de treinamento. 
+Para comparar modelos de complexidades diferentes, \citeonline{RAFTERY1985} utiliza o BIC:
+
+\begin{equation}
+    BIC = -2LL + p \ln(n)
+    \label{eq:bic}
+\end{equation}
+
+em que $p$ é o número de parâmetros independentes do modelo e $n$ é o número de observações. O primeiro termo diminui quanto melhor o ajuste, e o 
+segundo penaliza cada parâmetro adicional, de modo que o modelo de menor BIC é o que melhor equilibra ajuste e complexidade \cite{RAFTERY1985}. 
+Por crescer com $\ln(n)$, essa penalidade é mais severa que a de outros critérios, o que favorece modelos com menos parâmetros \cite{JAMES2021}. 
+Como a LL e o BIC dependem da sequência avaliada, só podem ser comparados entre modelos avaliados sobre as mesmas observações.
 
 % ---------------------------------------------------------------
 \section{Trabalhos relacionados}
@@ -1271,7 +1306,7 @@ O modelo será considerado superior aos baselines apenas se demonstrar vantagem 
 
 O estudo de \citeonline{ARAUJO}, intitulado \textit{Reconstructing Cryptocurrency Processes via Markov Chains} e publicado no periódico \textit{Computational Economics 
 (Springer Nature)}, possui forte alinhamento com os objetivos deste trabalho. A pesquisa busca reconstruir e prever os processos estocásticos de três das principais 
-criptomoedas do mercado Bitcoin, Ethereum e Ripple, investigando a existência de componentes de memória de longo alcance em suas séries temporais \cite{ARAUJO}.
+criptomoedas do mercado (Bitcoin, Ethereum e Ripple), investigando a existência de componentes de memória de longo alcance em suas séries temporais \cite{ARAUJO}.
 
 A motivação dos autores é tanto técnica quanto empírica. Eles constatam a inviabilidade estatística de utilizar livremente Cadeias de Markov de ordem elevada na 
 predição de séries financeiras, uma vez que o número de combinações possíveis (blocos) cresce exponencialmente com o aumento da ordem, superando rapidamente o tamanho 
@@ -1315,12 +1350,12 @@ que o componente de memória de curto prazo se manifesta de maneira robusta e si
     \centering
     \caption{Erro médio obtido na predição para $k$ dimensões e $5$ símbolos.}
     \includegraphics[width=0.8\textwidth]{images/Araujo_cinco_simbolos.png}
-    \fonte{\cite{ARAUJO}}
+    \fonte{\cite{ARAUJO}.}
     \label{fig:Araujo_cinco_simbolos}
 \end{figure}
 
 Influenciados pela necessidade de caracterizar de maneira mais satisfatória a presença de pequenas flutuações e ruídos, além de buscar uma melhora na estabilidade 
-estatística do treinamento, os autores testaram uma segunda configuração utilizando um alfabeto discreto constituído de três símbolos
+estatística do treinamento, os autores testaram uma segunda configuração utilizando um alfabeto discreto constituído de três símbolos:
 
 \begin{equation}
     \begin{aligned}
@@ -1337,7 +1372,7 @@ Ao agrupar flutuações pouco expressivas em torno da média, essa estratégia d
     \centering
     \caption{Erro médio obtido na predição para $k$ dimensões e $3$ símbolos.}
     \includegraphics[width=0.8\linewidth]{images/Araujo_tres_simbolos.png}
-    \fonte{\cite{ARAUJO}}
+    \fonte{\cite{ARAUJO}.}
     \label{fig:Araujo_tres_simbolos}
 \end{figure}
 
@@ -1345,19 +1380,18 @@ O presente trabalho utilizará um alfabeto discreto construído de maneira metod
 
 Para contornar a explosão combinatória e os limites computacionais que restringiram o avanço da ordem preditiva no estudo de \citeonline{ARAUJO}, esta pesquisa 
 empregará a modelagem baseada em Cadeias de Markov de alta ordem proposta por \citeonline{RAFTERY1985}. A adoção deste modelo reduz a complexidade dos modelos de Markov de Alta 
-Ordem, tornando viável a investigação de dependências temporais em ordens substancialmente maiores do que as apresentadas na literatura de referência, sem sacrificar a 
-confiabilidade preditiva do sistema.
+Ordem, tornando viável a investigação de dependências temporais em ordens substancialmente maiores do que as apresentadas na literatura de referência.
 
 \subsection{Trabalho 2: Extracting Rules via Markov Chains for Cryptocurrencies Returns Forecasting}
 
-O estudo de \citeonline{NASCIMENTO}, intitulado Extracting Rules via Markov Chains for Cryptocurrencies Returns Forecasting e publicado no periódico Computational 
-Economics, possui forte alinhamento com os objetivos deste trabalho. Em sua pesquisa, os autores utilizam Cadeias de Markov de alta ordem para extrair regras das 
+O estudo de \citeonline{NASCIMENTO}, intitulado \textit{Extracting Rules via Markov Chains for Cryptocurrencies Returns Forecasting} e publicado no periódico \textit{Computational 
+Economics}, possui forte alinhamento com os objetivos deste trabalho. Em sua pesquisa, os autores utilizam Cadeias de Markov de alta ordem para extrair regras das 
 dinâmicas de retorno de quatro criptomoedas do mercado: Bitcoin, Ethereum, Litecoin e Ripple. O estudo analisou os preços diários de fechamento em dólar, no período de 
 1º de outubro de 2016 a 30 de novembro de 2019, totalizando 1156 observações para cada ativo.
 
 A principal motivação do estudo é determinar possíveis cenários futuros analisando a dependência de memória na dinâmica do processo, obtendo regras de transição de 
 estados a partir das informações do conjunto de dados. Para isso, os autores constroem um modelo preditivo baseado nos retornos logarítmicos dos preços através da 
-equação $r_t = log(z_t) - log(z_{t-1})$, onde $z_t$ corresponde ao valor observado no dia atual e $z_{t-1}$ ao valor observado no dia anterior.
+equação $r_t = \ln(z_t) - \ln(z_{t-1})$, em que $z_t$ corresponde ao valor observado no dia atual e $z_{t-1}$ ao valor observado no dia anterior.
 
 Para realizar a análise, Nascimento descreve a necessidade de categorizar a série e enfatiza que a granularidade dos dados pode influenciar os resultados. Desse modo, 
 foram testadas quatro granularidades (0,1; 0,01; 0,001 e 0,0001) com a finalidade de discretizar os retornos e encontrar o melhor ajuste para as séries temporais. 
@@ -1365,21 +1399,21 @@ Essas granularidades representam os intervalos numéricos onde a série será ca
 
 Uma vez que a série temporal é classificada, os autores definem os estados de transição da matriz de forma que o número de estados para cada granularidade seja equivalente ao número total de categorias menos um. Como exemplo, para a série do Bitcoin com granularidade 0,1, o intervalo de categorização obtido foi de $[-0{,}286095194;\ 0{,}324052773]$. Nesse cenário, foram geradas seis categorias, resultando em cinco possíveis estados para a matriz de transição.
 
-Para validar o modelo, o estudo utilizou três métricas: a Raiz do Erro Quadrático Médio, do inglês \textit{Root Mean Square Error} (RMSE), o Erro Médio Absoluto, do inglês \textit{Mean Absolute Error} (MAE) e o Erro Percentual Absoluto Médio, do inglês \textit{Mean Absolute Percentage Error} (MAPE). O RMSE e o MAE foram utilizados para determinar qual ordem da Cadeia de Markov obteve a melhor acurácia dentro de cada granularidade, enquanto o MAPE auxiliou na escolha da granularidade ideal. Nascimento conclui que, para o Bitcoin, um processo de Markov na sétima ordem produz os melhores resultados, corroborando a hipótese de que as séries temporais de criptomoedas possuem memória de longo alcance.
+Para validar o modelo, o estudo utilizou três métricas: o RMSE, o MAE e o MAPE. O RMSE e o MAE foram utilizados para determinar qual ordem da Cadeia de Markov obteve a melhor acurácia dentro de cada granularidade, enquanto o MAPE auxiliou na escolha da granularidade ideal. Nascimento conclui que, para o Bitcoin, um processo de Markov na sétima ordem produz os melhores resultados, corroborando a hipótese de que as séries temporais de criptomoedas possuem memória de longo alcance.
 
-O presente trabalho também utilizará processos de Markov de alta ordem e também modelos ocultos de Markov, porém com foco em modelos preditivos direcionais. Para isso, será adotado um alfabeto constituído por três símbolos, diferindo metodologicamente do estudo de Nascimento, que utilizou intervalos contínuos baseados em granularidade. A adoção de um alfabeto discreto e reduzido evita o problema de explosão de estados e complexidade computacional encontrado por \citeonline{NASCIMENTO} em granularidades muito baixas. Como o objetivo desta pesquisa difere da predição de valores absolutos, a validação dos modelos direcionais será feita por meio de métricas adequadas a problemas de classificação, tais como Matriz de Confusão, Acurácia, Precisão e F1-Score. Por fim, a janela de tempo analisada também se difere do fechamento diário utilizado na literatura supracitada; com base nas observações de \citeonline{GONZALEZ2025}, este trabalho adotará janelas de fechamento de cinco minutos, consideradas mais adequadas para a análise de séries temporais do Bitcoin.
+O presente trabalho também utilizará processos de Markov de alta ordem e também modelos ocultos de Markov, porém com foco em modelos preditivos direcionais. Para isso, será adotado um alfabeto constituído por três símbolos, diferindo metodologicamente do estudo de Nascimento, que utilizou intervalos numéricos definidos pela granularidade, com um número de categorias que cresce à medida que a granularidade diminui. A adoção de um alfabeto reduzido evita o problema de explosão de estados e complexidade computacional encontrado por \citeonline{NASCIMENTO} em granularidades muito baixas. Como o objetivo desta pesquisa difere da predição de valores absolutos, a validação dos modelos direcionais será feita por meio de métricas adequadas a problemas de classificação, tais como Matriz de Confusão, Acurácia, Precisão e F1-Score. Por fim, a janela de tempo analisada também difere do fechamento diário utilizado na literatura supracitada; com base nas observações de \citeonline{GONZALEZ2025}, este trabalho adotará janelas de fechamento de cinco minutos, consideradas mais adequadas para a análise de séries temporais do Bitcoin.
 
 \subsection{Trabalho 3: Bitcoin price prediction using machine learning: An approach
 to sample dimension engineering}
 
 O estudo de \citeonline{CHEN}, intitulado \textit{Bitcoin price prediction using machine learning: An approach
-to sample dimension engineering} e publicado no periódico \textit{Journal of Computational and Applied Mathematics}, possui forte alinhamento com os objetivos deste trabalho. Em seu trabalho \citeonline{CHEN} busca definir os melhores métodos de aprendizado de máquina para predição de preços para o Bitcoin. \citeonline{CHEN} divide a amostra de predição em uma amostra pequena de fechamentos diários e uma amostra maior de fechamento de 5 minutos. Os autores expressam que essa decisão se deve à estrutura diferente dos dados e que aplicar modelos de aprendizado de máquina de forma incorreta gera um erro nos modelos chamado sobreajuste (\textit{overfitting}). Então os autores empregam modelos estatísticos para o fechamento diário do preço do Bitcoin, enquanto utilizam de métodos de aprendizado de máquina para a amostra de alta frequência, ou seja, fechamentos de cinco minutos. 
+to sample dimension engineering} e publicado no periódico \textit{Journal of Computational and Applied Mathematics}, possui forte alinhamento com os objetivos deste trabalho. Em seu trabalho, \citeonline{CHEN} buscam definir os melhores métodos de aprendizado de máquina para a predição do preço do Bitcoin. Os autores dividem a amostra de predição em uma amostra pequena de fechamentos diários e uma amostra maior de fechamentos de cinco minutos. Os autores expressam que essa decisão se deve à estrutura diferente dos dados e que aplicar modelos de aprendizado de máquina de forma incorreta gera um erro nos modelos chamado sobreajuste (\textit{overfitting}). Então, os autores empregam modelos estatísticos para o fechamento diário do preço do Bitcoin, enquanto utilizam métodos de aprendizado de máquina para a amostra de alta frequência, ou seja, fechamentos de cinco minutos. 
 
 Além da preocupação com a dimensionalidade da amostra, os autores transformam o desafio preditivo em um problema de classificação binária, focando exclusivamente em prever a direção (mudança de sinal) do preço do ativo. A justificativa é que a predição direcional é mais prática para fundamentar decisões de negociação no mercado financeiro. Por se tratar de um problema de classificação direcional, o desempenho dos modelos foi validado por meio de uma Matriz de Confusão e métricas específicas, como Acurácia, Precisão, \textit{Recall} e F1-Score. 
 
-O presente trabalho corrobora a utilidade da janela de cinco minutos para capturar as dinâmicas de alta frequência e adota o foco direcional estabelecido por \citeonline{CHEN}, outro ponto em comum é a utilização de um alfabeto para classificar a série temporal, que no presente trabalho é um alfabeto composto por três símbolos diferindo-se da metodologia de \citeonline{CHEN}, o presente trabalho também utilizará das métricas empregadas pelos autores com a finalidade de validar os modelos empregados. Contudo, diferentemente do uso de algoritmos de aprendizado de máquina em larga escala, esta pesquisa se propõe a modelar o comportamento direcional do Bitcoin utilizando Cadeias de Markov de alta ordem e modelos ocultos de Markov. Essa abordagem estocástica permite extrair a dependência temporal e as regras de transição inerentes aos retornos de cinco minutos de forma clara, reduzindo a complexidade computacional exigida por modelos tradicionais de aprendizado de máquina, ao mesmo tempo em que mantém o rigor na avaliação preditiva através do uso das métricas de classificação adequadas. 
+O presente trabalho corrobora a utilidade da janela de cinco minutos para capturar as dinâmicas de alta frequência e adota o foco direcional estabelecido por \citeonline{CHEN}. Outro ponto em comum é a utilização de um alfabeto para classificar a série temporal, que, no presente trabalho, é composto por três símbolos, diferindo da classificação binária de \citeonline{CHEN}. O presente trabalho também utilizará as métricas empregadas pelos autores com a finalidade de validar os modelos. Contudo, diferentemente do uso de algoritmos de aprendizado de máquina em larga escala, esta pesquisa se propõe a modelar o comportamento direcional do Bitcoin utilizando Cadeias de Markov de alta ordem e modelos ocultos de Markov. Essa abordagem estocástica permite extrair a dependência temporal e as regras de transição inerentes aos retornos de cinco minutos de forma clara, reduzindo a complexidade computacional exigida por modelos tradicionais de aprendizado de máquina, ao mesmo tempo em que mantém o rigor na avaliação preditiva através do uso das métricas de classificação adequadas. 
 
-\subsection{Síntese Comparativa}
+\subsection{Síntese comparativa}
 
 A análise individual de cada um dos trabalhos relacionados permite compreender com maior clareza o posicionamento desta pesquisa no cenário acadêmico atual, bem como suas diferenças em relação às abordagens comumente adotadas na literatura. A Tabela \ref{tab:tabela_um} sintetiza os principais pontos de divergência entre os trabalhos analisados e as metodologias empregadas por seus respectivos autores.
 
@@ -1391,7 +1425,7 @@ A análise individual de cada um dos trabalhos relacionados permite compreender 
     \renewcommand{\arraystretch}{1.25}
     \setlength{\tabcolsep}{4pt}
         \begin{tabularx}{\textwidth}{%
-            >{\raggedright\arraybackslash}p{1.7cm}%
+            >{\raggedright\arraybackslash}p{2.1cm}%
             >{\raggedright\arraybackslash}X%
             >{\raggedright\arraybackslash}X%
             >{\raggedright\arraybackslash}X%
@@ -1405,17 +1439,16 @@ A análise individual de cada um dos trabalhos relacionados permite compreender 
         \addlinespace
         Fechamento   & 1 hora & 24 horas & Diária e intradiária (5 min) & Intradiária (5 min) \\
         \addlinespace
-        Modelagem & Cadeias de Markov de alta ordem (\textit{less-than-k}) & Cadeias de Markov (1ª à 10ª ordem) & Regressão logística, LDA, QDA, SVM, XGBoost e LSTM & Cadeias de Markov de alta ordem (MTD/Raftery) e HMM \\
+        Modelagem & Cadeias de Markov de alta ordem (\textit{less-than-k}) & Cadeias de Markov (1ª à 10ª ordem) & Regressão logística, LDA, QDA, SVM, XGBoost e LSTM & Cadeias de Markov de alta ordem (MTD, ordens 1 a 10) e HMM de 3 estados \\
         \addlinespace
-        Discretização & Alfabetos de 5 e 3 símbolos & Múltiplos alfabetos & Binária (direção) & Alfabeto de 3 símbolos (limiares $s/3$, $s/4$, $s/5$) \\
+        Discretização & Alfabetos de 5 e 3 símbolos & Múltiplos alfabetos & Binária (direção) & Alfabeto de 3 símbolos com limiar fixo e adaptativo (blocos de 1 a 12 meses) e limiares $s/1$ a $s/10$ (60 configurações) \\
         \addlinespace
-        Validação & Erro médio \textit{vs.} modelo aleatório & RMSE, MAE e MAPE & Acurácia, precisão, \textit{recall} e \textit{F1-score} & Acurácia, precisão, \textit{recall}, F1 e matriz de confusão \textit{vs.} \textit{baselines} \\
+        Validação & Erro médio \textit{vs.} modelo aleatório & RMSE, MAE e MAPE & Acurácia, precisão, \textit{recall} e \textit{F1-score} & Log-verossimilhança, BIC, acurácia, F1 direcional, matriz de confusão e acerto de direção \textit{vs.} modelos de referência \\
         \addlinespace
-        Limitação & Explosão combinatória limita a ordem ($k \geq 4$) & Memória limita a análise até a 10ª ordem & Granularidade e número de dimensões & --- \\
+        Limitação & Explosão combinatória limita a ordem ($k \geq 4$) & Memória limita a análise até a 10ª ordem & Granularidade e número de dimensões & Ordem de menor BIC sempre igual à máxima testada (10); um único ativo e um único período de teste \\
         \bottomrule
         \end{tabularx}
-    \par\vspace{2pt}
-    \footnotesize Fonte: Elaborado pelos autores (2026).
+    \fonte{Elaborado pelos autores (2026).}
 \end{table}
 
 % ===============================================================
@@ -1426,9 +1459,9 @@ A análise individual de cada um dos trabalhos relacionados permite compreender 
 
 Este capítulo apresenta o desenvolvimento metodológico desta pesquisa,
 detalhando os passos fundamentais executados para alcançar o objetivo principal do projeto.
-Sendo o foco estruturar a solução proposta, a seção descreve como foram conduzidas
-a coleta de dados, a modelagem preditiva baseada em Cadeias de Markov de Alta Ordem
-e Modelos Ocultos de Markov, do inglês \textit{Hidden Markov Model} (HMM), e a avaliação de desempenho. Todas as decisões
+Sendo o foco estruturar a solução proposta, o capítulo descreve como foram conduzidas
+a coleta de dados, a modelagem preditiva baseada em Cadeias de Markov de alta ordem
+e Modelos Ocultos de Markov (HMM) e a avaliação de desempenho. Todas as decisões
 tecnológicas e arquiteturais adotadas na etapa de implementação foram fundamentadas
 na revisão bibliográfica discutida no Capítulo \ref{cap:revisao}.
 
@@ -1437,7 +1470,7 @@ na revisão bibliográfica discutida no Capítulo \ref{cap:revisao}.
 \section{Visão geral da solução}
 
 A solução proposta consiste em um conjunto de modelos que preveem o próximo símbolo da série discretizada do Bitcoin, 
-em janelas de cinco minutos, a partir dos símbolos anteriores. Duas famílias de modelos são avaliadas, Cadeias de Markov de alta ordem, 
+em janelas de cinco minutos, a partir dos símbolos anteriores. Duas famílias de modelos são avaliadas: as Cadeias de Markov de alta ordem, 
 segundo a formulação de Mistura de Distribuições de Transição (MTD) proposta por \citeonline{RAFTERY1985}, 
 ajustadas com ordens de 1 a 10; e os Modelos Ocultos de Markov (HMM), ajustados com 3 estados ocultos 
 pelo algoritmo de Baum-Welch.
@@ -1452,51 +1485,48 @@ comparado ao de quatro modelos de referência:
     \item a cadeia de Markov de primeira ordem, que considera apenas o símbolo imediatamente anterior.
 \end{itemize}
 
+Na avaliação da direção, os modelos também são comparados à melhor constante, isto é, à previsão que repete sempre 
+o mesmo sinal ($-1$ ou $+1$), descrita na Seção~\ref{subsec:modelos_ref}.
+
 Todos os modelos operam sobre a mesma série discreta, obtida pela discretização 
-dos retornos logarítmicos em um alfabeto de três símbolos ($-1$, $0$ e $1$) com limiar adaptativo, 
-conforme a estratégia apresentada na Seção \ref{discretizacao}.  
+dos retornos logarítmicos em um alfabeto de três símbolos ($-1$, $0$ e $1$) com limiar adaptativo e, na análise de sensibilidade, com limiar fixo, 
+conforme a estratégia apresentada na Seção~\ref{discretizacao}.
 Os modelos são ajustados sobre o conjunto de treinamento e avaliados sobre o conjunto de teste, 
 sempre prevendo um passo à frente com base apenas nos símbolos anteriores.
 
-A avaliação segue o critério definido na Seção \ref{avaliacao}: matriz de confusão, precisão, 
-\textit{recall} e F1 das classes direcionais ($-1$ e $1$), essas métricas são complementadas pela log-verossimilhança e pelo BIC, 
-que avaliam as probabilidades previstas sem depender da regra de decisão adotada.
+A avaliação segue as métricas definidas na Seção~\ref{avaliacao}: matriz de confusão, precisão, 
+\textit{recall} e F1 das classes direcionais ($-1$ e $1$). Essas métricas são complementadas pelo acerto de direção, pela log-verossimilhança e pelo BIC; 
+estes dois últimos avaliam as probabilidades previstas sem depender da regra de decisão adotada.
 
 \section{Pipeline da solução}
 
 \begin{itemize}
 
-    \item \textbf{Coleta dos dados}: Os dados históricos foram coletados a partir da \textit{exchange Binance}, focando especificamente no par
-    de negociação BTC/USD. A amostragem consistiu no preço de fechamento em janelas de cinco minutos, abrangendo um período de nove anos e
-    totalizando aproximadamente 920 mil registros.
+    \item \textbf{Coleta dos dados}: os dados históricos foram coletados a partir da \textit{exchange} Binance, focando especificamente no par
+    de negociação BTC/USDT. A amostragem consistiu no preço de fechamento em janelas de cinco minutos, abrangendo um período de nove anos e
+    totalizando aproximadamente 957 mil registros.
 
-    \item \textbf{Limpeza e Tratamento de Dados Ausentes}: Visando garantir a reprodutibilidade e a integridade estatística da série,
-    utilizou-se uma etapa de pré-processamento. Janelas temporais faltantes (\textit{gaps}) geradas por falhas de registro ou
-    períodos de manutenção da corretora foram identificadas. Para evitar a geração de retornos logarítmicos errados devido a saltos temporais,
-    adotou-se o descarte das observações no momento da falha. Dessa forma, o cálculo de retorno ocorreu exclusivamente entre janelas de cinco
-    minutos consecutivas. Valores discrepantes (\textit{outliers}) decorrentes de anomalias de registro também foram descartados nesta etapa.
+    \item \textbf{Limpeza e tratamento de dados ausentes}: as janelas temporais faltantes (lacunas), geradas por falhas de registro ou
+    por períodos de manutenção da corretora, foram identificadas, e a série foi dividida em segmentos contínuos. Para evitar a geração
+    de retornos logarítmicos errados devido a saltos temporais, nenhum retorno é calculado entre segmentos diferentes. Dessa forma,
+    o cálculo de retorno ocorreu exclusivamente entre janelas de cinco minutos consecutivas (Seção~\ref{subsec:lacunas}).
 
-    \item \textbf{Tratamento e discretização dos dados}: Os dados foram discretizados utilizando
+    \item \textbf{Separação dos dados históricos}: a série foi dividida cronologicamente, sem embaralhamento, em um conjunto de
+    treinamento, com os primeiros 95\% dos \textit{candles}, e um conjunto de teste, com os 5\% mais recentes (Seção~\ref{subsec:divisao}).
+    A divisão é feita antes da discretização para que as estatísticas usadas no conjunto de treinamento não dependam de dados do teste.
+
+    \item \textbf{Discretização dos dados}: os retornos foram discretizados utilizando
     a estratégia apresentada na Seção~\ref{discretizacao}, obtendo-se assim uma nova série temporal de
-    símbolos pertencentes ao alfabeto simbólico, a qual foi repartida em conjunto
-    de treinamento e teste.
+    símbolos pertencentes ao alfabeto simbólico.
 
-    \item \textbf{Separação dos Dados Históricos}:
-    Considerando a evolução estrutural de criptoativos
-    que os fez sair de um nicho tecnológico para um fenômeno financeiro global \cite{MAKAROV2022},
-    foi realizada a divisão do conjunto de dados em subamostras. Como as séries financeiras
-    naturalmente apresentam quebras estruturais, alternando entre fases de alta, baixa e
-    lateralização que afastam a propriedade de estacionariedade em  longas janelas de tempo \cite{morettin2018analise}, o intuito
-    dessa divisão foi mitigar um possível viés de homogeneidade.
+    \item \textbf{Treinamento dos modelos preditivos}: o conjunto de treinamento discretizado foi utilizado
+    para ajustar o MTD, o HMM e os modelos de referência.
 
-    \item \textbf{Treinamento e adequação dos Modelos Preditivos}: O conjunto de treinamento discretizado foi utilizado
-    para alimentar e ajustar as Cadeias de Markov e o modelo HMM.
-
-    \item \textbf{Testes Estatísticos, Comparações e Predição}: Os modelos de predição já treinados realizaram as predições
-    sobre o conjunto de dados separado para os testes. A adequação dos modelos foi avaliada através dos métodos estatísticos
-    descritos na Seção~\ref{avaliacao}. De forma crucial para a validação da hipótese deste estudo, a superação dos modelos empíricos
-    (aleatório e persistência) não foi medida apenas pela taxa de acerto global, mas pela capacidade da
-    matriz de confusão e do F1-Score em atestar a correta predição das classes (1 e -1), que representam os movimentos direcionais de interesse.
+    \item \textbf{Testes, comparações e predição}: os modelos já treinados realizaram as predições
+    sobre o conjunto de teste, e o seu desempenho foi avaliado pelas métricas descritas na Seção~\ref{avaliacao}.
+    De forma crucial para a validação das hipóteses deste estudo, a superação dos modelos de referência (aleatório, frequências,
+    persistência e cadeia de primeira ordem) não foi medida pela taxa de acerto global, mas pelo acerto de direção nos \textit{candles}
+    com movimento (classes 1 e $-1$), conforme os critérios da Seção~\ref{sec:criterios}.
 
 \end{itemize}
 
@@ -1538,8 +1568,8 @@ que avaliam as probabilidades previstas sem depender da regra de decisão adotad
 
         \node (p1) [pbox] {Coleta de Dados};
         \node (p2) [pbox, right=of p1] {Limpeza e Tratamento de Dados Ausentes};
-        \node (p3) [pbox, right=of p2] {Tratamento e Discretização};
-        \node (p4) [pbox, right=of p3] {Separação dos Dados Históricos};
+        \node (p3) [pbox, right=of p2] {Separação dos Dados Históricos};
+        \node (p4) [pbox, right=of p3] {Discretização dos Dados};
         \node (p5) [pbox, right=of p4] {Treinamento dos Modelos Preditivos};
         \node (p6) [pbox, right=of p5] {Testes, Comparação e Predição};
 
@@ -1679,15 +1709,15 @@ Esta seção detalha toda a implementação desenvolvida neste trabalho.
 % 3.3.1
 \subsection{Lacunas e segmentos contínuos}
 \label{subsec:lacunas}
-Como explicado na coleta de dados, nossa fonte, a API da Binance, pode apresentar perda de dados. Para garantir a 
-reprodutibilidade dos experimentos, fixamos um período de dados, que chamamos de \textit{snapshot} e detalhamos na 
+Como explicado na coleta de dados, a fonte utilizada, a API da Binance, pode apresentar perda de dados. Para garantir a 
+reprodutibilidade dos experimentos, foi fixado um período de dados, chamado de \textit{snapshot} e detalhado na 
 Seção~\ref{subsec:ambiente}. A \textit{snapshot} usada neste estudo contém os dados 
-disponíveis via API da Binance de 2017-08-17 04:00 até 2026-09-30 23:55, e as métricas observadas nesse período estão na 
+disponíveis via API da Binance de 2017-08-17 04:00 até 2026-09-30 23:55 (UTC), e as métricas observadas nesse período estão na 
 Tabela~\ref{tab:lacunas}.
 
 \begin{table}[htb]
   \centering
-  \caption{\textit{Candles}, lacunas e segmentos da \textit{snapshot}}
+  \caption{\textit{Candles}, lacunas e segmentos da \textit{snapshot}.}
   \label{tab:lacunas}
   \begin{tabular}{lr}
     \toprule
@@ -1699,44 +1729,44 @@ Tabela~\ref{tab:lacunas}.
     Segmentos contínuos & 35 \\
     \bottomrule
   \end{tabular}
-  \legend{Fonte: Elaborado pelos autores (2026).}
+  \fonte{Elaborado pelos autores (2026).}
 \end{table}
 
 \begin{itemize}
-\item \textit{Candle}: registro de um intervalo de 5 minutos.
+\item \textit{Candle}: registro de um intervalo de cinco minutos.
 \item \textit{Lacuna}: ausência de pelo menos um \textit{candle} entre um horário de captura e o próximo.
 \item \textit{Segmento}: sequência contínua de capturas, delimitada por lacunas.
 \end{itemize}
 
 As lacunas e os segmentos são fundamentais para uma discretização correta, pois ignorar as lacunas levaria a tratar retornos 
-de intervalos superiores a 5 minutos como se fossem retornos de 5 minutos. Por exemplo: imagine que a API da Binance tenha 
-ficado fora do ar das 10:30 às 11:30 UTC. Se a captura das 10:30 registrou o valor de fechamento 61.130.48USD\$ e a das 11:30, já com a API de volta, 
-registrou o valor 61.131.42USD\$, não é correto calcular o retorno entre esses dois valores na discretização, pois o retorno de 10:30 para 
-11:30 não é válido. Nesse caso, há uma lacuna das 10:35 às 11:25 e, portanto, dois segmentos nesse dia.
+de intervalos superiores a cinco minutos como se fossem retornos de cinco minutos. Por exemplo, suponha-se que a API da Binance tenha 
+ficado fora do ar entre 10:30 e 11:30 UTC. Se a captura das 10:30 registrou o valor de fechamento de USD 61.130,48 e a das 11:30, já com a API de volta, 
+registrou o valor de USD 61.131,42, não é correto calcular o retorno entre esses dois valores na discretização, pois ele corresponderia a um 
+intervalo de uma hora, e não de cinco minutos. Nesse caso, há uma lacuna das 10:35 às 11:25 e, portanto, dois segmentos nesse dia.
 
 % 3.3.2 
-\subsection{Retorno e Limiares}
+\subsection{Retorno e limiares}
 \label{subsec:retorno}
 
-Em nossa discretização, calculamos o retorno logarítmico (Equação~\ref{retorno_logaritmico}) sobre a lista de \textit{candles}, 
+Na discretização, calcula-se o retorno logarítmico (Equação~\ref{retorno_logaritmico}) sobre a lista de \textit{candles}, 
 comparando sempre o \textit{candle} atual com o anterior. Assim, o primeiro \textit{candle} de cada segmento não gera retorno, 
 por não possuir um \textit{candle} anterior. O retorno só é calculado entre \textit{candles} consecutivos. Portanto, um retorno 
-que atravessa dois segmentos, não é gerado (Seção~\ref{subsec:lacunas}).
+que atravessaria dois segmentos não é gerado (Seção~\ref{subsec:lacunas}).
 
-Categorizamos os retornos pela Equação~\ref{discretizacao_eq}, com corte $s/k$, em que $k$ é um parâmetro inteiro. 
-Nosso principal limiar é $s/3$. Notamos, em um de nossos trabalhos de referência \cite{ARAUJO}, uma lacuna: o uso de um único 
-limiar para a discretização em três símbolos. Para suprir essa lacuna, empregamos neste trabalho diferentes limiares, o que 
+Os retornos são categorizados pela Equação~\ref{discretizacao_eq}, com corte $s/k$, em que $k$ é um parâmetro inteiro. 
+O limiar principal é $s/3$. Em um dos trabalhos de referência \cite{ARAUJO}, nota-se uma lacuna: o uso de um único 
+limiar para a discretização em três símbolos. Para suprir essa lacuna, este trabalho emprega diferentes limiares, o que 
 permite comparar o desempenho dos modelos em cada discretização.
 
 A Tabela~\ref{tab:distribuicao} 
 apresenta a distribuição dos símbolos nos dois modos de discretização (Seção~\ref{subsec:discretizacao}). 
 Observa-se nela que o parâmetro $k$ controla a largura da faixa do símbolo 0. Quanto maior o $k$, mais estreita é a faixa e 
-menor é a proporção de símbolos 0. No modo \textit{Blocks}, por exemplo, com $k = 3$ temos uma proporção considerável de símbolos 
+menor é a proporção de símbolos 0. No modo \textit{Blocks}, por exemplo, com $k = 3$, há uma proporção considerável de símbolos 
 0, cerca de 42\%, e essa proporção diminui à medida que $k$ aumenta.
 
 \begin{table}[htb]
   \centering
-  \caption{Distribuição percentual dos símbolos, em \%, por modo de discretização e limiar}
+  \caption{Distribuição dos símbolos, em \%, por modo de discretização e limiar.}
   \label{tab:distribuicao}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{llrccc@{\hspace{1.5em}}ccc@{\hspace{1.5em}}ccc}
@@ -1755,32 +1785,32 @@ menor é a proporção de símbolos 0. No modo \textit{Blocks}, por exemplo, com
     \bottomrule
   \end{tabular}%
   }
-  \legend{Fonte: Elaborado pelos autores (2026).}
+  \fonte{Elaborado pelos autores (2026).}
 \end{table}
 
 % 3.3.3
 \subsection{Modos de discretização: \textit{Global} e \textit{Blocks}}
 \label{subsec:discretizacao}
 
-Neste estudo decidimos usar dois modos de discretização. No modo \textit{Global}, a média e o desvio padrão $s$ são calculados 
+Neste estudo, são usados dois modos de discretização. No modo \textit{Global}, a média e o desvio padrão $s$ são calculados 
 uma única vez, sobre todos os dados de treinamento, e usados na discretização de toda a série (Seção~\ref{subsec:retorno}).
 
 O modo \textit{Blocks} parte da ideia de que a série do Bitcoin muda muito com o tempo e, portanto, não é estacionária (Seção~\ref{subsubsec:estacionariedade}), sendo motivado por trabalhos de 
 normalização adaptativa \cite{URETTINI2024}. Nele, os dados são agrupados em blocos consecutivos de $n$ meses e a média e o desvio padrão são calculados 
 para cada bloco. Os retornos de um bloco são classificados com as estatísticas do bloco anterior, de modo que nenhum símbolo é 
-classificado com informação posterior a ele. Em nossos experimentos principais usamos $n = 1$, e também variamos $n$ em 2, 3, 6 
+classificado com informação posterior a ele. Nos experimentos principais, usa-se $n = 1$, e $n$ também é variado em 2, 3, 6 
 e 12 meses. A escolha de $n$ é um compromisso: blocos longos sofrem de não estacionariedade interna, e blocos curtos produzem 
 estimativas ruidosas \cite{URETTINI2024}.
 
 O modo \textit{Blocks} tem duas consequências. A primeira é que o primeiro bloco serve apenas para estimar as estatísticas do bloco 
-seguinte e não gera símbolos. Com $n = 1$ perdemos o primeiro mês (agosto de 2017), e essa perda cresce com $n$. O conjunto de 
-treinamento passa de 905.654 símbolos, com $n = 1$, para 810.244, com $n = 12$. A segunda é que os retornos do conjunto de teste 
+seguinte e não gera símbolos. Com $n = 1$, perde-se o primeiro mês (agosto de 2017), e essa perda cresce com $n$. O conjunto de 
+treinamento passa de 905.654 símbolos, com $n = 1$, para 810.244, com $n = 12$. A segunda é que os símbolos do conjunto de teste 
 não dependem exclusivamente do conjunto de treinamento, uma vez que um bloco já presente no conjunto de teste pode categorizar 
 o bloco seguinte, também presente no conjunto de teste. Isso não utiliza informação futura, apenas dados já disponíveis naquele 
 momento, e difere do modo \textit{Global}, em que o teste é discretizado exclusivamente com estatísticas do treinamento.
 
 A Tabela~\ref{tab:distribuicao} mostra 
-por que mantivemos os dois modos. No modo \textit{Global} com limiar $s/3$, a proporção de símbolos 0 passa de 51,02\% no 
+por que os dois modos foram mantidos. No modo \textit{Global} com limiar $s/3$, a proporção de símbolos 0 passa de 51,02\% no 
 treinamento para 67,96\% no teste, porque a volatilidade do período de teste é menor que a média do treinamento. No modo 
 \textit{Blocks}, com o mesmo limiar, passa de 42,33\% para 43,83\%. Isso é coerente com a literatura de normalização adaptativa, 
 segundo a qual estatísticas estimadas no treinamento só bastam quando a série é estacionária \cite{URETTINI2024}.
@@ -1789,18 +1819,18 @@ segundo a qual estatísticas estimadas no treinamento só bastam quando a série
 \subsection{Divisão treino e teste}
 \label{subsec:divisao}
 
-Para nossos experimentos seguimos a proporção de treino e teste usada por \citeonline{Nascimento2023}, onde 95\% dos dados são usados para 
-treinar os modelos, e 5\% são usados para testá-los. A divisão é cronológica, sem embaralhamento, e o corte é feito sobre os
+Nos experimentos, segue-se a proporção de treino e teste usada por \citeonline{NASCIMENTO}, em que 95\% dos dados são usados para 
+treinar os modelos e 5\% são usados para testá-los. A divisão é cronológica, sem embaralhamento, e o corte é feito sobre os
 \textit{candles}, antes do cálculo dos retornos. O modo de discretização afeta diretamente o tamanho do conjunto de treino.
-Na Seção~\ref{subsec:discretizacao} destacamos como a discretização por blocos é feita. Uma de suas características é usar as
+Na Seção~\ref{subsec:discretizacao}, destacou-se como a discretização por blocos é feita. Uma de suas características é usar as
 estatísticas do bloco anterior para categorizar os retornos do bloco atual. Desta forma, o primeiro bloco não possui símbolos e
-serve apenas para categorizar o bloco seguinte. Por este motivo, ao aumentar o número de meses de cada bloco perdemos parte do
+serve apenas para categorizar o bloco seguinte. Por este motivo, ao aumentar o número de meses de cada bloco, perde-se parte do
 conjunto de treino, enquanto o conjunto de teste permanece com o mesmo tamanho. A Tabela~\ref{tab:divisao} mostra essa proporção
 para diferentes tamanhos de bloco.
 
 \begin{table}[htb]
   \centering
-  \caption{Proporção entre treino e teste, em número de símbolos, por modo de discretização e intervalo de atualização $n$ (idêntica para todo $k$ de 1 a 10)}
+  \caption{Proporção entre treino e teste, em número de símbolos, por modo de discretização e intervalo de atualização $n$ (idêntica para todo $k$ de 1 a 10).}
   \label{tab:divisao}
   \begin{tabular}{llrrrrr}
     \toprule
@@ -1815,47 +1845,51 @@ para diferentes tamanhos de bloco.
     \textit{Blocks} & 12 & 810.244 & 47.893 & 858.137 & 94,42 & 5,58 \\
     \bottomrule
   \end{tabular}
-  \legend{Fonte: Elaborado pelos autores (2026).}
+  \fonte{Elaborado pelos autores (2026).}
 \end{table}
 
 O modo \textit{Global}, por sua vez, não perde símbolos além dos retornos inexistentes (o primeiro \textit{candle} e as lacunas,
-Seção~\ref{subsec:lacunas}), pois todos os retornos válidos são convertidos em símbolos. Por isso a proporção de 95\% e 5\% é
+Seção~\ref{subsec:lacunas}), pois todos os retornos válidos são convertidos em símbolos. Por isso, a proporção de 95\% e 5\% é
 praticamente exata, já que o corte é feito sobre os \textit{candles}.
 
 %3.4.1
 \subsection{Modelos de referência}
 \label{subsec:modelos_ref}
 
-Neste trabalho chamamos de modelos de referência os seguintes modelos:
+Neste trabalho, são chamados de modelos de referência os seguintes modelos:
 
 \begin{itemize}
-  \item Markov de primeira ordem: uma matriz de transição simples olhando para o estado imediatamente anterior.
-  \item Modelo de persistência: o modelo de persistência escolhe sempre a mesma constante, $-1$, $0$ ou $+1$.
   \item Modelo aleatório: atribui probabilidade $1/3$ a cada símbolo, independentemente do estado anterior.
+  \item Modelo de frequências: atribui a cada símbolo a sua proporção no conjunto de treinamento, sem considerar o passado, 
+  isto é, trata a série como independente e identicamente distribuída (iid).
+  \item Modelo de persistência: prevê a repetição do último símbolo observado. Para que a log-verossimilhança permaneça finita, 
+  atribui probabilidade $1 - 2\varepsilon$ ao último símbolo e $\varepsilon$ a cada um dos outros dois, com $\varepsilon = 0{,}01$.
+  \item Cadeia de Markov de primeira ordem: uma matriz de transição simples, estimada no treinamento, que considera apenas o símbolo imediatamente anterior.
 \end{itemize}
 
-Em nossos experimentos usamos principalmente o modelo de persistência para comparação com os modelos-alvo do trabalho. O modelo de persistência
-é usado na comparação com a sua melhor constante. Por exemplo, suponha que, ao prever apenas a direção do movimento, o modelo que
-escolhe sempre $+1$ (o preço sempre sobe) atinja um acerto de 46,2\%, enquanto o que escolhe sempre $-1$ (o preço sempre cai)
-atinja 50,7\%. Neste caso, usaremos como referência a constante de maior acerto.
+Na previsão da direção, os modelos também são comparados à melhor constante, isto é, à previsão que repete sempre o mesmo sinal, $-1$ ou $+1$. 
+Como a direção é avaliada apenas nos \textit{candles} que se moveram, os acertos das duas constantes são complementares e somam 100\%. 
+Por exemplo, se o modelo que escolhe sempre $+1$ (o preço sempre sobe) atinge um acerto de 49,3\%, o que escolhe sempre $-1$ (o preço sempre cai) 
+atinge 50,7\%. Nesse caso, a referência é a constante de maior acerto, isto é, sempre $-1$. Essa referência é mais exigente que o modelo aleatório, 
+cujo acerto de direção esperado é de 50\%, e que o modelo de frequências, cuja previsão de direção equivale a uma das duas constantes.
 
-Em nossos relatórios buscamos responder duas perguntas:
+Os relatórios buscam responder a duas perguntas:
 
 \begin{enumerate}
-  \item Haverá uma movimentação significante no mercado? 
-  \item Se houver uma movimentação significante, qual o sinal dela?
+  \item Haverá uma movimentação significativa no mercado?
+  \item Se houver uma movimentação significativa, qual será o seu sinal?
 \end{enumerate}
 
-Movimentações significantes são todas as movimentações que ficam acima ou abaixo do nosso limiar empregado na discretização. O modelo de persistência é muito 
-utilizado em nossos experimentos para ajudar a comparar nossos modelos-alvo na segunda pergunta. As perguntas respondidas e os resultados dos experimentos serão 
-detalhados na Seção~\ref{sec:resultados}.
+Movimentações significativas são todas as que ficam acima ou abaixo do limiar empregado na discretização. A melhor constante, a persistência e a 
+cadeia de primeira ordem são as principais referências na segunda pergunta. As perguntas respondidas e os resultados dos experimentos são 
+detalhados no Capítulo~\ref{sec:resultados}.
 
 %3.4.2
 \subsection{MTD}
 \label{subsec:mtd_metodologia}
 
-Implementamos o MTD apresentado na Seção~\ref{sec:referencial} na classe \texttt{MTD} (arquivo \texttt{mtd.py}, em \texttt{src/models/mtd}), para o alfabeto
-de $m = 3$ símbolos $\{-1, 0, +1\}$ e ordem $l$ configurável. Nesta subseção descrevemos o modelo como implementado, o algoritmo de estimação, a escolha da
+O MTD apresentado na Seção~\ref{sec:referencial} foi implementado na classe \texttt{MTD} (arquivo \texttt{mtd.py}, em \texttt{src/models/mtd}), para o alfabeto
+de $m = 3$ símbolos $\{-1, 0, +1\}$ e ordem $l$ configurável. Nesta subseção, descrevem-se o modelo como implementado, o algoritmo de estimação, a escolha da
 ordem e, por fim, os \textit{scripts} de experimento e o relatório que eles produzem.
 
 \subsubsection{Parametrização}
@@ -1893,19 +1927,19 @@ Seja $N = T - l$ o número de transições da sequência de treino, pois os $l$ 
 
 O termo $\varepsilon = 10^{-10}$ funciona como uma pseudocontagem e evita uma linha de $Q$ nula quando um símbolo nunca aparece como lag e mantém as
 probabilidades positivas, de modo que o logaritmo da verossimilhança permanece finito. O processo para quando a variação relativa da log-verossimilhança fica abaixo de
-$10^{-8}$ ou após 1000 iterações. Como o EM nunca piora a verossimilhança, a implementação a verifica a cada passo: se houver queda além da tolerância, ela emite um
+$10^{-8}$ ou após 1.000 iterações. Como o EM nunca piora a verossimilhança, a implementação a verifica a cada passo: se houver queda além da tolerância, ela emite um
 aviso e devolve os parâmetros da iteração anterior.
 
 O MTD e o HMM são, portanto, estimados pela mesma família de algoritmos, o EM, que no HMM corresponde ao \textit{Baum-Welch}~\cite{Rabiner1989}. As implementações são
 independentes, mas seguem o mesmo padrão. Ambas usam o critério de parada pela variação relativa da verossimilhança e paralelizam o passo E, dividindo as transições
-em blocos com acumuladores locais, somados ao final, com a biblioteca \textit{Numba}.
+em blocos com acumuladores locais, somados ao final, com a biblioteca Numba.
 
 \subsubsection{Inicialização e reinícios}
 
-O EM converge para um máximo local, que depende do ponto de partida. Por isso cada ordem é ajustada com vários reinícios e mantemos o de maior
+O EM converge para um máximo local, que depende do ponto de partida. Por isso, cada ordem é ajustada com vários reinícios, e mantém-se o de maior
 log-verossimilhança. O reinício 0 é determinístico, com $\lambda$ uniforme e $Q$ igual à matriz de transição empírica da cadeia de primeira ordem. Nos demais, $\lambda$
 e cada linha de $Q$ são sorteados de uma distribuição de Dirichlet (concentração 5). Cada reinício usa uma semente derivada de uma semente-base, o que torna o
-resultado repetível. Nos experimentos finais usamos 10 reinícios por ordem e semente-base 0. Para avaliar a estabilidade do ajuste, consideramos que um reinício
+resultado repetível. Nos experimentos finais, foram usados 10 reinícios por ordem e semente-base 0. Para avaliar a estabilidade do ajuste, considera-se que um reinício
 chegou à mesma solução do melhor quando sua log-verossimilhança fica a menos de 1 \textit{nat} de distância dele.
 
 \subsubsection{Verossimilhança, predição e seleção da ordem}
@@ -1914,8 +1948,8 @@ A log-verossimilhança de uma sequência é a soma, sobre as $N$ transições, d
 o método \texttt{predict\_proba} devolve, para cada posição, a distribuição do símbolo seguinte, calculada a partir dos lags disponíveis. Nas primeiras $l - 1$ posições faltam
 lags, e a implementação usa apenas os existentes, com os pesos renormalizados. Essas posições não entram na avaliação.
 
-Ajustamos o MTD para cada ordem de 1 a 10 e escolhemos a ordem pelo BIC, como em \citeonline{RAFTERY1985}. Para que o critério seja comparável entre ordens, todas são avaliadas sobre
-as mesmas $n$ transições de treino, as últimas $N - l_{max}$, com $l_{max} = 10$. O BIC é usado apenas como critério de seleção entre as ordens do MTD, e o desempenho do modelo
+O MTD é ajustado para cada ordem de 1 a 10, e a ordem é escolhida pelo BIC, como em \citeonline{RAFTERY1985}. Para que o critério seja comparável entre ordens, todas são avaliadas sobre
+as mesmas $T - l_{max}$ transições de treino, isto é, a partir da posição $l_{max}$, com $l_{max} = 10$, independentemente da ordem ajustada. O BIC é usado apenas como critério de seleção entre as ordens do MTD, e o desempenho do modelo
 escolhido é avaliado no conjunto de teste, em comparação com os modelos de referência (Seção~\ref{subsec:modelos_ref}).
 
 \subsubsection{Experimentos e relatórios}
@@ -1925,7 +1959,7 @@ Os experimentos são executados pelo \textit{script} \texttt{src/experiments/mtd
 modelos de referência e o HMM, o cálculo das métricas e a geração do relatório. As funções de divisão treino e teste, de acerto de direção e de contagem de lacunas
 vêm do \textit{script} \texttt{mtd\_report.py}, uma versão mais enxuta do relatório, compartilhada por ambos.
 
-\paragraph{Entrada e parâmetros.} A entrada é a \textit{snapshot} em Parquet (Seção~\ref{subsec:ambiente}), cujo resumo SHA-256 é conferido contra o manifesto
+\paragraph*{Entrada e parâmetros.} A entrada é a \textit{snapshot} em Parquet (Seção~\ref{subsec:ambiente}), cujo resumo SHA-256 é conferido contra o manifesto
 antes de qualquer cálculo. Os parâmetros do \textit{script} são:
 
 \begin{itemize}
@@ -1944,16 +1978,16 @@ antes de qualquer cálculo. Os parâmetros do \textit{script} são:
 \end{itemize}
 
 Uma execução percorre o produto cartesiano das listas de modos, de $k$ e de tamanhos de bloco, e cada combinação é uma configuração de discretização. No relatório final,
-usamos $k$ de 1 a 10 e blocos de 1, 2, 3, 6 e 12 meses, além do modo \textit{Global}, o que resulta em $10 \times (5 + 1) = 60$ configurações. Em cada uma, o MTD é ajustado nas dez ordens, o que
+foram usados $k$ de 1 a 10 e blocos de 1, 2, 3, 6 e 12 meses, além do modo \textit{Global}, o que resulta em $10 \times (5 + 1) = 60$ configurações. Em cada uma, o MTD é ajustado nas dez ordens, o que
 leva a 600 ajustes.
 
-\paragraph{Peculiaridades.} Algumas decisões do \textit{script} afetam a leitura dos resultados:
+\paragraph*{Peculiaridades.} Algumas decisões do \textit{script} afetam a leitura dos resultados:
 
 \begin{itemize}
-  \item \textbf{Mesmas transições para todos os modelos.} O treino usa as últimas $N - l_{max}$ transições e o teste usa todas as posições do conjunto de teste, com o
+  \item \textbf{Mesmas transições para todos os modelos.} O treino usa as mesmas $T - l_{max}$ transições para todas as ordens e o teste usa todas as posições do conjunto de teste, com o
   contexto vindo do fim do treino. Assim, as verossimilhanças e o BIC de modelos de ordens diferentes são comparáveis. Entre configurações diferentes, não são, pois cada uma tem outra
   distribuição de símbolos.
-  \item \textbf{Modelos de referência.} Em cada configuração, o MTD é comparado ao modelo aleatório, à frequência marginal do treino, ao modelo de persistência e à cadeia de primeira ordem,
+  \item \textbf{Modelos de referência.} Em cada configuração, o MTD é comparado ao modelo aleatório, ao modelo de frequências, ao modelo de persistência e à cadeia de primeira ordem,
   ajustados no mesmo treino.  
   \item \textbf{Lacunas.} Os símbolos pertencem a segmentos contínuos (Seção~\ref{subsec:lacunas}), mas o contexto de uma transição próxima ao início de um segmento pode atravessar a lacuna. O
   relatório conta essas transições e compara a log-verossimilhança com e sem elas.
@@ -1962,17 +1996,17 @@ leva a 600 ajustes.
   do MTD, o que permitiu ampliar os experimentos em etapas, sem refazer os ajustes anteriores.
 \end{itemize}
 
-\paragraph{Métricas.} Para cada modelo, no treino e no teste, o \textit{script} calcula a log-verossimilhança por símbolo, o BIC, a acurácia, a precisão, o \textit{recall} e o \textit{F1-score} por classe,
+\paragraph*{Métricas.} Para cada modelo, no treino e no teste, o \textit{script} calcula a log-verossimilhança por símbolo, o BIC, a acurácia, a precisão, o \textit{recall} e o \textit{F1-score} por classe,
 a matriz de confusão e o acerto de direção. A decisão usa o $\arg\max$ da distribuição prevista. O acerto de direção considera apenas os \textit{candles} em que o símbolo real é $-1$ ou $+1$ e
 escolhe entre eles a classe de maior probabilidade, ignorando o 0, com intervalo de confiança de Wilson de 95\%. A direção é comparada à melhor constante (sempre $-1$ ou sempre $+1$), como descrito na Seção~\ref{subsec:modelos_ref}.
 
-\paragraph{Produto final.} A saída da execução é um par de arquivos em \texttt{relatorios/}, com nome \texttt{mtd\_<data da \textit{snapshot}>\_completa<sufixo>}: um relatório em Markdown (\texttt{.md}),
+\paragraph*{Produto final.} A saída da execução é um par de arquivos em \texttt{relatorios/}, com nome \texttt{mtd\_<data da \textit{snapshot}>\_completa<sufixo>}: um relatório em Markdown (\texttt{.md}),
 legível, e um arquivo JSON (\texttt{.json}) com todos os números. Os valores citados neste trabalho saem do JSON, e o Markdown é gerado a partir dele. O relatório em Markdown contém:
 
 \begin{itemize}
   \item \textbf{Fonte e parâmetros:} o resumo SHA-256 e o número de \textit{candles} da \textit{snapshot}, os parâmetros do MTD e as convenções de avaliação.
   \item \textbf{Matrizes de resumo:} uma matriz por métrica, com uma linha por $k$ e uma coluna por modo e tamanho de bloco. Cada célula é uma configuração e mostra o MTD da ordem de menor BIC.
-  As métricas são: proporção de zeros no treino e no teste, log-verossimilhança por símbolo no teste, ganho sobre o modelo iid, acurácia em relação a ``sempre 0'', $F1$ médio das classes $-1$ e $+1$,
+  As métricas são: proporção de zeros no treino e no teste, log-verossimilhança por símbolo no teste, ganho sobre o modelo de frequências (iid), acurácia em relação a ``sempre 0'', $F1$ médio das classes $-1$ e $+1$,
   acerto de direção e margem da direção sobre a melhor constante.
   \item \textbf{Verificações:} resumo do ajuste em todas as configurações, com a estabilidade dos reinícios, a ordem de menor BIC e o efeito das lacunas.
   \item \textbf{Tabela completa:} uma linha por configuração, com os números exatos.
@@ -1989,7 +2023,7 @@ O ajuste de um HMM pelo algoritmo de Baum-Welch exige, a cada iteração, percor
 uma com o algoritmo \textit{Forward} e outra com o \textit{Backward}, além de acumular as contagens 
 esperadas de transições e emissões. O custo de cada iteração cresce linearmente com o tamanho $T$ da série 
 e com o quadrado do número $N$ de estados \cite{Rabiner1989}. Com $T$ próximo de $900$ mil símbolos, centenas a milhares de 
-iterações por ajuste e 10 de reinícios, uma implementação com laços em 
+iterações por ajuste e 10 reinícios, uma implementação com laços em 
 Python puro tornaria os experimentos inviáveis.
 
 Por isso, o HMM foi implementado com a biblioteca Numba \cite{lam2015numba}, que compila funções escritas em 
@@ -2016,24 +2050,24 @@ apresentadas na \autoref{tab:kernels_hmm}.
     \fonte{Elaborado pelos autores (2026).}
 \end{table}
 
-\subsubsection{Estabilidade numérica.} As probabilidades calculadas pelos algoritmos \textit{Forward} e \textit{Backward} 
-são produtos de termos menores que um e em séries longas, ficam menores do que o menor 
+\paragraph*{Estabilidade numérica.} As probabilidades calculadas pelos algoritmos \textit{Forward} e \textit{Backward} 
+são produtos de termos menores que um e, em séries longas, ficam menores do que o menor 
 número representável pelo computador \cite{Rabiner1989,jm3}. Para evitar isso, a implementação adota o escalonamento 
 descrito por \citeonline{Rabiner1989}. As probabilidades do \textit{Forward} são normalizadas para somar um, 
 e o fator usado na normalização é guardado. 
 A log-verossimilhança da sequência é obtida pela soma dos logaritmos desses fatores, e o \textit{Backward} é 
 escalonado com os mesmos fatores, de modo que eles se cancelam no cálculo das contagens esperadas do passo E \cite{Rabiner1989}. 
 
-\subsubsection{Inicialização e parada.} Cada reinício parte de valores de $\pi$, $A$ e $B$ sorteados aleatoriamente, com uma semente 
+\paragraph*{Inicialização e parada.} Cada reinício parte de valores de $\pi$, $A$ e $B$ sorteados aleatoriamente, com uma semente 
 própria, o que permite reproduzir exatamente cada ajuste. O Baum-Welch é interrompido quando a log-verossimilhança apresenta uma 
 melhora relativa abaixo de $10^{-8}$ ou ao atingir $1.000$ iterações. Para que nenhuma probabilidade se torne exatamente zero, um valor mínimo 
 de $10^{-10}$ é imposto às células de $A$ e $B$ \cite{Rabiner1989}.  Ao final, mantém-se o reinício de maior 
 log-verossimilhança no conjunto de treinamento.
 
-\subsubsection{Limitações da implementação.} A série de treinamento é tratada como uma única sequência contínua e as 
+\paragraph*{Limitações da implementação.} A série de treinamento é tratada como uma única sequência contínua e as 
 transições entre os segmentos separados por lacunas são contadas como se os instantes fossem vizinhos. Como as 
 lacunas afetam uma fração muito pequena das transições, esse efeito é desprezível, mas é registrado como limitação. 
-Além disso, o Numba não verifica se os índices acessados estão dentro dos limites dos vetores e por isso, a 
+Além disso, o Numba não verifica se os índices acessados estão dentro dos limites dos vetores e, por isso, a 
 classe valida as sequências recebidas antes de repassá-las aos \textit{kernels}. A validação da implementação contra o 
 cálculo por força bruta e contra uma biblioteca de referência é descrita na Seção \ref{sec:garantia_qualidade}.
 
@@ -2044,13 +2078,13 @@ cálculo por força bruta e contra uma biblioteca de referência é descrita na 
 Um erro em um índice ou em uma normalização não impede o código de executar, ele apenas produz números errados. Por isso, a correção da implementação 
 foi verificada de duas formas: testes automatizados para o pré-processamento e para as Cadeias de Markov, e uma bateria de validação específica para o HMM.
 
-\subsubsection{Testes automatizados.} O repositório conta com mais de 200 testes automatizados, executados com a ferramenta \texttt{pytest}.
-Na discretização, eles verificam principalmente que não há vazamento de informação do futuro, cada símbolo depende apenas de retornos anteriores a ele. 
+\paragraph*{Testes automatizados.} O repositório conta com mais de 200 testes automatizados, executados com a ferramenta \texttt{pytest}.
+Na discretização, eles verificam principalmente que não há vazamento de informação do futuro: cada símbolo depende apenas de retornos anteriores a ele. 
 Nos modelos de referência e no MTD, os resultados são comparados com implementações independentes em Python puro, e verifica-se que o ajuste 
 recupera os parâmetros verdadeiros em sequências simuladas.
 
-\subsubsection{Validação do HMM.} O HMM foi validado de três formas. Primeiro, em sequências curtas, todos os caminhos de estados possíveis foram enumerados, 
-o que dá o valor exato da log-verossimilhança, das probabilidades dos estados e do caminho mais provável esses valores foram comparados com os da implementação. 
+\paragraph*{Validação do HMM.} O HMM foi validado de três formas. Primeiro, em sequências curtas, todos os caminhos de estados possíveis foram enumerados, 
+o que dá o valor exato da log-verossimilhança, das probabilidades dos estados e do caminho mais provável, e esses valores foram comparados com os da implementação. 
 Segundo, na série de treinamento inteira, os mesmos cálculos e uma iteração completa do Baum-Welch foram comparados com os da 
 biblioteca \texttt{hmmlearn} \cite{hmmlearn}. Terceiro, foram geradas séries simuladas a partir de um HMM com 
 parâmetros conhecidos, para verificar se o ajuste os recupera. Os resultados estão resumidos na \autoref{tab:validacao_hmm}.
@@ -2100,10 +2134,10 @@ de modo que o teste começa com o estado estimado ao fim do treinamento.
 
 A partir dessas previsões, são calculadas as métricas descritas na Seção~\ref{avaliacao}:
 \begin{itemize}
-    \item a log-verossimilhança por símbolo e o BIC, comparáveis apenas dentro de uma mesma configuração de discretização.
-    \item a acurácia, comparada à de um modelo que prevê sempre o símbolo $0$.
-    \item a precisão, o \textit{recall} e o F1 de cada classe e a matriz de confusão, tomando como palpite o símbolo de maior probabilidade. 
-    O F1 direcional é a média do F1 das classes $-1$ e $1$.
+    \item a log-verossimilhança por símbolo e o BIC, comparáveis apenas dentro de uma mesma configuração de discretização;
+    \item a acurácia, comparada à de um modelo que prevê sempre o símbolo $0$;
+    \item a precisão, o \textit{recall} e o F1 de cada classe e a matriz de confusão, tomando como palpite o símbolo de maior probabilidade, 
+    sendo o F1 direcional a média do F1 das classes $-1$ e $1$;
     \item o acerto de direção: entre os \textit{candles} do teste que se moveram, a fração em que o modelo deu mais probabilidade ao sinal 
     correto do que ao oposto, com intervalo de confiança de Wilson de $95\%$. Ele é comparado ao da melhor constante, isto é, ao maior acerto obtido prevendo sempre $+1$ ou sempre $-1$.
 \end{itemize}
@@ -2139,14 +2173,15 @@ Os parâmetros do MTD estão descritos na Seção~\ref{subsec:mtd_metodologia}.
 \subsection{Critérios de aceitação das hipóteses}
 \label{sec:criterios}
 
-\subsubsection{Hipótese principal.} A hipótese é aceita se o MTD, na ordem de menor BIC, obtiver F1 direcional 
-superior ao do modelo aleatório e ao do modelo de persistência, e acerto de direção com intervalo de confiança 
-de $95\%$ acima do acerto da melhor constante e da cadeia de primeira ordem. A melhor constante é a referência 
-ingênua mais exigente para a direção, e a cadeia de primeira ordem indica se a memória de alta ordem acrescenta 
+\paragraph*{Hipótese principal.} A hipótese é aceita se o MTD, na ordem de menor BIC, obtiver acerto de direção cujo intervalo 
+de confiança de $95\%$ fique inteiramente acima do acerto da melhor constante, do modelo de persistência e da cadeia de primeira 
+ordem, na configuração principal e de forma consistente nas demais configurações de discretização. A melhor constante é a referência 
+ingênua mais exigente para a direção e também cobre os modelos aleatório e de frequências, cujas previsões de direção equivalem, 
+respectivamente, a um sorteio e a uma das constantes. A cadeia de primeira ordem indica se a memória de alta ordem acrescenta 
 algo ao símbolo imediatamente anterior.
 
-\subsubsection{Hipótese secundária.} A hipótese é aceita se o HMM obtiver log-verossimilhança no teste maior e BIC no treinamento menor que os do MTD e os da cadeia de primeira 
-ordem, sem perda no F1 direcional e no acerto de direção. O custo computacional é avaliado pelo tempo de ajuste de cada modelo, para julgar se o ganho obtido justifica a maior complexidade.
+\paragraph*{Hipótese secundária.} A hipótese é aceita se o HMM obtiver log-verossimilhança no teste maior e BIC no treinamento menor que os do MTD e os da cadeia de primeira 
+ordem, sem perda no acerto de direção em relação a esses modelos. O custo computacional é avaliado pelo tempo de ajuste de cada modelo, para julgar se o ganho obtido justifica a maior complexidade.
 
 
 %3.5.4
@@ -2154,14 +2189,14 @@ ordem, sem perda no F1 direcional e no acerto de direção. O custo computaciona
 \label{subsec:ambiente}
 
 A coleta dos dados continua em andamento, e a API da Binance pode revisar ou perder registros (Seção~\ref{subsec:lacunas}). Por isso,
-uma consulta feita em outra data produziria uma série diferente. Para que os experimentos possam ser reproduzidos, fixamos o
-conjunto de dados em uma \textit{snapshot} da tabela \texttt{btc\_usdt}, congelada com data final 2026-10-01 (exclusiva). Ela contém
+uma consulta feita em outra data produziria uma série diferente. Para que os experimentos possam ser reproduzidos, o
+conjunto de dados foi fixado em uma \textit{snapshot} da tabela \texttt{btc\_usdt}, congelada com data final 2026-10-01 (exclusiva). Ela contém
 os 957.853 \textit{candles} de 2017-08-17 04:00 até 2026-09-30 23:55 (UTC). Todos os resultados deste trabalho partem dela.
-O manifesto da \textit{snapshot} está no repositório do projeto e o arquivo de dados é publicado como anexo de uma versão (\textit{release})
-do repositório. Após a conclusão do trabalho, ela será disponibilizada gratuitamente. O repositório contém também os \textit{scripts}
+O manifesto da \textit{snapshot} está no repositório do projeto, e o arquivo de dados será publicado como anexo de uma versão (\textit{release})
+do repositório, disponibilizado gratuitamente após a conclusão do trabalho. O repositório contém também os \textit{scripts}
 para gerá-la e recuperá-la, descritos a seguir.
 
-\paragraph{Geração.} O comando \texttt{export} lê a tabela \texttt{btc\_usdt} em modo somente leitura, seleciona os \textit{candles} com
+\paragraph*{Geração.} O comando \texttt{export} lê a tabela \texttt{btc\_usdt} em modo somente leitura, seleciona os \textit{candles} com
 \texttt{open\_time} anterior à data final informada e os ordena por \texttt{open\_time}. A data final é obrigatória e exclusiva. 
 O resultado é um par de arquivos, \texttt{btc\_usdt\_2026-10-01.parquet} e \texttt{btc\_usdt\_2026-10-01.manifest.json}:
 
@@ -2173,7 +2208,7 @@ O resultado é um par de arquivos, \texttt{btc\_usdt\_2026-10-01.parquet} e \tex
   arquivo for alterado.
 \end{itemize}
 
-\paragraph{Recuperação.} O comando \texttt{restore} reconstrói a tabela a partir do Parquet, em um banco PostgreSQL local, sem acesso ao
+\paragraph*{Recuperação.} O comando \texttt{restore} reconstrói a tabela a partir do Parquet, em um banco PostgreSQL local, sem acesso ao
 banco de produção. Ele executa os seguintes passos:
 
 \begin{enumerate}
@@ -2196,28 +2231,31 @@ Também é possível executar os experimentos sem o banco. O módulo de discreti
 diretamente (opção \texttt{-{}-snapshot}), após conferir o resumo SHA-256 contra o manifesto, de modo que os dados de entrada são
 verificados a cada execução.
 
-\paragraph{Ambiente.} O código foi desenvolvido em Python 3.14, e as dependências estão fixadas no arquivo \texttt{requirements.txt}.
+\paragraph*{Ambiente.} O código foi desenvolvido em Python 3.14, e as dependências estão fixadas no arquivo \texttt{requirements.txt}.
 O processo de treinamento do MTD é estocástico por depender de reinícios do algoritmo EM, mas as sementes são fixas: cada reinício usa uma semente
 derivada de uma semente-base, o que torna os resultados repetíveis. O repositório inclui também testes automatizados, executados com \texttt{pytest}.
 
 
-\section{Resultados e análises}
+% ===============================================================
+% CAPÍTULO 4 - RESULTADOS E ANÁLISES
+% ===============================================================
+\chapter{Resultados e análises}
 \label{sec:resultados}
 
-\subsection{Modelo de Mistura de Distribuições de Transição (MTD)}
+\section{Modelo de Mistura de Distribuições de Transição (MTD)}
 
 Os resultados desta seção vêm do relatório final do MTD, que cobre 60 configurações de discretização 
 (limiares $s/k$, com $k$ de 1 a 10, nos modos \textit{Global} e \textit{Blocks} com $n$ de 1, 2, 3, 6 e 12 meses). 
 Em cada uma, o MTD foi ajustado nas ordens 1 a 10, com 10 reinícios do algoritmo EM por ordem, e avaliado nos mesmos 5\% 
 finais da série (de 2026-04-17 a 2026-09-30), junto aos modelos de referência. 
-Duas perguntas orientam a análise: (i) o MTD prevê melhor que os modelos de referência o que acontece no próximo candle 
-(ficar parado ou se mover)? (ii) quando o candle se move, ele indica o sentido do movimento com desempenho superior? Antes de interpretar o desempenho, 
+Duas perguntas orientam a análise: (i) o MTD prevê melhor que os modelos de referência o que acontece no próximo \textit{candle} 
+(ficar parado ou se mover)? (ii) quando o \textit{candle} se move, ele indica o sentido do movimento com desempenho superior? Antes de interpretar o desempenho, 
 a Tabela~\ref{tab:mtd_robustez} descarta que o resultado venha de falha de ajuste: todos os 6.000 reinícios convergem para a mesma solução, 
 e as transições que atravessam lacunas alteram a log-verossimilhança por símbolo em no máximo 0,000116 nats.
 
 \begin{table}[htb]
   \centering
-  \caption{Verificações de que o resultado não vem de falha de ajuste}
+  \caption{Verificações de que o resultado não vem de falha de ajuste.}
   \label{tab:mtd_robustez}
   \small
   \begin{tabular}{lr}
@@ -2230,17 +2268,18 @@ e as transições que atravessam lacunas alteram a log-verossimilhança por sím
     Efeito das transições que atravessam lacunas (LL/símbolo) & $\leq$ 0,000116 nats \\
     \bottomrule
   \end{tabular}
-  \legend{Fonte: Elaborado pelos autores (2026). 60 configurações, ordens 1 a 10, 10 reinícios por ordem.}
+  \fonte{Elaborado pelos autores (2026).}
+  \nota{60 configurações, ordens 1 a 10, 10 reinícios por ordem.}
 \end{table}
 
 
-\subsubsection{Pergunta (i): prever se o mercado se move}
+\subsection{Pergunta (i): prever se o mercado se move}
 
 O MTD supera a distribuição iid em verossimilhança em todas as configurações, mas por pouco. O ganho por símbolo fica entre 0,0172 e 0,1063 nats (mediana 0,0403), o que equivale a explicar, em mediana, apenas 3,66\% da entropia do modelo iid (Tabela~\ref{tab:mtd_resumo}). O BIC também não ajuda a escolher uma estrutura: a ordem de menor BIC é a máxima testada (10) nas 60 configurações, isto é, a verossimilhança cresce a cada lag adicionado, sem um mínimo interno, e os pesos de lag decaem lentamente (0,134 no lag 1 e 0,083 no lag 10, na configuração \textit{Blocks} de 1 mês com $s/3$). Esse é o perfil de uma memória longa e difusa, e não de uma dependência de ordem finita bem definida.
 
 \begin{table}[htb]
   \centering
-  \caption{Resumo do MTD nas 60 configurações de discretização}
+  \caption{Resumo do MTD nas 60 configurações de discretização.}
   \label{tab:mtd_resumo}
   \small
   \begin{tabular}{lrrr}
@@ -2264,15 +2303,16 @@ O MTD supera a distribuição iid em verossimilhança em todas as configuraçõe
     MTD com direção acima da cadeia de 1ª ordem & \multicolumn{3}{c}{6 de 60} \\
     \bottomrule
   \end{tabular}
-  \legend{Fonte: Elaborado pelos autores (2026). MTD da ordem de menor BIC em cada configuração. Teste unilateral (aproximação normal) do acerto de direção contra a melhor constante.}
+  \fonte{Elaborado pelos autores (2026).}
+  \nota{MTD da ordem de menor BIC em cada configuração. Teste unilateral (aproximação normal) do acerto de direção contra a melhor constante.}
 \end{table}
 
 
-Em acurácia, o resultado depende da discretização. Com limiares grandes ($s/1$ e $s/2$), a maioria dos símbolos é 0 e o MTD praticamente empata com o modelo que sempre prevê 0: em \textit{Blocks} de 1 mês com $s/1$ ele acerta 80,34\% contra 80,36\%, e no modo \textit{Global} com $s/1$, 95,43\% contra 95,44\%. Nos limiares seguintes, o MTD passa a superar a classe majoritária do teste: nos modos \textit{Blocks}, de $s/3$ em diante, a diferença vai de 0,9 a 8,7 pontos percentuais (por exemplo, 47,1\% contra 43,8\% em \textit{Blocks} de 1 mês com $s/3$, e 41,6\% contra 35,0\% em \textit{Blocks} de 3 meses com $s/5$); no modo \textit{Global}, só a partir de $s/5$. Esse ganho, porém, é de volatilidade: a Tabela~\ref{tab:mtd_volatilidade_direcao} mostra que, quando o MTD prevê movimento, ele acerta 72,9\% das vezes em \textit{Blocks} de 1 mês com $s/3$ (a base de candles que se movem é 56,2\%) e 60,7\% em \textit{Global} com $s/3$ (base de 32,0\%), mas esse acerto não se converte em direção: a coluna \textit{Dir. MTD} fica sempre próxima de 51\% e é praticamente igual à da cadeia de 1ª ordem.
+Em acurácia, o resultado depende da discretização. Com limiares grandes ($s/1$ e $s/2$), a maioria dos símbolos é 0 e o MTD praticamente empata com o modelo que sempre prevê 0: em \textit{Blocks} de 1 mês com $s/1$ ele acerta 80,34\% contra 80,36\%, e no modo \textit{Global} com $s/1$, 95,43\% contra 95,44\%. Nos limiares seguintes, o MTD passa a superar a classe majoritária do teste: nos modos \textit{Blocks}, de $s/3$ em diante, a diferença vai de 0,9 a 8,7 pontos percentuais (por exemplo, 47,1\% contra 43,8\% em \textit{Blocks} de 1 mês com $s/3$, e 41,6\% contra 35,0\% em \textit{Blocks} de 3 meses com $s/5$); no modo \textit{Global}, só a partir de $s/5$. Esse ganho, porém, é de volatilidade: a Tabela~\ref{tab:mtd_volatilidade_direcao} mostra que, quando o MTD prevê movimento, ele acerta 72,9\% das vezes em \textit{Blocks} de 1 mês com $s/3$ (a base de \textit{candles} que se movem é 56,2\%) e 60,7\% em \textit{Global} com $s/3$ (base de 32,0\%), mas esse acerto não se converte em direção: a coluna \textit{Dir. MTD} fica sempre próxima de 51\% e é praticamente igual à da cadeia de 1ª ordem.
 
 \begin{table}[htb]
   \centering
-  \caption{Onde o MTD acerta: volatilidade e não direção}
+  \caption{Onde o MTD acerta: volatilidade e não direção.}
   \label{tab:mtd_volatilidade_direcao}
   \footnotesize
   \begin{tabular}{lrrrrrrr}
@@ -2288,24 +2328,25 @@ Em acurácia, o resultado depende da discretização. Com limiares grandes ($s/1
     \textit{Global}, $s/5$ & 50,4\% & 67,3\% & 50,3\% & 49,6\% & 51,71\% & 51,79\% & 50,76\% \\
     \bottomrule
   \end{tabular}
-  \legend{Fonte: Elaborado pelos autores (2026). Mov. real: fração dos \textit{candles} de teste com símbolo $\pm1$. Prec. mov.: fração das previsões de movimento do MTD que de fato foram movimento. Dir.: acerto de direção entre os \textit{candles} que se moveram.}
+  \fonte{Elaborado pelos autores (2026).}
+  \nota{Mov. real: fração dos \textit{candles} de teste com símbolo $\pm1$. Prec. mov.: fração das previsões de movimento do MTD que de fato foram movimento. Dir.: acerto de direção entre os \textit{candles} que se moveram.}
 \end{table}
 
 
-\subsubsection{Pergunta (ii): prever a direção}
+\subsection{Pergunta (ii): prever a direção}
 
-Para medir a direção, o modelo é obrigado a escolher entre $-1$ e $+1$ nos candles que de fato se moveram (regra que ignora o 0). Na configuração \textit{Blocks} de 1 mês com $s/3$, 26.903 candles de teste se moveram, 13.682 de queda e 13.221 de alta, e o MTD da ordem 10 acerta 51,17\% (IC de 95\%: 50,58\% a 51,77\%), enquanto a cadeia de 1ª ordem acerta 51,21\% e a persistência, 48,79\%. O mesmo padrão aparece nas 60 configurações (Tabela~\ref{tab:mtd_resumo}):
+Para medir a direção, o modelo é obrigado a escolher entre $-1$ e $+1$ nos \textit{candles} que de fato se moveram (regra que ignora o 0). Na configuração \textit{Blocks} de 1 mês com $s/3$, 26.903 \textit{candles} de teste se moveram, 13.682 de queda e 13.221 de alta, e o MTD da ordem 10 acerta 51,17\% (IC de 95\%: 50,58\% a 51,77\%), enquanto a cadeia de 1ª ordem acerta 51,21\% e a persistência, 48,79\%. O mesmo padrão aparece nas 60 configurações (Tabela~\ref{tab:mtd_resumo}):
 \begin{itemize}
   \item a direção do MTD varia de 47,85\% a 51,71\% (mediana 51,20\%), e a margem sobre a melhor constante (sempre $-1$ ou sempre $+1$) tem mediana de apenas 0,82 ponto percentual e máximo de 1,54;
-  \item a persistência fica sempre abaixo de 50\% (de 48,23\% a 49,80\%), ou seja, repetir o sinal anterior erra mais que acerta: depois de um $-1$ o próximo movimento é $+1$ em 51,2\% dos casos, e depois de um $+1$ o próximo é $-1$ em 53,3\% (\textit{Blocks} de 1 mês, $s/3$, teste);
+  \item a persistência fica sempre abaixo de 50\% (de 48,23\% a 49,80\%), ou seja, repetir o sinal anterior erra mais que acerta. Depois de um $-1$, o próximo movimento é $+1$ em 51,2\% dos casos, e depois de um $+1$ o próximo é $-1$ em 53,3\% (\textit{Blocks} de 1 mês, $s/3$, teste);
   \item a cadeia de 1ª ordem já captura essa reversão e iguala o MTD: a direção do MTD supera a da cadeia de 1ª ordem em apenas 6 das 60 configurações, com diferença mediana de $-0{,}21$ ponto percentual e máxima de $+0{,}16$, abaixo do erro padrão de cerca de 0,3 ponto percentual.
 \end{itemize}
 
-É preciso ser preciso quanto ao que isso significa. Contra a melhor constante, a margem do MTD é estatisticamente detectável em boa parte das configurações: o IC de 95\% fica acima dela em 41 das 60, e em 26 delas a diferença permanece significativa mesmo com a correção de Bonferroni para 60 comparações (Tabela~\ref{tab:mtd_resumo}). Esses testes supõem observações independentes, o que a série não satisfaz (a volatilidade se agrupa), e por isso tendem a ser otimistas. Mas, mesmo aceitando-os, o ponto central é outro: a margem (no máximo 1,54 ponto percentual) já existe na cadeia de 1ª ordem. A memória longa, que é o que o MTD acrescenta, não traz informação direcional. A Tabela~\ref{tab:mtd_ordem} deixa isso explícito: de uma ordem para dez, a log-verossimilhança no teste sobe de $-1{,}0600$ para $-1{,}0236$ (ganho sobre o iid de 0,0154 para 0,0517 nats) e o BIC cai de 1.934.138 para 1.870.879, enquanto a direção permanece em 51,2\% (51,21\% na ordem 1, 51,17\% na ordem 10).
+É necessário ser cuidadoso quanto ao que isso significa. Contra a melhor constante, a margem do MTD é estatisticamente detectável em boa parte das configurações: o IC de 95\% fica acima dela em 41 das 60, e em 26 delas a diferença permanece significativa mesmo com a correção de Bonferroni para 60 comparações (Tabela~\ref{tab:mtd_resumo}). Esses testes supõem observações independentes, o que a série não satisfaz (a volatilidade se agrupa), e por isso tendem a ser otimistas. Mas, mesmo aceitando-os, o ponto central é outro: a margem (no máximo 1,54 ponto percentual) já existe na cadeia de 1ª ordem. A memória longa, que é o que o MTD acrescenta, não traz informação direcional. A Tabela~\ref{tab:mtd_ordem} deixa isso explícito: de uma ordem para dez, a log-verossimilhança no teste sobe de $-1{,}0600$ para $-1{,}0236$ (ganho sobre o iid de 0,0154 para 0,0517 nats) e o BIC cai de 1.934.138 para 1.870.879, enquanto a direção permanece em 51,2\% (51,21\% na ordem 1, 51,17\% na ordem 10).
 
 \begin{table}[htb]
   \centering
-  \caption{Mais memória aumenta a verossimilhança, mas não a direção (\textit{Blocks}, $n=1$ mês, limiar $s/3$)}
+  \caption{Mais memória aumenta a verossimilhança, mas não a direção (\textit{Blocks}, $n=1$ mês, limiar $s/3$).}
   \label{tab:mtd_ordem}
   \small
   \begin{tabular}{lrrrrr}
@@ -2321,23 +2362,38 @@ Para medir a direção, o modelo é obrigado a escolher entre $-1$ e $+1$ nos ca
     HMM com 3 estados & 14 & -1,0154 & 0,0599 & 1.858.005 & 50,13\% \\
     \bottomrule
   \end{tabular}
-  \legend{Fonte: Elaborado pelos autores (2026). LL em nats por símbolo; ganho sobre as frequências do treino (iid).}
+  \fonte{Elaborado pelos autores (2026).}
+  \nota{LL em nats por símbolo; ganho sobre as frequências do treino (iid).}
 \end{table}
 
 
-\subsubsection{Por que os dados não sustentam o MTD}
+\subsection{Por que os dados não sustentam o MTD}
 
 Os resultados convergem para uma explicação que vem dos próprios dados, e não do modelo ou do ajuste.
 
-\textbf{A dependência está na volatilidade, não na direção.} Os retornos financeiros são em geral não autocorrelacionados linearmente, mas apresentam agrupamento de volatilidade \cite{morettin2018analise}. Na discretização em três símbolos, isso significa que a sequência de $\pm1$ e 0 é previsível quanto a haver ou não movimento, mas quase imprevisível quanto ao sentido. É exatamente o que a Tabela~\ref{tab:mtd_volatilidade_direcao} mostra: o MTD detecta movimento com precisão de 60,7\% a 81,4\% (bem acima da base nas configurações em que o movimento é minoria) e acerta o sentido em cerca de 51\%. O ganho de verossimilhança também cai à medida que o limiar diminui (em \textit{Blocks} de 1 mês, de 0,0673 nats em $s/1$ para 0,0172 em $s/10$): quando os símbolos $\pm1$ passam a incluir movimentos pequenos, a parte previsível (a alternância entre calma e agitação) fica diluída. O HMM de 3 estados reforça a leitura. Na única configuração em que foi comparado (\textit{Blocks} de 1 mês, $s/3$), ele obtém verossimilhança maior que a do MTD da ordem 10 ($-1{,}0154$ contra $-1{,}0236$ por símbolo) e BIC menor (1.858.005 contra 1.870.879) com um parâmetro a menos (14 contra 15), mas acerta a direção em 50,13\% e nunca prevê $+1$: seus estados capturam regimes de volatilidade, não de direção (Tabela~\ref{tab:mtd_ordem}). Um modelo cuja ordem ``ótima'' é sempre a máxima, e que perde em verossimilhança para um modelo de poucos estados latentes, está aproximando um regime de volatilidade com muitos lags.
+\textbf{A dependência está na volatilidade, não na direção.} Os retornos financeiros são em geral não 
+autocorrelacionados linearmente, mas apresentam agrupamento de volatilidade \cite{morettin2018analise}. 
+Na discretização em três símbolos, isso significa que a sequência de $\pm1$ e 0 é previsível quanto a 
+haver ou não movimento, mas quase imprevisível quanto ao sentido. É exatamente o que a Tabela \ref{tab:mtd_volatilidade_direcao} 
+mostra: o MTD detecta movimento com precisão de 60,7\% a 81,4\% (bem acima da base nas configurações em que 
+o movimento é minoria) e acerta o sentido em cerca de 51\%. O ganho de verossimilhança também cai à medida 
+que o limiar diminui (em \textit{Blocks} de 1 mês, de 0,0673 nats em $s/1$ para 0,0172 em $s/10$): quando os 
+símbolos $\pm1$ passam a incluir movimentos pequenos, a parte previsível (a alternância entre calma 
+e agitação) fica diluída. O HMM de 3 estados reforça a leitura. Na configuração principal
+(\textit{Blocks} de 1 mês, $s/3$), ele obtém verossimilhança maior que a do MTD da ordem 10 ($-1{,}0154$ 
+contra $-1{,}0236$ por símbolo) e BIC menor (1.858.005 contra 1.870.879) com um parâmetro a menos (14 contra 15), 
+mas acerta a direção em 50,13\% e nunca prevê $+1$: seus estados capturam regimes de volatilidade, 
+não de direção (Tabela~\ref{tab:mtd_ordem}). Um modelo cuja ordem ``ótima'' é sempre a máxima, 
+e que perde em verossimilhança para um modelo de poucos estados latentes, está aproximando um regime de 
+volatilidade com muitos lags.
 
-\textbf{O pouco de direção que existe é reversão de curtíssimo prazo.} A direção do MTD e a da cadeia de 1ª ordem coincidem, e a persistência (que prevê o oposto) fica abaixo de 50\%. Isso é compatível com ruído de microestrutura em alta frequência \cite{jjfinec}, no qual movimentos pequenos de um candle tendem a ser parcialmente desfeitos no seguinte. Como esse efeito se esgota no lag 1, ordens maiores não o ampliam.
+\textbf{O pouco de direção que existe é reversão de curtíssimo prazo.} A direção do MTD e a da cadeia de 1ª ordem coincidem, e a persistência (que prevê o oposto) fica abaixo de 50\%. Isso é compatível com ruído de microestrutura em alta frequência \cite{jjfinec}, no qual movimentos pequenos de um \textit{candle} tendem a ser parcialmente desfeitos no seguinte. Como esse efeito se esgota no lag 1, ordens maiores não o ampliam.
 
 \textbf{A série não é estacionária, e isso contamina até o ganho aparente.} A Tabela~\ref{tab:mtd_estacionariedade} mostra que, no modo \textit{Global} com $s/3$, a proporção de zeros salta de 51,02\% no treino para 67,96\% no teste, porque o período de teste é menos volátil que a média histórica; ao longo dos anos, essa proporção varia de 31,47\% (2017) a 67,73\% (2023). Justamente nesse modo o ganho de verossimilhança é o maior (0,1059 nats, contra 0,0454 a 0,0669 nos modos \textit{Blocks}), o que indica que parte do ``ganho'' é o MTD condicionando no contexto recente para se ajustar ao nível de volatilidade, e não a descoberta de uma dependência estável entre símbolos. O modo \textit{Blocks} reduz o deslocamento (de $+0{,}40$ a $+5{,}83$ pontos percentuais), mas não o elimina, e a direção continua em torno de 51\% em todos os tamanhos de bloco.
 
 \begin{table}[htb]
   \centering
-  \caption{A volatilidade do teste difere da do treino (limiar $s/3$)}
+  \caption{A volatilidade do teste difere da do treino (limiar $s/3$).}
   \label{tab:mtd_estacionariedade}
   \small
   \begin{tabular}{lrrrr}
@@ -2352,13 +2408,14 @@ Os resultados convergem para uma explicação que vem dos próprios dados, e nã
     \textit{Blocks}, 12 meses & 49,90\% & 50,68\% & +0,77 & 0,0454 \\
     \bottomrule
   \end{tabular}
-  \legend{Fonte: Elaborado pelos autores (2026). Ganho de LL em nats por símbolo, do MTD da ordem de menor BIC.}
+  \fonte{Elaborado pelos autores (2026).}
+  \nota{Ganho de LL em nats por símbolo, do MTD da ordem de menor BIC.}
 \end{table}
 
-\subsection{Modelo Oculto de Markov (HMM)}
+\section{Modelo Oculto de Markov (HMM)}
 \label{sec:res_hmm}
 
-\subsubsection{Ajuste e comparação com os modelos de referência}
+\subsection{Ajuste e comparação com os modelos de referência}
 \label{sec:res_hmm_ajuste}
 
 A \autoref{tab:res_hmm_ll} compara o HMM de 3 estados com os modelos de referência na configuração principal (modo \textit{Blocks}, blocos de 1 mês e limiar $s/3$). 
@@ -2373,39 +2430,43 @@ A \autoref{tab:res_hmm_ll} compara o HMM de 3 estados com os modelos de referên
         \textbf{Modelo} & \textbf{Parâmetros} & \textbf{LL/símbolo} & \textbf{LL/símbolo} & \textbf{BIC} \\
          & & \textbf{(treino)} & \textbf{(teste)} & \textbf{(treino)} \\
         \midrule
-        Uniforme & 0 & $-1{,}09861$ & $-1{,}09861$ & --- \\
-        Frequências & 2 & $-1{,}08106$ & $-1{,}07534$ & 1.958.146,0 \\
-        Persistência & 0 & $-2{,}81962$ & $-2{,}74315$ & --- \\
-        Cadeia de 1ª ordem & 6 & $-1{,}06778$ & $-1{,}05997$ & 1.934.137,9 \\
+        Aleatório (uniforme) & 0 & $-1{,}0986$ & $-1{,}0986$ & --- \\
+        Frequências & 2 & $-1{,}0811$ & $-1{,}0753$ & 1.958.146 \\
+        Persistência & 0 & $-2{,}8196$ & $-2{,}7432$ & --- \\
+        Cadeia de 1ª ordem & 6 & $-1{,}0678$ & $-1{,}0600$ & 1.934.138 \\
         % MTD (ordem de menor BIC) & ... & ... & ... & ... \\
-        HMM de 3 estados & 14 & $\mathbf{-1{,}02569}$ & $\mathbf{-1{,}01545}$ & \textbf{1.858.005,0} \\
+        HMM de 3 estados & 14 & $\mathbf{-1{,}0257}$ & $\mathbf{-1{,}0154}$ & \textbf{1.858.005} \\
         \bottomrule
     \end{tabular}
     \fonte{Elaborado pelos autores (2026).}
 \end{table}
 
-O modelo uniforme (aleatório) obteve log-verossimilhança por símbolo de $\ln(1/3) \approx -1{,}0986$,
-o modelo de frequências obteve resultados parecidos, uma vez que a distribuição das movimentações (28,78\%, 42,33\% e 28,89\%) esta próxima a $1/3$, em comparacao, 
-o modelo de persistência obteve a menor log-verossimilhança, com $\varepsilon = 0{,}01$, atribuiu $98\%$ de probabilidade à repetição do último símbolo.
+O modelo aleatório (uniforme) obteve log-verossimilhança por símbolo de $\ln(1/3) \approx -1{,}0986$.
+O modelo de frequências obteve resultado parecido, uma vez que a distribuição dos símbolos no treinamento (28,78\%, 42,33\% e 28,89\%) está próxima de $1/3$. 
+Em comparação, o modelo de persistência obteve a menor log-verossimilhança: com $\varepsilon = 0{,}01$, ele atribui $98\%$ de probabilidade à repetição 
+do último símbolo e é fortemente penalizado sempre que o símbolo muda.
 
-A cadeia de primeira ordem obteve $0{,}01538$ nats por símbolo, superior ao modelo de frequências, o que indica que o símbolo anterior possue relevância para o simbolo observado, em comparação
-o HMM obtem $0{,}0599$ nats, aproximadamente quatro vezes mais,a diferença é de $0{,}0445$ nats por símbolo, o que significa que o HMM atribui,
+A cadeia de primeira ordem obteve um ganho de $0{,}0154$ nats por símbolo sobre o modelo de frequências, o que indica que o símbolo anterior possui relevância 
+para o símbolo observado. Em comparação, o HMM obtém um ganho de $0{,}0599$ nats, aproximadamente quatro vezes maior. A diferença entre os dois é de 
+$0{,}0445$ nats por símbolo, o que significa que o HMM atribui,
 em média, cerca de $4{,}5\%$ mais probabilidade ao símbolo que de fato ocorreu. Somada sobre os 47.893 símbolos do teste, essa diferença chega a cerca de 2.130 nats.
 
-O BIC confirma essa ordem. O HMM tem 8 parâmetros a mais que a cadeia de primeira ordem, mas cerca de 905 mil transições de treinamento, a penalidade do 
-BIC \cite{RAFTERY1985} é de $\ln(905.644) \approx 13{,}7$ por parâmetro, pequena diante da melhora no ajuste. O HMM obteve o menor BIC não só nesta configuração, mas em todas as 
+O BIC confirma essa ordem. O HMM tem 8 parâmetros a mais que a cadeia de primeira ordem, mas, com cerca de 905 mil transições de treinamento ($n = 905.644$), a penalidade do 
+BIC \cite{RAFTERY1985} é de $\ln n \approx 13{,}7$ por parâmetro, pequena diante da melhora no ajuste. O HMM obteve o menor BIC não só nesta configuração, mas em todas as 
 60 configurações avaliadas.
 
-Em todos os modelos ajustados aos dados a log-verossimilhança no teste é ligeiramente melhor que no treinamento. 
-O HMM, portanto, não apresenta sobreajuste (\textit{overfitting}) aos dados de treinamento \cite{JAMES2021}, o desempenho se mantém, 
-possuindo uma pequena melhora em um período que o modelo nunca viu. 
+Em todos os modelos ajustados aos dados, a log-verossimilhança no teste é ligeiramente melhor que no treinamento, inclusive no modelo de 
+frequências, que não considera o passado. Essa melhora, portanto, reflete a distribuição de símbolos do período de teste, e não uma 
+qualidade dos modelos. O indicador de que o HMM não apresenta sobreajuste (\textit{overfitting}) \cite{JAMES2021} é outro: o seu ganho sobre 
+o modelo de frequências se mantém em um período que o modelo nunca viu, passando de $0{,}0554$ nats por símbolo no treinamento para 
+$0{,}0599$ no teste. 
 
-\subsubsection{Regimes identificados}
+\subsection{Regimes identificados}
 \label{sec:res_hmm_regimes}
 
 Os três estados foram ordenados pela probabilidade de emitir o símbolo $0$ e nomeados como calmo, intermediário e agitado. 
-A \autoref{tab:res_hmm_estados} apresenta a matriz de emissão $B$, a duração média de cada estado, calculada como $1/(1 - a_{ii})$ \cite{Rabiner1989}
-passos de cinco minutos, e a fração do tempo que o modelo passa em cada um no longo prazo, dada pela distribuição de $A$.
+A \autoref{tab:res_hmm_estados} apresenta a matriz de emissão $B$, a duração média de cada estado, calculada como $1/(1 - a_{ii})$ passos de cinco minutos \cite{Rabiner1989},
+e a fração do tempo que o modelo passa em cada um no longo prazo, dada pela distribuição estacionária de $A$.
 
 \begin{table}[htbp]
     \centering
@@ -2425,11 +2486,11 @@ passos de cinco minutos, e a fração do tempo que o modelo passa em cada um no 
 \end{table}
 
 Os três estados diferem na chance de o preço sair da faixa central, e não na direção do movimento. No estado calmo, $77\%$ dos \textit{candles} emitem o 
-símbolo $0$, no agitado, apenas $22\%$. Em todos eles, porém, as probabilidades de queda e de alta são praticamente iguais, com diferença de no máximo $0{,}5$ 
-ponto percentual. O modelo identificou a separar períodos de mercado calmo de períodos de mercado agitado, mas não períodos de alta de períodos de queda. 
+símbolo $0$; no agitado, apenas $22\%$. Em todos eles, porém, as probabilidades de queda e de alta são praticamente iguais, com diferença de no máximo $0{,}5$ 
+ponto percentual. O modelo aprendeu a separar períodos de mercado calmo de períodos de mercado agitado, mas não períodos de alta de períodos de queda. 
 Os estados ocultos correspondem a regimes de volatilidade, e não a tendências de preço.
 
-Os regimes são persistentes, cada estado dura, em média, de 6 a 10 horas, ou seja, de 73 a 125 \textit{candles} consecutivos,
+Os regimes são persistentes: cada estado dura, em média, de 6 a 10 horas, ou seja, de 73 a 125 \textit{candles} consecutivos,
 o que indica que períodos agitados tendem a ser seguidos por períodos agitados, e períodos calmos, por períodos calmos.
 
 A \autoref{tab:res_hmm_transicao} apresenta a matriz de transição $A$, com os estados na mesma ordem.
@@ -2451,8 +2512,8 @@ A \autoref{tab:res_hmm_transicao} apresenta a matriz de transição $A$, com os 
     \fonte{Elaborado pelos autores (2026).}
 \end{table}
 
-A matriz demonstra uma relação de persistencia nos regimes, ilustrada na \autoref{fig:res_hmm_escada}. As transições diretas entre os estados calmo e agitado 
-têm probabilidade praticamente nula, para passar de um ao outro, o mercado atravessa sempre o regime intermediário. Assim, segundo o modelo, a 
+A matriz demonstra uma relação de persistência nos regimes, ilustrada na \autoref{fig:res_hmm_escada}. As transições diretas entre os estados calmo e agitado 
+têm probabilidade praticamente nula; para passar de um ao outro, o mercado atravessa sempre o regime intermediário. Assim, segundo o modelo, a 
 volatilidade aumenta e diminui de forma gradual, e não em saltos.
 
 \begin{figure}[htbp]
@@ -2486,17 +2547,17 @@ restante no calmo ($16{,}0\%$). Combinando essas frações com as probabilidades
 de $28{,}78\%$, $42{,}33\%$ e $28{,}89\%$, exatamente as proporções observadas no treinamento. Isso indica que o ajuste reproduz corretamente a 
 distribuição dos dados.
 
-A mesma estrutura aparece na configuração de discretização \textit{Global} com limiar $s/3$, três regimes com probabilidades de queda e de alta praticamente iguais, 
+A mesma estrutura aparece na configuração de discretização \textit{Global} com limiar $s/3$: três regimes com probabilidades de queda e de alta praticamente iguais, 
 durações de 6 a 10 horas e transições diretas nulas entre os regimes extremos. Os regimes não são, portanto, um efeito da discretização adotada. 
-Esse resultado responde à primeira parte da hipótese secundária, o HMM de fato infere estados não observáveis com significado de mercado, em 
-linha com trabalhos que usam HMMs para identificar regimes no merca do de Bitcoin \cite{malekinezhad2026}. Resta verificar se esses regimes se 
+Esse resultado responde à primeira parte da hipótese secundária: o HMM de fato infere estados não observáveis com significado de mercado, em 
+linha com trabalhos que usam HMMs para identificar regimes no mercado de Bitcoin \cite{malekinezhad2026}. Resta verificar se esses regimes se 
 traduzem em capacidade de prever a direção do próximo movimento, o que é analisado na Seção \ref{sec:res_quando_onde}.
 
-\subsubsection{Estabilidade do ajuste}
+\subsection{Estabilidade do ajuste}
 \label{sec:res_hmm_estabilidade}
 
 O algoritmo de Baum-Welch pode parar em ótimos locais, e por isso cada configuração foi ajustada com 10 reinícios.
-A \autoref{tab:res_hmm_reinicios} mostra o resultado de cada reinício na configuração principal (modo Blocks, blocos de 1 mês e limiar s/3). 
+A \autoref{tab:res_hmm_reinicios} mostra o resultado de cada reinício na configuração principal (modo \textit{Blocks}, blocos de 1 mês e limiar $s/3$). 
 Considera-se que um reinício chegou à melhor solução quando sua log-verossimilhança de treinamento fica a menos de 1 nat da maior obtida.
 
 \begin{table}[htbp]
@@ -2525,8 +2586,9 @@ Considera-se que um reinício chegou à melhor solução quando sua log-verossim
 
 Os reinícios se dividem em dois grupos bem separados. Três deles (0, 1 e 9) convergiram em menos de 270 iterações para praticamente a mesma solução, a de 
 maior log-verossimilhança. Os outros sete pararam no limite de 1.000 iterações, cerca de 7.900 nats abaixo, sem convergir. A diferença entre os grupos 
-não é um pequeno erro numérico: corresponde a soluções diferentes, e piores, para os mesmos dados. Com um único ajuste, a chance de obter o modelo da 
-segunda solução seria de $70\%$ nesta configuração, o que confirma a necessidade dos reinícios.
+não é um pequeno erro numérico: os sete reinícios ainda avançavam lentamente quando atingiram o limite de iterações, em regiões de 
+log-verossimilhança muito inferior, e não se pode afirmar se chegariam à melhor solução com mais iterações. Com um único ajuste e o mesmo limite, 
+a chance de terminar em uma dessas regiões seria de $70\%$ nesta configuração, o que confirma a necessidade dos reinícios.
 
 Nas 60 configurações, o número de reinícios que chegaram à melhor solução variou de 1 a 7, com mediana de 3. O melhor reinício convergiu antes do 
 limite de iterações em todas elas. Em 7 configurações, porém, apenas um dos 10 reinícios encontrou a melhor solução. Nesses casos, não se pode 
@@ -2534,17 +2596,17 @@ descartar a existência de uma solução ainda melhor que nenhum reinício encon
 
 Por fim, duas verificações confirmam a consistência dos números relatados. A log-verossimilhança de treinamento recalculada pelo filtro \textit{forward} difere da 
 registrada no ajuste em no máximo $5{,}92 \times 10^{-7}$ nats, em todas as configurações. Além disso, as transições logo após as lacunas da série, 
-que o HMM trata como se fossem consecutivas (Seção~\ref{sec:hmm_numba}), têm efeito desprezível, são 34 transições na configuração principal, e excluí-las 
+que o HMM trata como se fossem consecutivas (Seção~\ref{sec:hmm_numba}), têm efeito desprezível: são 34 transições na configuração principal, e excluí-las 
 altera a log-verossimilhança por símbolo em no máximo $0{,}000017$ nats.
 
-\subsection{``Quando'' \texorpdfstring{$\times$}{x} ``para onde''}
+\section{``Quando'' \texorpdfstring{$\times$}{x} ``para onde''}
 \label{sec:res_quando_onde}
 
-\subsubsection{Previsão de movimento no HMM}
+\subsection{Previsão de movimento no HMM}
 \label{sec:res_movimento}
 
-A previsão do próximo símbolo pode ser decomposta em duas perguntas, se o preço vai sair da faixa central, isto é, 
-se haverá movimento ($-1$ ou $+1$) ou não ($0$), e, havendo movimento, para qual lado. trataremos da primeira pergunta. 
+A previsão do próximo símbolo pode ser decomposta em duas perguntas: se o preço vai sair da faixa central, isto é, 
+se haverá movimento ($-1$ ou $+1$) ou não ($0$), e, havendo movimento, para qual lado. Esta seção trata da primeira pergunta. 
 Para isso, os símbolos $-1$ e $+1$ são agrupados em uma única classe, \textit{movimento}, e a precisão e o \textit{recall} \cite{POWERS2020} 
 são calculados para essa classe, tendo como estratégia escolher o símbolo de maior probabilidade. No conjunto de teste da configuração principal, 
 $56{,}17\%$ dos \textit{candles} tiveram movimento e $43{,}83\%$ ficaram parados. A \autoref{tab:res_movimento} apresenta os resultados.
@@ -2568,8 +2630,8 @@ $56{,}17\%$ dos \textit{candles} tiveram movimento e $43{,}83\%$ ficaram parados
 \end{table}
 
 O HMM prevê movimento em $32\%$ dos instantes. Quando o faz, acerta em $73{,}94\%$ das vezes, bem acima dos $56{,}17\%$ que se obteriam 
-escolhendo instantes ao acaso. Ele também acerta mais quando prevê o $0$, nesses casos, o preço de fato fica parado em $52{,}32\%$ das vezes, 
-contra os $43{,}83\%$ da média do teste. O \textit{recall} de $42{,}56\%$ mostra, por outro lado, que o modelo antecipa menos da metade dos movimentos, 
+escolhendo instantes ao acaso. Ele também acerta mais quando prevê o $0$: nesses casos, o preço de fato fica parado em $52{,}32\%$ das vezes, 
+contra os $43{,}83\%$ da média do teste. O \textit{recall} de $42{,}56\%$ mostra, por outro lado, que o modelo antecipa menos da metade dos movimentos: 
 ele só aposta em movimento quando há sinais claros de que o mercado está agitado.
 
 Esse comportamento decorre diretamente dos regimes descritos na Seção \ref{sec:res_hmm_regimes}. O filtro \textit{forward} \cite{Rabiner1989} 
@@ -2577,7 +2639,7 @@ acompanha, a cada \textit{candle}, a probabilidade de o mercado estar em cada re
 a probabilidade do símbolo $0$ cai, já que nesse regime ela é de apenas $22\%$, e o modelo passa a prever movimento. Como os regimes duram horas, 
 o fato de o mercado estar agitado agora é um bom indicador de que continuará agitado no próximo \textit{candle}.
 
-\subsubsection{Previsão de direção no HMM}
+\subsection{Previsão de direção no HMM}
 \label{sec:res_direcao}
 
 O acerto de direção considera apenas os \textit{candles} do teste que de fato se moveram, 26.903 na configuração principal, e verifica se o modelo deu mais probabilidade ao 
@@ -2603,12 +2665,12 @@ o sinal mais frequente no teste, que neste período é a queda. A \autoref{tab:r
 \end{table}
 
 O acerto de direção do HMM é de $50{,}13\%$, e seu intervalo de confiança inclui os $50\%$ de uma escolha ao acaso. Ele fica abaixo da melhor 
-constante e da cadeia de primeira ordem. O que indica que saber em qual regime o mercado está não garante ao HMM a capacidade de identificar a direção do proximo fechamento.
-Esse resultado é coerente com a estrutura dos regimes (Seção~\ref{sec:res_hmm_regimes}), em todos eles, as probabilidades
+constante e da cadeia de primeira ordem, o que indica que saber em qual regime o mercado está não garante ao HMM a capacidade de identificar a direção do próximo fechamento.
+Esse resultado é coerente com a estrutura dos regimes (Seção~\ref{sec:res_hmm_regimes}): em todos eles, as probabilidades
 de queda e de alta são praticamente iguais.
 
 A cadeia de primeira ordem obtém o maior acerto, $51{,}21\%$, com intervalo de confiança acima de $50\%$. Sua vantagem sobre a melhor constante, 
-porém, é de apenas $0{,}35$ ponto percentual. O modelo de persistência, fica abaixo de $50\%$. 
+porém, é de apenas $0{,}35$ ponto percentual. O modelo de persistência fica abaixo de $50\%$. 
 
 A matriz de confusão do HMM, na \autoref{tab:res_confusao}, mostra o mesmo resultado de outra forma.
 
@@ -2632,16 +2694,16 @@ A matriz de confusão do HMM, na \autoref{tab:res_confusao}, mostra o mesmo resu
 O HMM nunca prevê o símbolo $+1$: sempre que aposta em movimento, aposta em queda. Isso ocorre porque, no regime agitado, a probabilidade de queda 
 supera a de alta por apenas $0{,}4$ ponto percentual (Tabela \ref{tab:res_hmm_estados}), uma diferença pequena o bastante para ser atribuída à 
 própria estimação, mas suficiente para que a queda seja sempre o símbolo de movimento mais provável. Além disso, as linhas $-1$ e $+1$ da 
-matriz são praticamente iguais, o modelo prevê $-1$ em $42{,}75\%$ das quedas reais e em $42{,}36\%$ das altas reais. 
+matriz são praticamente iguais: o modelo prevê $-1$ em $42{,}75\%$ das quedas reais e em $42{,}36\%$ das altas reais. 
 Ele não distingue uma alta de uma queda, apenas identifica os momentos em que algum movimento é provável.
 
-O HMM obtém precisão de $37{,}77\%$, \textit{recall} de $42{,}75\%$ e F1 de $0{,}401$, para a classe $+1$, o F1 é zero, pois ela nunca é prevista.
-A cadeia de primeira ordem, tem F1 direcional igual a zero. O valor do HMM, embora maior, não indica capacidade de prever a direção, uma vez que 
-seu F1 provem inteiramente da classe $-1$, cuja precisão 
+Para a classe $-1$, o HMM obtém precisão de $37{,}77\%$, \textit{recall} de $42{,}75\%$ e F1 de $0{,}401$; para a classe $+1$, o F1 é zero, pois ela nunca é prevista.
+A cadeia de primeira ordem tem F1 direcional igual a zero. O valor do HMM, embora maior, não indica capacidade de prever a direção, uma vez que 
+seu F1 provém inteiramente da classe $-1$, cuja precisão 
 reflete o acerto do \textit{momento} do movimento, e não do seu sentido. Se o modelo tivesse previsto $+1$ nos mesmos instantes, 
 sua precisão seria de $36{,}17\%$.
 
-% \subsection{Custo computacional}
+% \section{Custo computacional}
 % \label{sec:res_custo}
 
 % A hipótese secundária pergunta se o ganho preditivo do HMM justifica sua maior complexidade computacional. O custo de um modelo tem duas partes, o ajuste, feito uma vez 
@@ -2680,17 +2742,22 @@ sua precisão seria de $36{,}17\%$.
 % O custo computacional, portanto, não é um impedimento ao uso do HMM. Se o ganho que ele oferece justifica esse custo depende do tipo de ganho considerado, o que é 
 % discutido na Seção \ref{sec:res_discussao}.
 
-\subsection{Discussão sobre as Hipóteses}
+\section{Discussão sobre as hipóteses}
 \label{sec:res_discussao}
 
 Esta seção confronta os resultados com os critérios de aceitação definidos na Seção~\ref{sec:criterios} e com os trabalhos relacionados apresentados na Seção~\ref{sec:trabalhos_relacionados}.
 
-\subsubsection{Hipótese principal}
+\subsection{Hipótese principal}
 \label{sec:res_hipotese_principal}
 
 A hipótese principal afirma que a sequência de movimentos do Bitcoin apresenta dependência temporal suficiente 
-para que uma Cadeia de Markov (o MTD) preveja a direção do próximo movimento com desempenho superior ao dos modelos ingênuos. 
-Os resultados não sustentam essa hipótese, e por três razões independentes. Primeiro, a margem de direção sobre a melhor constante 
+para que uma Cadeia de Markov de alta ordem (o MTD) preveja a direção do próximo movimento com desempenho superior ao dos modelos de referência. 
+Pelo critério da Seção~\ref{sec:criterios}, a hipótese não é aceita. Na configuração principal, o limite inferior do intervalo de confiança 
+do acerto de direção do MTD (50,58\%) fica abaixo da melhor constante (50,86\%) e da cadeia de primeira ordem (51,21\%). Nas 60 configurações, 
+a direção do MTD nunca supera a da cadeia de primeira ordem em mais de 0,16 ponto percentual, valor menor que a meia-largura dos intervalos de 
+confiança (de pelo menos 0,5 ponto percentual), de modo que o intervalo do MTD nunca fica inteiramente acima da cadeia de primeira ordem.
+
+Os resultados não sustentam essa hipótese por três razões independentes. Primeiro, a margem de direção sobre a melhor constante 
 é de no máximo 1,54 ponto percentual (mediana de 0,82), e a do MTD sobre a persistência decorre de a persistência errar 
 sistematicamente: não há sinal direcional relevante nesta discretização. Segundo, o pouco que existe é capturado 
 já pela cadeia de 1ª ordem, de modo que a memória longa, que justifica o MTD, não acrescenta nada em direção: o 
@@ -2702,18 +2769,18 @@ MTD seja superior aos modelos de referência para prever a direção; para a per
 distingue do modelo ``sempre 0'' (ou da classe majoritária) a partir de $s/3$ nos modos \textit{Blocks}, 
 e então por detectar volatilidade, não direção.
 
-Como limitações, os testes de significância assumem independência entre candles, a avaliação cobre cerca de 
+Como limitações, os testes de significância assumem independência entre \textit{candles}, a avaliação cobre cerca de 
 cinco meses de teste e um único ativo, e não houve análise econômica (custos de transação e \textit{spreads}), 
 de modo que a margem de cerca de 1 ponto percentual não deve ser lida como oportunidade de negociação. A validade dessa conclusão 
 também se restringe à discretização em três símbolos, que descarta a magnitude dos retornos.
 
 
-\subsubsection{Hipótese secundária}
+\subsection{Hipótese secundária}
 \label{sec:res_hipotese_secundaria}
 
 A hipótese secundária afirma que o HMM, por inferir estados não observáveis, como regimes de mercado e de volatilidade, oferece um ganho 
 preditivo que justifica sua maior complexidade computacional em relação às Cadeias de Markov. A \autoref{tab:res_hipotese_secundaria} compara os 
-resultados da configuração principal com o critério definido na Seção \ref{sec:criterios}.
+resultados da configuração principal com o critério definido na Seção~\ref{sec:criterios}.
 
 \begin{table}[htbp]
     \centering
@@ -2724,45 +2791,47 @@ resultados da configuração principal com o critério definido na Seção \ref{
         \toprule
         \textbf{Critério} & \textbf{HMM} & \textbf{Cadeia de 1ª ordem} & \textbf{MTD} & \textbf{Atendido} \\
         \midrule
-        LL/símbolo no teste & $-1{,}01545$ & $-1{,}05997$ & $-1{,}0236$ & Sim \\
-        BIC no treinamento & 1.858.005,0 & 1.934.137,9 & 1.870.879 & Sim \\
-        F1 direcional & 0,201 & 0,000 & --- & Sim \\
+        LL/símbolo no teste & $-1{,}0154$ & $-1{,}0600$ & $-1{,}0236$ & Sim \\
+        BIC no treinamento & 1.858.005 & 1.934.138 & 1.870.879 & Sim \\
         Acerto de direção & 50,13\% & 51,21\% & 51,17\% & Não \\
         \bottomrule
     \end{tabular}
     \fonte{Elaborado pelos autores (2026).}
 \end{table}
 
-Os resultados confirmam o primeiro ponto da hipótese. O HMM inferiu três regimes com significado de mercado (Seção \ref{sec:res_hmm_regimes}), e esses regimes são de volatilidade, 
+Os resultados confirmam o primeiro ponto da hipótese. O HMM inferiu três regimes com significado de mercado (Seção~\ref{sec:res_hmm_regimes}), e esses regimes são de volatilidade: 
 diferem na chance de o preço se mover, e não no sentido do movimento. Com eles, o HMM obteve a maior log-verossimilhança no teste e o menor BIC, este em todas as 
-60 configurações avaliadas. Há, portanto, ganho preditivo no sentido probabilístico, o HMM atribui mais probabilidade ao que de fato ocorre do que as Cadeias de Markov.
+60 configurações avaliadas. Há, portanto, ganho preditivo no sentido probabilístico: o HMM atribui mais probabilidade ao que de fato ocorre do que as Cadeias de Markov.
 
 Esse ganho, porém, está em antecipar \textit{quando} o preço se move, e não \textit{para onde}. O HMM acerta $73{,}94\%$ das vezes em que prevê movimento (Seção \ref{sec:res_movimento}), 
-mas seu acerto de direção, de $50{,}13\%$, não se distingue do acaso e fica abaixo do da cadeia de primeira ordem (Seção \ref{sec:res_direcao}). Seu F1 direcional é 
-maior que o da cadeia apenas porque esta nunca prevê movimento, como mostrado na Seção \ref{sec:res_direcao}, esse valor reflete o acerto do momento do movimento, e não do seu sentido. 
+mas seu acerto de direção, de $50{,}13\%$, não se distingue do acaso e fica abaixo do da cadeia de primeira ordem (Seção \ref{sec:res_direcao}). Seu F1 direcional 
+(0,201, contra zero da cadeia) é maior apenas porque esta nunca prevê movimento; como mostrado na Seção~\ref{sec:res_direcao}, esse valor reflete o acerto do momento do movimento, e não do seu sentido. 
 O critério de não haver perda no acerto de direção não é atendido, e a hipótese secundária não é confirmada pelo critério adotado. 
 A conclusão mais precisa é que o HMM oferece ganho preditivo sobre a volatilidade, mas não sobre a direção.
 
 % ---------------------------------------------------------------
-% CONCLUSÃO
+% CAPÍTULO 5 - CONCLUSÃO
 % ---------------------------------------------------------------
 \chapter{Conclusão}
 
 \section{Retomada do problema e dos objetivos}
 \label{sec:conc_retomada}
 
-Este trabalho investigou se Cadeias de Markov de alta ordem, no modelo Mistura de Transições de Distribuições, e Modelos Ocultos de Markov preveem a direção do próximo movimento do Bitcoin, 
-em janelas de cinco minutos, melhor que modelos de referência (Seção \ref{sec:problema}). Os objetivos secundários foram atingidos, os dados foram coletados e 
-discretizados em três símbolos, em 60 configurações, e o MTD e o HMM foram implementados, treinados e comparados aos modelos de referência sob os critérios da Seção \ref{sec:criterios}.
+Este trabalho investigou se Cadeias de Markov de alta ordem, no modelo de Mistura de Distribuições de Transição (MTD), e Modelos Ocultos de Markov preveem a direção do próximo movimento do Bitcoin, 
+em janelas de cinco minutos, melhor que modelos de referência (Seção~\ref{sec:problema}). Os objetivos secundários de coleta, cálculo dos retornos, discretização, implementação e 
+comparação foram atingidos: os dados foram coletados e discretizados em três símbolos, em 60 configurações, e o MTD e o HMM foram implementados, treinados e comparados aos 
+modelos de referência sob os critérios da Seção~\ref{sec:criterios}. O objetivo de identificar até qual ordem a memória da série contribui para a previsão, porém, foi atingido 
+apenas parcialmente, como discutido a seguir.
 
-O MTD teve o menor BIC na ordem 10, a maior testada, em todas as 60 configurações, o que indica uma memória longa e difusa, cada defasagem adicional melhora a 
-log-verossimilhança, sem que surja uma ordem a partir da qual a memória deixe de contribuir. Essa memória, porém, não se converteu em 
-capacidade direcional. Na configuração principal, o MTD acertou a direção em $51{,}17\%$ dos movimentos, com intervalo de confiança que não fica acima da 
-melhor constante ($50{,}86\%$), e abaixo da cadeia de primeira ordem ($51{,}21\%$), que o MTD supera em apenas 6 das 60 configurações. 
+O MTD teve o menor BIC na ordem 10, a maior testada, em todas as 60 configurações, o que indica uma memória longa e difusa: cada defasagem adicional melhora a 
+log-verossimilhança, sem que surja, até a ordem 10, uma ordem a partir da qual a memória deixe de contribuir. Como a ordem escolhida coincidiu sempre com o limite 
+da busca, não foi possível determinar até qual ordem a memória contribui para a verossimilhança, apenas que essa ordem é de pelo menos 10. Para a direção, por outro lado, 
+a memória não contribui além da primeira ordem. Na configuração principal, o MTD acertou a direção em $51{,}17\%$ dos movimentos, com intervalo de confiança que 
+inclui a melhor constante ($50{,}86\%$), e ficou abaixo da cadeia de primeira ordem ($51{,}21\%$), que o MTD supera em apenas 6 das 60 configurações. 
 A hipótese principal, portanto, não foi confirmada.
 
 O HMM identificou três regimes de volatilidade e obteve a maior log-verossimilhança e o menor BIC entre os modelos avaliados. Esse ganho, porém, permitiu prever \textit{quando} o 
-preço se move, mas não para onde, seu acerto de direção, de $50{,}13\%$, não se distinguiu do acaso, e a hipótese secundária não foi confirmada. Assim, na escala de cinco minutos, 
+preço se move, mas não para onde: seu acerto de direção, de $50{,}13\%$, não se distinguiu do acaso, e a hipótese secundária não foi confirmada. Assim, na escala de cinco minutos, 
 a dependência temporal existe, mas está na volatilidade, e a direção do preço permanece, na prática, imprevisível.
 
 \section{Contribuições para a Computação}
@@ -2770,7 +2839,7 @@ a dependência temporal existe, mas está na volatilidade, e a direção do pre�
 
 Este trabalho aplicou Cadeias de Markov de alta ordem e Modelos Ocultos de Markov à previsão do Bitcoin em janelas de cinco minutos, escala menor que as 
 diárias e horárias abordadas nos trabalhos relacionados. Os resultados mostram que, nessa escala, a dependência temporal está na volatilidade, 
-e não na direção do preço, o HMM identifica regimes de volatilidade interpretáveis, e a memória de alta ordem do MTD melhora a log-verossimilhança, 
+e não na direção do preço: o HMM identifica regimes de volatilidade interpretáveis, e a memória de alta ordem do MTD melhora a log-verossimilhança, 
 mas nenhum dos dois acrescenta informação de direção ao que a cadeia de primeira ordem já captura. Esse resultado só foi possível porque a avaliação 
 separou a previsão de movimento da previsão de direção e comparou o acerto de direção com o da melhor constante e com o da cadeia de primeira ordem, o 
 que mostra que métricas como a log-verossimilhança e o BIC podem indicar ganho mesmo quando não há capacidade direcional.
@@ -2782,8 +2851,11 @@ todos os experimentos.
 \section{Limitações e trabalhos futuros}
 \label{sec:conc_limitacoes}
 
-A avaliação e realizada sobe um único ativo, de modo que não se pode afirmar que as 
-conclusões se mantêm em outros mercados e criptoativos.
+A avaliação é realizada sobre um único ativo e um único período de teste, de modo que não se pode afirmar que as 
+conclusões se mantêm em outros mercados, criptoativos e períodos.
+
+A busca pela ordem do MTD foi limitada às ordens de 1 a 10, e o BIC escolheu a ordem máxima em todas as configurações. 
+Ordens superiores não foram testadas, o que impediu identificar a ordem a partir da qual a memória deixa de contribuir para a verossimilhança.
 
 O HMM foi avaliado apenas com três estados, e em 7 das 60 configurações só um dos reinícios encontrou a melhor solução, 
 o que não exclui a existência de uma solução melhor. Por fim, não foram considerados custos de transação, e as pequenas 
@@ -2792,7 +2864,8 @@ vantagens de direção observadas não devem ser lidas como oportunidade de nego
 Como trabalhos futuros, o resultado mais promissor é a capacidade do HMM de antecipar a volatilidade. Uma extensão natural 
 é avaliar o acerto de direção separadamente em cada regime identificado, para verificar se a direção é mais previsível em 
 algum deles, e combinar o HMM, como previsor de volatilidade, com modelos voltados à direção. Também seria possível testar 
-HMMs com mais estados ou com emissões sobre os retornos contínuos, que preservam a magnitude descartada pela discretização. 
+HMMs com mais estados ou com emissões sobre os retornos contínuos, que preservam a magnitude descartada pela discretização, e ajustar o MTD em 
+ordens superiores a 10, para localizar a ordem a partir da qual a memória deixa de contribuir. 
 Por fim, a avaliação pode ser ampliada para vários períodos de teste consecutivos, para outros ativos e 
 para uma análise econômica que inclua os custos de transação.
 
