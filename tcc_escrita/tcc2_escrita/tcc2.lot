@@ -19,4 +19,5 @@
 \contentsline {table}{\numberline {17}{\ignorespaces Previsão de movimento no conjunto de teste da configuração principal.}}{74}{table.4.17}%
 \contentsline {table}{\numberline {18}{\ignorespaces Acerto de direção no conjunto de teste da configuração principal.}}{75}{table.4.18}%
 \contentsline {table}{\numberline {19}{\ignorespaces Matriz de confusão do HMM no conjunto de teste da configuração principal (linha: símbolo real, coluna: símbolo previsto).}}{75}{table.4.19}%
-\contentsline {table}{\numberline {20}{\ignorespaces Critérios da hipótese secundária na configuração principal.}}{77}{table.4.20}%
+\contentsline {table}{\numberline {20}{\ignorespaces Custo de ajuste dos modelos na configuração principal.}}{76}{table.4.20}%
+\contentsline {table}{\numberline {21}{\ignorespaces Critérios da hipótese secundária na configuração principal.}}{78}{table.4.21}%
