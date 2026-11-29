@@ -454,14 +454,15 @@ Após a aplicação rigorosa dos critérios de inclusão e exclusão, obteve-se 
 busca.
 
 Com o intuito de preencher lacunas de conhecimento não cobertas pelas buscas estruturadas e consolidar a fundamentação teórica, a bibliografia foi complementada de 
-forma \textit{ad hoc}. Foram adicionados livros de referência estatística, referências seminais, documentos de contexto de mercado e artigos ilustrativos de outras áreas. 
+forma \textit{ad hoc}. Foram adicionados livros de referência estatística, referências seminais, documentos de contexto de mercado e artigos ilustrativos de outras áreas. Na segunda etapa do trabalho, a de desenvolvimento e análise dos resultados, essa inclusão continuou: três artigos que não estavam no acervo inicial foram acrescentados para preencher lacunas surgidas durante a implementação.
 
-Ao final desse processo, foram lidos efetivamente 30 trabalhos que compõem o estudo, distribuídos na seguinte proporção:
+Ao final desse processo, foram lidos efetivamente 33 trabalhos que compõem o estudo, distribuídos na seguinte proporção:
 \begin{itemize}
     \item \textbf{10 artigos de revisão sistemática:} Trabalhos que cruzam modelos preditivos, dinâmica de alta frequência e mercado de criptomoedas, extraídos diretamente das bases de dados;
     \item \textbf{10 referências seminais e de base estatística:} Livros e artigos clássicos fundamentais para o embasamento matemático de processos estocásticos, teoria das probabilidades e Cadeias de Markov;
     \item \textbf{7 trabalhos de contexto sobre o mercado do Bitcoin:} Documentos fundacionais (como o \textit{whitepaper} original) e artigos de embasamento sobre finanças descentralizadas, \textit{blockchain} e regulação;
-    \item \textbf{3 artigos de exemplo de uso de métodos estatísticos:} Trabalhos que aplicam Modelos Ocultos de Markov (HMM) e métodos análogos em outros domínios práticos (como mercado de ações tradicionais, bioinformática e processamento de linguagem natural) para demonstrar a versatilidade e eficácia do modelo.
+    \item \textbf{3 artigos de exemplo de uso de métodos estatísticos:} Trabalhos que aplicam Modelos Ocultos de Markov (HMM) e métodos análogos em outros domínios práticos (como mercado de ações tradicionais, bioinformática e processamento de linguagem natural) para demonstrar a versatilidade e eficácia do modelo;
+    \item \textbf{3 artigos adicionados na segunda etapa:} Trabalhos usados para preencher lacunas surgidas no desenvolvimento, sobre compilação de código Python com Numba \cite{lam2015numba}, normalização adaptativa de séries não estacionárias \cite{URETTINI2024} e estimação do MTD por EM \cite{LEBRE2008}.
 \end{itemize}
 
 Pode-se observar o fluxo descrito acima na \autoref{fig:fluxograma_metodologia}:
@@ -487,9 +488,9 @@ Pode-se observar o fluxo descrito acima na \autoref{fig:fluxograma_metodologia}:
         \node (exclD) [sidebox, right=of boxD] {Artigos excluídos por distanciamento do escopo};
 
         \node (boxE) [box, below=1.5cm of boxD] {\textbf{Busca Sistemática}\\10 artigos alinhados ao escopo selecionados};
-        \node (boxF) [box, left=0.5cm of boxE] {\textbf{Inclusão \textit{Ad Hoc}}\\+10 Ref. Estatística\\+7 Contexto de Mercado\\+3 Aplicações (HMM)};
+        \node (boxF) [box, left=0.5cm of boxE] {\textbf{Inclusão \textit{Ad Hoc}}\\+10 Ref. Estatística\\+7 Contexto de Mercado\\+3 Aplicações (HMM)\\+3 Lacunas da 2ª etapa};
 
-        \node (boxG) [box, below=1.5cm of boxE, fill=gray!15, text width=5cm] {\textbf{Acervo Final}\\30 artigos lidos na íntegra e incluídos no estudo};
+        \node (boxG) [box, below=1.5cm of boxE, fill=gray!15, text width=5cm] {\textbf{Acervo Final}\\33 artigos lidos na íntegra e incluídos no estudo};
 
         \draw [arrow] (boxA) -- (boxC);
         \draw [arrow] (boxB) -- (boxC);
@@ -2140,8 +2141,8 @@ log-verossimilhança por símbolo sobre o modelo de frequências dividido pelo v
 log-verossimilhança por símbolo desse modelo, que indica quanto da incerteza da série o 
 modelo consegue reduzir. A segunda é um teste unilateral, por aproximação normal, 
 de que o acerto de direção do modelo supera o da melhor constante. 
-Como esse teste é repetido nas 60 configurações, aplica-se também a correção de Bonferroni, 
-que divide o nível de significância de $5\%$ pelo número de comparações. O intervalo de 
+Como esse teste é repetido nas 60 configurações, aplica-se também um ajuste para comparações múltiplas, 
+que torna o nível de significância de $5\%$ mais rigoroso conforme o número de comparações. O intervalo de 
 confiança e o teste supõem que os \textit{candles} sejam independentes entre si.
 
 \subsection{Cenários}
@@ -2246,14 +2247,7 @@ derivada de uma semente-base, o que torna os resultados repetíveis. O repositó
 
 \section{Modelo de Mistura de Distribuições de Transição (MTD)}
 
-Os resultados desta seção vêm do relatório final do MTD, que cobre 60 configurações de discretização 
-(limiares $s/k$, com $k$ de 1 a 10, nos modos \textit{Global} e \textit{Blocks} com $n$ de 1, 2, 3, 6 e 12 meses). 
-Em cada uma, o MTD foi ajustado nas ordens 1 a 10, com 10 reinícios do algoritmo EM por ordem, e avaliado nos mesmos 5\% 
-finais da série (de 2026-04-17 a 2026-09-30), junto aos modelos de referência. 
-Duas perguntas orientam a análise: (i) o MTD prevê melhor que os modelos de referência o que acontece no próximo \textit{candle} 
-(ficar parado ou se mover)? (ii) quando o \textit{candle} se move, ele indica o sentido do movimento com desempenho superior? Antes de interpretar o desempenho, 
-a \autoref{tab:mtd_robustez} descarta que o resultado venha de falha de ajuste: todos os 6.000 reinícios convergem para a mesma solução, 
-e as transições que atravessam lacunas alteram a log-verossimilhança por símbolo em no máximo 0,000116 nats.
+Os resultados desta seção são os do relatório final do MTD, que cobre 60 configurações de discretização, com limiares $s/k$ (com $k$ de 1 a 10) nos modos \textit{Global} e \textit{Blocks}, este com $n$ de 1, 2, 3, 6 e 12 meses. Em cada configuração, o MTD foi ajustado nas ordens de 1 a 10, com 10 reinícios do algoritmo EM por ordem, e avaliado nos mesmos 5\% finais da série (de 2026-04-17 a 2026-09-30), junto aos modelos de referência. A análise busca responder a duas perguntas. A primeira (i) é se o MTD prevê melhor que os modelos de referência se o próximo \textit{candle} ficará parado ou se moverá. A segunda (ii) é se, quando o \textit{candle} se move, o MTD acerta o sentido do movimento com desempenho superior. Antes de interpretar o desempenho, a \autoref{tab:mtd_robustez} mostra que o resultado não vem de falha de ajuste, já que os 6.000 reinícios convergiram para a mesma solução, e as transições que atravessam lacunas alteram a log-verossimilhança por símbolo em no máximo 0,000116 nats.
 
 \begin{table}[htb]
   \centering
@@ -2277,7 +2271,7 @@ e as transições que atravessam lacunas alteram a log-verossimilhança por sím
 
 \subsection{Pergunta (i): prever se o mercado se move}
 
-O MTD supera a distribuição iid em verossimilhança em todas as configurações, mas por pouco. O ganho por símbolo fica entre 0,0172 e 0,1063 nats (mediana 0,0403), o que equivale a explicar, em mediana, apenas 3,66\% da entropia do modelo iid (\autoref{tab:mtd_resumo}). O BIC também não ajuda a escolher uma estrutura: a ordem de menor BIC é a máxima testada (10) nas 60 configurações, isto é, a verossimilhança cresce a cada lag adicionado, sem um mínimo interno, e os pesos de lag decaem lentamente (0,134 no lag 1 e 0,083 no lag 10, na configuração \textit{Blocks} de 1 mês com $s/3$). Esse é o perfil de uma memória longa e difusa, e não de uma dependência de ordem finita bem definida.
+O MTD supera a distribuição iid em log-verossimilhança em todas as configurações, mas por uma margem pequena. O ganho por símbolo fica entre 0,0172 e 0,1063 nats (mediana de 0,0403), o que corresponde a explicar, em mediana, apenas 3,66\% da entropia do modelo iid (\autoref{tab:mtd_resumo}). O BIC também não indica uma estrutura, pois a ordem de menor BIC foi a máxima testada (10) nas 60 configurações, ou seja, a verossimilhança continuou crescendo a cada \textit{lag} adicionado, sem um mínimo intermediário. Os pesos dos \textit{lags} decaem lentamente, de 0,134 no \textit{lag} 1 para 0,083 no \textit{lag} 10 na configuração \textit{Blocks} de 1 mês com $s/3$. Esse comportamento sugere uma memória longa e difusa, e não uma dependência de ordem finita bem definida.
 
 \begin{table}[htb]
   \centering
@@ -2301,7 +2295,7 @@ O MTD supera a distribuição iid em verossimilhança em todas as configuraçõe
     Ordem de menor BIC igual à máxima testada (10) & \multicolumn{3}{c}{60 de 60} \\
     IC 95\% do MTD acima da melhor constante & \multicolumn{3}{c}{41 de 60} \\
     Significativo contra a melhor constante ($p<0{,}05$) & \multicolumn{3}{c}{47 de 60} \\
-    Idem, com correção de Bonferroni ($p<0{,}05/60$) & \multicolumn{3}{c}{26 de 60} \\
+    Idem, com ajuste para comparações múltiplas ($p<0{,}05/60$) & \multicolumn{3}{c}{26 de 60} \\
     MTD com direção acima da cadeia de 1ª ordem & \multicolumn{3}{c}{6 de 60} \\
     \bottomrule
   \end{tabular}
@@ -2310,7 +2304,7 @@ O MTD supera a distribuição iid em verossimilhança em todas as configuraçõe
 \end{table}
 
 
-Em acurácia, o resultado depende da discretização. Com limiares grandes ($s/1$ e $s/2$), a maioria dos símbolos é 0 e o MTD praticamente empata com o modelo que sempre prevê 0: em \textit{Blocks} de 1 mês com $s/1$ ele acerta 80,34\% contra 80,36\%, e no modo \textit{Global} com $s/1$, 95,43\% contra 95,44\%. Nos limiares seguintes, o MTD passa a superar a classe majoritária do teste: nos modos \textit{Blocks}, de $s/3$ em diante, a diferença vai de 0,9 a 8,7 pontos percentuais (por exemplo, 47,1\% contra 43,8\% em \textit{Blocks} de 1 mês com $s/3$, e 41,6\% contra 35,0\% em \textit{Blocks} de 3 meses com $s/5$); no modo \textit{Global}, só a partir de $s/5$. Esse ganho, porém, é de volatilidade: a \autoref{tab:mtd_volatilidade_direcao} mostra que, quando o MTD prevê movimento, ele acerta 72,9\% das vezes em \textit{Blocks} de 1 mês com $s/3$ (a base de \textit{candles} que se movem é 56,2\%) e 60,7\% em \textit{Global} com $s/3$ (base de 32,0\%), mas esse acerto não se converte em direção: a coluna \textit{Dir. MTD} fica sempre próxima de 51\% e é praticamente igual à da cadeia de 1ª ordem.
+Em acurácia, o resultado depende da discretização. Com limiares grandes ($s/1$ e $s/2$), a maioria dos símbolos é 0 e o MTD praticamente empata com o modelo que sempre prevê 0, como em \textit{Blocks} de 1 mês com $s/1$, em que ele acerta 80,34\% contra 80,36\%, e no modo \textit{Global} com $s/1$, em que acerta 95,43\% contra 95,44\%. A partir dos limiares seguintes, o MTD passa a superar a classe majoritária do teste. Nos modos \textit{Blocks}, de $s/3$ em diante, a diferença vai de 0,9 a 8,7 pontos percentuais, como em 47,1\% contra 43,8\% em \textit{Blocks} de 1 mês com $s/3$, e 41,6\% contra 35,0\% em \textit{Blocks} de 3 meses com $s/5$. No modo \textit{Global}, isso só ocorre a partir de $s/5$. Esse ganho, porém, vem da volatilidade. A \autoref{tab:mtd_volatilidade_direcao} mostra que, quando o MTD prevê movimento, ele acerta 72,9\% das vezes em \textit{Blocks} de 1 mês com $s/3$ (a fração de \textit{candles} que se movem é 56,2\%) e 60,7\% em \textit{Global} com $s/3$ (fração de 32,0\%). Esse acerto, no entanto, não se converte em direção, pois a coluna \textit{Dir. MTD} fica sempre próxima de 51\% e é praticamente igual à da cadeia de 1ª ordem.
 
 \begin{table}[htb]
   \centering
@@ -2337,14 +2331,14 @@ Em acurácia, o resultado depende da discretização. Com limiares grandes ($s/1
 
 \subsection{Pergunta (ii): prever a direção}
 
-Para medir a direção, o modelo é obrigado a escolher entre $-1$ e $+1$ nos \textit{candles} que de fato se moveram (regra que ignora o 0). Na configuração \textit{Blocks} de 1 mês com $s/3$, 26.903 \textit{candles} de teste se moveram, 13.682 de queda e 13.221 de alta, e o MTD da ordem 10 acerta 51,17\% (IC de 95\%: 50,58\% a 51,77\%), enquanto a cadeia de 1ª ordem acerta 51,21\% e a persistência, 48,79\%. O mesmo padrão aparece nas 60 configurações (\autoref{tab:mtd_resumo}):
+Para medir a direção, o modelo precisa escolher entre $-1$ e $+1$ nos \textit{candles} que de fato se moveram, ignorando o 0. Na configuração \textit{Blocks} de 1 mês com $s/3$, 26.903 \textit{candles} de teste se moveram, sendo 13.682 de queda e 13.221 de alta. O MTD de ordem 10 acertou 51,17\% (IC de 95\% de 50,58\% a 51,77\%), a cadeia de 1ª ordem acertou 51,21\% e a persistência, 48,79\%. O mesmo padrão aparece nas 60 configurações (\autoref{tab:mtd_resumo}):
 \begin{itemize}
-  \item a direção do MTD varia de 47,85\% a 51,71\% (mediana 51,20\%), e a margem sobre a melhor constante (sempre $-1$ ou sempre $+1$) tem mediana de apenas 0,82 ponto percentual e máximo de 1,54;
-  \item a persistência fica sempre abaixo de 50\% (de 48,23\% a 49,80\%), ou seja, repetir o sinal anterior erra mais que acerta. Depois de um $-1$, o próximo movimento é $+1$ em 51,2\% dos casos, e depois de um $+1$ o próximo é $-1$ em 53,3\% (\textit{Blocks} de 1 mês, $s/3$, teste);
-  \item a cadeia de 1ª ordem já captura essa reversão e iguala o MTD: a direção do MTD supera a da cadeia de 1ª ordem em apenas 6 das 60 configurações, com diferença mediana de $-0{,}21$ ponto percentual e máxima de $+0{,}16$, abaixo do erro padrão de cerca de 0,3 ponto percentual.
+  \item a direção do MTD varia de 47,85\% a 51,71\% (mediana de 51,20\%), e a margem sobre a melhor constante (sempre $-1$ ou sempre $+1$) tem mediana de apenas 0,82 ponto percentual e máximo de 1,54;
+  \item a persistência fica sempre abaixo de 50\% (de 48,23\% a 49,80\%), isto é, repetir o sinal anterior erra mais do que acerta. Depois de um $-1$, o próximo movimento é $+1$ em 51,2\% dos casos, e depois de um $+1$, o próximo é $-1$ em 53,3\% (\textit{Blocks} de 1 mês, $s/3$, teste);
+  \item a cadeia de 1ª ordem já captura essa reversão e iguala o MTD, cuja direção supera a da 1ª ordem em apenas 6 das 60 configurações, com diferença mediana de $-0{,}21$ ponto percentual e máxima de $+0{,}16$, abaixo do erro padrão de cerca de 0,3 ponto percentual.
 \end{itemize}
 
-É necessário ser cuidadoso quanto ao que isso significa. Contra a melhor constante, a margem do MTD é estatisticamente detectável em boa parte das configurações: o IC de 95\% fica acima dela em 41 das 60, e em 26 delas a diferença permanece significativa mesmo com a correção de Bonferroni para 60 comparações (\autoref{tab:mtd_resumo}). Esses testes supõem observações independentes, o que a série não satisfaz (a volatilidade se agrupa), e por isso tendem a ser otimistas. Mas, mesmo aceitando-os, o ponto central é outro: a margem (no máximo 1,54 ponto percentual) já existe na cadeia de 1ª ordem. A memória longa, que é o que o MTD acrescenta, não traz informação direcional. A \autoref{tab:mtd_ordem} deixa isso explícito: de uma ordem para dez, a log-verossimilhança no teste sobe de $-1{,}0600$ para $-1{,}0236$ (ganho sobre o iid de 0,0154 para 0,0517 nats) e o BIC cai de 1.934.138 para 1.870.879, enquanto a direção permanece em 51,2\% (51,21\% na ordem 1, 51,17\% na ordem 10).
+Cabe ressaltar o que isso significa. Contra a melhor constante, a margem do MTD é estatisticamente detectável em boa parte das configurações, já que o IC de 95\% fica acima dela em 41 das 60, e em 26 a diferença continua significativa mesmo com o ajuste para as 60 comparações (\autoref{tab:mtd_resumo}). Esses testes supõem observações independentes, o que a série não satisfaz, pois a volatilidade se agrupa, e por isso tendem a ser otimistas. Ainda assim, o ponto principal é outro. A margem, de no máximo 1,54 ponto percentual, já existe na cadeia de 1ª ordem, e a memória longa, que é o que o MTD acrescenta, não traz informação direcional. A \autoref{tab:mtd_ordem} mostra isso. Da ordem 1 para a 10, a log-verossimilhança no teste sobe de $-1{,}0600$ para $-1{,}0236$ (ganho sobre o iid de 0,0154 para 0,0517 nats) e o BIC cai de 1.934.138 para 1.870.879, mas a direção permanece em 51,2\% (51,21\% na ordem 1 e 51,17\% na ordem 10).
 
 \begin{table}[htb]
   \centering
@@ -2371,27 +2365,13 @@ Para medir a direção, o modelo é obrigado a escolher entre $-1$ e $+1$ nos \t
 
 \subsection{Por que os dados não sustentam o MTD}
 
-Os resultados convergem para uma explicação que vem dos próprios dados, e não do modelo ou do ajuste.
+Os resultados apontam para uma explicação que está nos próprios dados, e não no modelo ou no ajuste. Ela tem três partes.
 
-\textbf{A dependência está na volatilidade, não na direção.} Os retornos financeiros são em geral não 
-autocorrelacionados linearmente, mas apresentam agrupamento de volatilidade \cite{morettin2018analise}. 
-Na discretização em três símbolos, isso significa que a sequência de $\pm1$ e 0 é previsível quanto a 
-haver ou não movimento, mas quase imprevisível quanto ao sentido. É exatamente o que a \autoref{tab:mtd_volatilidade_direcao} 
-mostra: o MTD detecta movimento com precisão de 60,7\% a 81,4\% (bem acima da base nas configurações em que 
-o movimento é minoria) e acerta o sentido em cerca de 51\%. O ganho de verossimilhança também cai à medida 
-que o limiar diminui (em \textit{Blocks} de 1 mês, de 0,0673 nats em $s/1$ para 0,0172 em $s/10$): quando os 
-símbolos $\pm1$ passam a incluir movimentos pequenos, a parte previsível (a alternância entre calma 
-e agitação) fica diluída. O HMM de 3 estados reforça a leitura. Na configuração principal
-(\textit{Blocks} de 1 mês, $s/3$), ele obtém verossimilhança maior que a do MTD da ordem 10 ($-1{,}0154$ 
-contra $-1{,}0236$ por símbolo) e BIC menor (1.858.005 contra 1.870.879) com um parâmetro a menos (14 contra 15), 
-mas acerta a direção em 50,13\% e nunca prevê $+1$: seus estados capturam regimes de volatilidade, 
-não de direção (\autoref{tab:mtd_ordem}). Um modelo cuja ordem ``ótima'' é sempre a máxima, 
-e que perde em verossimilhança para um modelo de poucos estados latentes, está aproximando um regime de 
-volatilidade com muitos lags.
+Primeiro, a dependência está na volatilidade e não na direção. Os retornos financeiros costumam ser pouco autocorrelacionados linearmente, mas apresentam agrupamento de volatilidade \cite{morettin2018analise}. Na discretização em três símbolos, isso faz com que a sequência de $\pm1$ e 0 seja previsível quanto a haver ou não movimento, mas pouco previsível quanto ao sentido. A \autoref{tab:mtd_volatilidade_direcao} mostra esse comportamento, com o MTD detectando movimento com precisão de 60,7\% a 81,4\%, bem acima da base nas configurações em que o movimento é minoria, e acertando o sentido em cerca de 51\%. O ganho de verossimilhança também diminui conforme o limiar diminui (em \textit{Blocks} de 1 mês, de 0,0673 nats em $s/1$ para 0,0172 em $s/10$), pois, quando os símbolos $\pm1$ passam a incluir movimentos pequenos, a parte previsível, que é a alternância entre calma e agitação, fica diluída. O HMM de 3 estados reforça essa leitura. Na configuração principal (\textit{Blocks} de 1 mês, $s/3$), ele obtém verossimilhança maior que a do MTD de ordem 10 ($-1{,}0154$ contra $-1{,}0236$ por símbolo) e BIC menor (1.858.005 contra 1.870.879), com um parâmetro a menos (14 contra 15). Apesar disso, acerta a direção em 50,13\% e nunca prevê $+1$, o que indica que seus estados capturam regimes de volatilidade, e não de direção (\autoref{tab:mtd_ordem}). Um modelo cuja ordem ``ótima'' é sempre a máxima, e que perde em verossimilhança para um modelo com poucos estados latentes, provavelmente está aproximando um regime de volatilidade com muitos \textit{lags}.
 
-\textbf{O pouco de direção que existe é reversão de curtíssimo prazo.} A direção do MTD e a da cadeia de 1ª ordem coincidem, e a persistência (que prevê o oposto) fica abaixo de 50\%. Isso é compatível com ruído de microestrutura em alta frequência \cite{jjfinec}, no qual movimentos pequenos de um \textit{candle} tendem a ser parcialmente desfeitos no seguinte. Como esse efeito se esgota no lag 1, ordens maiores não o ampliam.
+Segundo, o pouco de direção que existe é uma reversão de curtíssimo prazo. A direção do MTD e a da cadeia de 1ª ordem coincidem, e a persistência, que repete o sinal anterior, fica abaixo de 50\%. Isso é compatível com ruído de microestrutura em alta frequência \cite{jjfinec}, em que movimentos pequenos de um \textit{candle} tendem a ser parcialmente desfeitos no seguinte. Como esse efeito se esgota no \textit{lag} 1, ordens maiores não o ampliam.
 
-\textbf{A série não é estacionária, e isso contamina até o ganho aparente.} A \autoref{tab:mtd_estacionariedade} mostra que, no modo \textit{Global} com $s/3$, a proporção de zeros salta de 51,02\% no treino para 67,96\% no teste, porque o período de teste é menos volátil que a média histórica; ao longo dos anos, essa proporção varia de 31,47\% (2017) a 67,73\% (2023). Justamente nesse modo o ganho de verossimilhança é o maior (0,1059 nats, contra 0,0454 a 0,0669 nos modos \textit{Blocks}), o que indica que parte do ``ganho'' é o MTD condicionando no contexto recente para se ajustar ao nível de volatilidade, e não a descoberta de uma dependência estável entre símbolos. O modo \textit{Blocks} reduz o deslocamento (de $+0{,}40$ a $+5{,}83$ pontos percentuais), mas não o elimina, e a direção continua em torno de 51\% em todos os tamanhos de bloco.
+Terceiro, a série não é estacionária, e isso afeta até o ganho aparente. A \autoref{tab:mtd_estacionariedade} mostra que, no modo \textit{Global} com $s/3$, a proporção de zeros passa de 51,02\% no treino para 67,96\% no teste, porque o período de teste é menos volátil que a média histórica. Ao longo dos anos, essa proporção varia de 31,47\% (2017) a 67,73\% (2023). É justamente nesse modo que o ganho de verossimilhança é o maior (0,1059 nats, contra 0,0454 a 0,0669 nos modos \textit{Blocks}), o que indica que parte do ganho vem de o MTD condicionar no contexto recente para se ajustar ao nível de volatilidade, e não de uma dependência estável entre os símbolos. O modo \textit{Blocks} reduz esse deslocamento (de $+0{,}40$ a $+5{,}83$ pontos percentuais), mas não o elimina, e a direção continua em torno de 51\% em todos os tamanhos de bloco.
 
 \begin{table}[htb]
   \centering
