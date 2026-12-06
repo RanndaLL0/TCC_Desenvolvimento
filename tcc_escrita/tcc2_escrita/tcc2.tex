@@ -454,15 +454,16 @@ Após a aplicação rigorosa dos critérios de inclusão e exclusão, obteve-se 
 busca.
 
 Com o intuito de preencher lacunas de conhecimento não cobertas pelas buscas estruturadas e consolidar a fundamentação teórica, a bibliografia foi complementada de 
-forma \textit{ad hoc}. Foram adicionados livros de referência estatística, referências seminais, documentos de contexto de mercado e artigos ilustrativos de outras áreas. Na segunda etapa do trabalho, a de desenvolvimento e análise dos resultados, essa inclusão continuou: três artigos que não estavam no acervo inicial foram acrescentados para preencher lacunas surgidas durante a implementação.
+forma \textit{ad hoc}. Foram adicionados livros de referência estatística, referências seminais, documentos de contexto de mercado e artigos ilustrativos de outras áreas. Na segunda etapa do trabalho, a de desenvolvimento e análise dos resultados, essa inclusão continuou: quatro artigos que não estavam no acervo inicial foram acrescentados para preencher lacunas surgidas durante a implementação.
 
-Ao final desse processo, foram lidos efetivamente 33 trabalhos que compõem o estudo, distribuídos na seguinte proporção:
+Ao final desse processo, o estudo ficou com 38 referências, sendo 35 trabalhos lidos efetivamente e 3 fontes de dados e \textit{software}, distribuídas na seguinte proporção:
 \begin{itemize}
     \item \textbf{10 artigos de revisão sistemática:} Trabalhos que cruzam modelos preditivos, dinâmica de alta frequência e mercado de criptomoedas, extraídos diretamente das bases de dados;
-    \item \textbf{10 referências seminais e de base estatística:} Livros e artigos clássicos fundamentais para o embasamento matemático de processos estocásticos, teoria das probabilidades e Cadeias de Markov;
+    \item \textbf{11 referências seminais e de base estatística e metodológica:} Livros e artigos clássicos fundamentais para o embasamento matemático de processos estocásticos, teoria das probabilidades, Cadeias de Markov e discretização de séries temporais;
     \item \textbf{7 trabalhos de contexto sobre o mercado do Bitcoin:} Documentos fundacionais (como o \textit{whitepaper} original) e artigos de embasamento sobre finanças descentralizadas, \textit{blockchain} e regulação;
     \item \textbf{3 artigos de exemplo de uso de métodos estatísticos:} Trabalhos que aplicam Modelos Ocultos de Markov (HMM) e métodos análogos em outros domínios práticos (como mercado de ações tradicionais, bioinformática e processamento de linguagem natural) para demonstrar a versatilidade e eficácia do modelo;
-    \item \textbf{3 artigos adicionados na segunda etapa:} Trabalhos usados para preencher lacunas surgidas no desenvolvimento, sobre compilação de código Python com Numba \cite{lam2015numba}, normalização adaptativa de séries não estacionárias \cite{URETTINI2024} e estimação do MTD por EM \cite{LEBRE2008}.
+    \item \textbf{4 artigos adicionados na segunda etapa:} Trabalhos usados para preencher lacunas surgidas no desenvolvimento, sobre compilação de código Python com Numba \cite{lam2015numba}, normalização adaptativa de séries não estacionárias \cite{URETTINI2024}, estimação do MTD por EM \cite{LEBRE2008} e a extensão do MTD com uma matriz por lag \cite{RAFTERY2002};
+    \item \textbf{3 fontes de dados e \textit{software}:} Documentação da API de dados de mercado \cite{BINANCE_API}, biblioteca de HMM usada como referência \cite{hmmlearn} e repositório do projeto \cite{repositorio}.
 \end{itemize}
 
 Pode-se observar o fluxo descrito acima na \autoref{fig:fluxograma_metodologia}:
@@ -488,9 +489,9 @@ Pode-se observar o fluxo descrito acima na \autoref{fig:fluxograma_metodologia}:
         \node (exclD) [sidebox, right=of boxD] {Artigos excluídos por distanciamento do escopo};
 
         \node (boxE) [box, below=1.5cm of boxD] {\textbf{Busca Sistemática}\\10 artigos alinhados ao escopo selecionados};
-        \node (boxF) [box, left=0.5cm of boxE] {\textbf{Inclusão \textit{Ad Hoc}}\\+10 Ref. Estatística\\+7 Contexto de Mercado\\+3 Aplicações (HMM)\\+3 Lacunas da 2ª etapa};
+        \node (boxF) [box, left=0.5cm of boxE] {\textbf{Inclusão \textit{Ad Hoc}}\\+11 Ref. Estatística\\+7 Contexto de Mercado\\+3 Aplicações (HMM)\\+4 Lacunas da 2ª etapa\\+3 Dados e \textit{software}};
 
-        \node (boxG) [box, below=1.5cm of boxE, fill=gray!15, text width=5cm] {\textbf{Acervo Final}\\33 artigos lidos na íntegra e incluídos no estudo};
+        \node (boxG) [box, below=1.5cm of boxE, fill=gray!15, text width=5cm] {\textbf{Acervo Final}\\38 referências incluídas no estudo\\(35 artigos lidos na íntegra)};
 
         \draw [arrow] (boxA) -- (boxC);
         \draw [arrow] (boxB) -- (boxC);
@@ -1895,7 +1896,7 @@ ocupa a posição de um dos lags. Essa convenção é a transposta da adotada po
     \qquad \lambda_g \geq 0, \quad \sum_{g=1}^{l} \lambda_g = 1
 \end{equation}
 
-Há uma única matriz $Q$ compartilhada por todos os lags, e o vetor $\lambda$ pondera a contribuição de cada um. O número de parâmetros livres é
+Há uma única matriz $Q$ compartilhada por todos os lags, e o vetor $\lambda$ pondera a contribuição de cada um. Essa é a formulação original do MTD; a extensão em que cada lag tem a sua própria matriz é discutida por \citeonline{RAFTERY2002}, e não foi adotada aqui por multiplicar o número de parâmetros. O número de parâmetros livres é
 $m(m-1) + (l-1)$, ou seja, $l + 5$ para três símbolos, contra $3^l \cdot 2$ da cadeia de Markov completa de ordem $l$. Com $l = 1$ o modelo coincide com a
 cadeia de primeira ordem.
 
