@@ -2704,7 +2704,7 @@ feita a cada novo \textit{candle}. A \autoref{tab:res_custo} resume o ajuste de 
         \textbf{Modelo} & \textbf{Parâmetros} & \textbf{Procedimento de ajuste} & \textbf{Tempo} \\
         \midrule
         Cadeia de 1ª ordem & 6 & Contagem das transições, em uma única passagem pelos dados & --- \\
-        MTD (ordem de menor BIC) & 15 & EM, 10 reinícios em cada uma das 10 ordens & ... s \\
+        MTD (ordem de menor BIC) & 15 & EM, 10 reinícios em cada uma das 10 ordens & 330 s \\
         HMM de 3 estados & 14 & Baum-Welch, 10 reinícios, até 1.000 iterações cada & 283 s \\
         \bottomrule
     \end{tabular}
@@ -2714,6 +2714,8 @@ feita a cada novo \textit{candle}. A \autoref{tab:res_custo} resume o ajuste de 
 Na configuração principal, os 10 reinícios somaram 7.728 iterações e levaram 283 segundos, cerca de 37 milissegundos por iteração sobre os 905 mil símbolos do treinamento. 
 Desse total, $90\%$ das iterações foram gastas nos sete reinícios que não chegaram à melhor solução e pararam no limite de 1.000 iterações. O principal custo do HMM, portanto, 
 não é o de uma única execução do algoritmo, mas o da necessidade de repetir ele várias vezes para reduzir o risco de um ótimo local.
+
+Para o MTD, o ajuste de cada ordem repete o EM em 10 reinícios, e a ordem de menor BIC é escolhida entre as 10 ajustadas. Somando as dez ordens, o ajuste levou 330 segundos na mesma configuração, dos quais 55,5 segundos correspondem à ordem 10, a escolhida pelo BIC. O custo total do MTD é, portanto, da mesma ordem de grandeza que o do HMM de 3 estados. Já a cadeia de 1ª ordem dispensa o procedimento iterativo, pois seus parâmetros são obtidos pela contagem das transições.
 
 Em termos absolutos, porém, esse custo é pequeno, um ajuste completo leva poucos minutos em um computador pessoal e é feito uma única vez. A previsão é ainda mais barata. 
 Para cada novo \textit{candle}, o filtro \textit{forward} executa apenas um passo, que envolve as matrizes $A$ e $B$ de dimensão $3 \times 3$ e não depende do tamanho da série. 

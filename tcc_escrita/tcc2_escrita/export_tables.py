@@ -48,7 +48,7 @@ PREAMBLE = r"""\documentclass[12pt,a4paper,brazil]{abntex2}
 
 # Trecho do tcc2.tex que ajusta as legendas para 10 pt (título e "Fonte:").
 CAPTION_START = r"\renewcommand{\ABNTEXfontereduzida}"
-CAPTION_END = r"\endgroup}" + "\n" + r"\makeatother"
+CAPTION_END = r"\captiontitlefont{\ABNTEXfontereduzida}"
 
 TABLE_ENV = re.compile(r"\\begin\{table\}(?:\[[^\]]*\])?(.*?)\\end\{table\}", re.S)
 LABEL = re.compile(r"\\label\{tab:([^}]+)\}")
@@ -61,7 +61,8 @@ def caption_setup(source: Path) -> str:
     j = tex.find(CAPTION_END, i)
     if i < 0 or j < 0:
         raise SystemExit("erro: configuração de legendas não encontrada no tcc2.tex")
-    return tex[i : j + len(CAPTION_END)]
+    k = tex.find("\n", j)  # inclui o resto da linha (comentário após o comando)
+    return tex[i : k if k >= 0 else j + len(CAPTION_END)]
 
 
 def extract_tables(source: Path) -> dict[str, str]:
